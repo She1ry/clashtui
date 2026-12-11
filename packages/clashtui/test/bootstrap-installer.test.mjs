@@ -31,6 +31,9 @@ import { test } from 'node:test';
 const SCRIPT = fileURLToPath(new URL('../../../bootstrap/clashtui-bootstrap.sh', import.meta.url));
 const PINNED = readFileSync(SCRIPT, 'utf8').match(/^PINNED_TAG="([^"]+)"/m)?.[1] ?? '';
 const ESCAPED = PINNED.replace(/\./g, '\\.');
+const PACKAGE_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const PRE_TAG = `${PINNED}-rc.1`;
+const PRE_ESCAPED = PRE_TAG.replace(/\./g, '\\.');
 const PTY_RUNNER = String.raw`
 import os, pty, select, sys, time
 
@@ -215,7 +218,7 @@ function localPackage(box, { tamper = false } = {}) {
 }
 
 test('the default bootstrap follows latest stable; an explicit tag stays pinned', () => {
-  assert.equal(PINNED, 'v1.0.0', `PINNED_TAG is ${PINNED}`);
+  assert.equal(PINNED, `v${PACKAGE_VERSION}`, `PINNED_TAG is ${PINNED}`);
   const run = sandbox().run(['--dry-run', '--no-setup']);
   assert.equal(run.status, 0, run.text);
   assert.match(run.text, /release\s+latest stable release/);
@@ -227,9 +230,9 @@ test('the default bootstrap follows latest stable; an explicit tag stays pinned'
   assert.match(stable.text, new RegExp(`release\\s+${ESCAPED} \\(stable release\\)`));
   assert.match(stable.text, new RegExp(`github\\.com/She1ry/clashtui/releases/download/${ESCAPED}/clashtui-node-${ESCAPED}\\.tgz`));
 
-  const prerelease = sandbox().run(['--dry-run', '--no-setup', '--tag', 'v1.0.0-rc.1']);
+  const prerelease = sandbox().run(['--dry-run', '--no-setup', '--tag', PRE_TAG]);
   assert.equal(prerelease.status, 0, prerelease.text);
-  assert.match(prerelease.text, /release\s+v1\.0\.0-rc\.1 \(prerelease release\)/);
+  assert.match(prerelease.text, new RegExp(`release\\s+${PRE_ESCAPED} \\(prerelease release\\)`));
 });
 
 test('a dry run fetches nothing, writes nothing and still names every step', () => {

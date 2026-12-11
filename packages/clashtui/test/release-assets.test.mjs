@@ -24,8 +24,9 @@ const PACKAGE_DIR = dirname(fileURLToPath(new URL('../package.json', import.meta
 const REPO_ROOT = resolve(PACKAGE_DIR, '..', '..');
 const WORKFLOW = readFileSync(join(REPO_ROOT, '.github/workflows/release.yml'), 'utf8');
 const workflow = parse(WORKFLOW);
-const TAG = 'v1.0.0';
-const PRE_TAG = 'v1.0.0-alpha.1';
+const PACKAGE_VERSION = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8')).version;
+const TAG = `v${PACKAGE_VERSION}`;
+const PRE_TAG = `${TAG}-alpha.1`;
 
 const step = (job, name) => {
   const found = workflow.jobs[job].steps.find((entry) => entry.name === name);
@@ -77,8 +78,7 @@ test('the published bootstrap is pinned to the planned stable tag', () => {
   const bootstrap = readFileSync(join(REPO_ROOT, 'bootstrap/clashtui-bootstrap.sh'), 'utf8');
   assert.match(bootstrap, new RegExp(`^PINNED_TAG="${TAG.replace(/\./g, '\\.')}"$`, 'm'));
   // package.json carries the base version only, so both agree.
-  const base = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8')).version;
-  assert.equal(TAG, `v${base}`);
+  assert.equal(TAG, `v${PACKAGE_VERSION}`);
 });
 
 test('the tag check reports stable and prerelease channels accurately', () => {
@@ -198,7 +198,7 @@ test('the stable changelog heading the release body links to has a release date'
   const changelog = readFileSync(join(REPO_ROOT, 'CHANGELOG.md'), 'utf8');
   const heading = changelog.split('\n').find((line) => line.startsWith(`## [${version}] `));
   assert.ok(heading, `CHANGELOG.md has no ## [${version}] section`);
-  assert.match(heading, /^## \[1\.0\.0\] - \d{4}-\d{2}-\d{2}$/);
+  assert.match(heading, /^## \[\d+\.\d+\.\d+\] - \d{4}-\d{2}-\d{2}$/);
   assert.match(changelog, /First stable Linux release/);
   assert.match(changelog, /does not import/i);
 });
@@ -232,7 +232,7 @@ test('stable and prerelease release bodies use the correct channel and guidance'
   assert.doesNotMatch(body, /preview/i);
   assert.match(body, /does not import retired direct-write configuration files/i);
   assert.match(body, /docs\/INSTALL-LINUX\.md/);
-  assert.match(body, /CHANGELOG-v1\.0\.0/);
+  assert.ok(body.includes(`CHANGELOG-${TAG}`));
 
   const prereleaseRoot = workspace(PRE_TAG, PRE_TAG);
   const prereleaseRun = runStep(prereleaseRoot, generate.run, {
@@ -242,7 +242,7 @@ test('stable and prerelease release bodies use the correct channel and guidance'
   }, '/usr/bin/python3');
   assert.equal(prereleaseRun.result.status, 0, prereleaseRun.result.stderr);
   const prereleaseBody = readFileSync(join(prereleaseRoot, 'release.txt'), 'utf8');
-  assert.match(prereleaseBody, /prerelease \(`v1\.0\.0-alpha\.1`\)/i);
+  assert.ok(prereleaseBody.toLowerCase().includes(`prerelease (\`${PRE_TAG}\`)`.toLowerCase()));
   assert.doesNotMatch(prereleaseBody, /preview release/i);
   assert.doesNotMatch(prereleaseBody, /latest-stable aliases/i);
 });

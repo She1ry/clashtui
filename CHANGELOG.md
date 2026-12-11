@@ -9,6 +9,8 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
 ### Added
 
 - First-run core setup can use an HTTPS GitHub mirror for release metadata and

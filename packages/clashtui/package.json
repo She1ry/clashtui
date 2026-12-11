@@ -1,6 +1,6 @@
 {
   "name": "clashtui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Mihomo TUI, CLI and management daemon",
   "license": "MIT",
   "private": false,

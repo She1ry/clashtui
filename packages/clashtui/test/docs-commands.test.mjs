@@ -69,7 +69,6 @@ function commandsIn(text) {
 const allDocs = DOC_FILES.map((file) => ({ file, text: readFileSync(join(REPO, file), 'utf8') }));
 
 test('the standard install path follows latest stable while advanced examples can pin a tag', () => {
-  assert.equal(TAG, 'v1.0.0');
   const base = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8')).version;
   assert.equal(TAG, `v${base}`);
   const latestCommand = 'curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh';
