@@ -9,6 +9,11 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- First-run core setup can use an HTTPS GitHub mirror for release metadata and
+  core assets through `CLASHTUI_GITHUB_MIRROR_BASE`.
+
 ## [1.0.0] - 2026-12-11
 
 First stable Linux release of ClashTui.

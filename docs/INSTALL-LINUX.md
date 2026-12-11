@@ -112,6 +112,24 @@ the operator. Declining, or a refusal at the `sudo` prompt, stops the sequence
 and keeps completed user-level work — rerunning `clashtui` resumes from the
 verified steps instead of starting over.
 
+### Use a GitHub mirror for first-run core setup
+
+If this machine can reach a GitHub reverse proxy but direct GitHub requests time
+out, set its HTTPS base for the first-run invocation:
+
+```bash
+CLASHTUI_GITHUB_MIRROR_BASE=https://gh-proxy.org "$HOME/.local/bin/clashtui"
+```
+
+The mirror must support both GitHub release metadata and release asset paths.
+ClashTui sends public GET requests only; it routes the Mihomo release lookup and
+core archive through that base. The mirror supplies the release metadata,
+published digest, and downloaded bytes, so choose an HTTPS mirror you trust. The
+digest check detects byte mismatches against that metadata but cannot authenticate
+a mirror that changes both the digest and archive. This setting affects first-run
+core installation; it does not change the ClashTui package download or later core
+maintenance commands.
+
 ### Container or shell-PID1 startup
 
 After no-init setup, add the printed command to the environment's existing

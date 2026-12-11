@@ -18,7 +18,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-import { createProductionCoreSource, runWizard } from '../dist/index.js';
+import {
+  createProductionCoreSource,
+  GITHUB_MIRROR_BASE_ENV,
+  githubMirrorBaseFromEnv,
+  runWizard,
+} from '../dist/index.js';
 
 const PACKAGE_DIR = dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
 
@@ -39,13 +44,19 @@ const HOST = {
 };
 
 /** A GitHub-shaped feed on loopback: one latest release, one digest, one asset. */
-async function loopbackFeed() {
+async function loopbackFeed({ githubMirror = false } = {}) {
   const asset = Buffer.from('fake mihomo archive');
   const digest = createHash('sha256').update(asset).digest('hex');
   const requests = [];
+  const apiPath = githubMirror
+    ? '/https://api.github.com/repos/MetaCubeX/mihomo/releases/latest'
+    : '/repos/MetaCubeX/mihomo/releases/latest';
+  const assetPath = githubMirror
+    ? '/https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1.19.34.gz'
+    : '/asset';
   const server = createServer((request, response) => {
     requests.push(request.url ?? '');
-    if (request.url === '/repos/MetaCubeX/mihomo/releases/latest') {
+    if (request.url === apiPath) {
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(
         JSON.stringify({
@@ -54,7 +65,9 @@ async function loopbackFeed() {
           assets: [
             {
               name: 'mihomo-linux-amd64-v1.19.34.gz',
-              browser_download_url: `http://127.0.0.1:${String(port)}/asset`,
+              browser_download_url: githubMirror
+                ? 'https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1.19.34.gz'
+                : `http://127.0.0.1:${String(port)}${assetPath}`,
               digest: `sha256:${digest}`,
             },
           ],
@@ -62,7 +75,7 @@ async function loopbackFeed() {
       );
       return;
     }
-    if (request.url === '/asset') {
+    if (request.url === assetPath) {
       response.writeHead(200, { 'content-type': 'application/octet-stream' });
       response.end(asset);
       return;
@@ -75,6 +88,7 @@ async function loopbackFeed() {
   const port = typeof address === 'object' && address !== null ? address.port : 0;
   return {
     apiBase: `http://127.0.0.1:${String(port)}`,
+    mirrorBase: `http://127.0.0.1:${String(port)}`,
     assetUrl: `http://127.0.0.1:${String(port)}/asset`,
     asset,
     digest,
@@ -82,6 +96,19 @@ async function loopbackFeed() {
     close: () => new Promise((resolve) => server.close(resolve)),
   };
 }
+
+test('GitHub mirror base is optional, normalized, and requires HTTPS off loopback', () => {
+  assert.equal(githubMirrorBaseFromEnv({}), undefined);
+  assert.equal(githubMirrorBaseFromEnv({ [GITHUB_MIRROR_BASE_ENV]: '  ' }), undefined);
+  assert.equal(
+    githubMirrorBaseFromEnv({ [GITHUB_MIRROR_BASE_ENV]: ' https://gh-proxy.org/ ' }),
+    'https://gh-proxy.org',
+  );
+  assert.throws(
+    () => githubMirrorBaseFromEnv({ [GITHUB_MIRROR_BASE_ENV]: 'http://mirror.example' }),
+    /must use HTTPS/,
+  );
+});
 
 test('the production source resolves a verified release from the feed', async () => {
   const feed = await loopbackFeed();
@@ -96,6 +123,29 @@ test('the production source resolves a verified release from the feed', async ()
     const bytes = await resolved.download(feed.assetUrl);
     assert.equal(Buffer.from(bytes).toString('utf8'), feed.asset.toString('utf8'));
     assert.ok(feed.requests.includes('/repos/MetaCubeX/mihomo/releases/latest'));
+  } finally {
+    await feed.close();
+  }
+});
+
+test('the configured GitHub mirror serves release metadata and the core asset', async () => {
+  const feed = await loopbackFeed({ githubMirror: true });
+  try {
+    const source = createProductionCoreSource('stable', {
+      env: { [GITHUB_MIRROR_BASE_ENV]: `${feed.mirrorBase}/` },
+    });
+    const resolved = await source();
+    const asset = resolved.release.assets[0];
+    assert.ok(asset, 'the release feed did not return its core asset');
+    const bytes = await resolved.download(asset.url);
+
+    assert.equal(resolved.release.tag, 'v1.19.34');
+    assert.deepEqual(resolved.checksums, { 'mihomo-linux-amd64-v1.19.34.gz': feed.digest });
+    assert.equal(Buffer.from(bytes).toString('utf8'), feed.asset.toString('utf8'));
+    assert.ok(feed.requests.includes('/https://api.github.com/repos/MetaCubeX/mihomo/releases/latest'));
+    assert.ok(feed.requests.includes(
+      '/https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1.19.34.gz',
+    ));
   } finally {
     await feed.close();
   }
@@ -191,4 +241,9 @@ test('the built entry passes a release source into the wizard', () => {
   const call = /runWizard\(\{[\s\S]*?\}\)/.exec(entry);
   assert.ok(call, 'the CLI entry does not call runWizard');
   assert.match(call[0], /coreSource:/, 'the first-run wizard is called without a core source');
+  assert.match(
+    call[0],
+    /createProductionCoreSource\('stable',\s*\{\s*env\s*\}\)/,
+    'the production source does not receive the CLI environment for mirror selection',
+  );
 });

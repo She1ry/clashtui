@@ -94,6 +94,21 @@ exec clashtui --instance="$HOME/.local/share/clashtui/default" service run
 TUI 不会停止它们，环境重启后只有在启动入口再次调用该命令时才会恢复。
 `SIGTERM` 会协调停止子进程。ClashTui 不编辑外层启动入口，也不创建嵌套容器。
 
+### 首次设置时使用 GitHub 镜像
+
+如果这台机器能访问 GitHub 反代，但直接访问 GitHub 超时，可在首次设置时指定
+HTTPS 镜像地址：
+
+```sh
+CLASHTUI_GITHUB_MIRROR_BASE=https://gh-proxy.org "$HOME/.local/bin/clashtui"
+```
+
+镜像需要同时支持 GitHub 发布信息 API 路径和发布资产路径。ClashTui 只发送公开
+GET 请求；Mihomo 版本信息和核心压缩包都会经由该镜像获取。镜像也提供发布信息、
+摘要和下载内容，因此请选择你信任的 HTTPS 镜像。摘要校验能发现内容与镜像所报
+摘要不一致的情况；如果镜像同时替换摘要和压缩包，摘要本身无法验证镜像身份。
+该设置只影响首次安装核心，不改变 ClashTui 程序包的下载或后续核心维护命令。
+
 ## 用户配置、端口与 TUN
 
 用户配置位于 `${XDG_CONFIG_HOME}/clashtui/clashtui.yaml`；若

@@ -219,7 +219,7 @@ export async function run(
       io,
       env,
       interactive: process.stdin.isTTY === true,
-      coreSource: createProductionCoreSource('stable'),
+      coreSource: createProductionCoreSource('stable', { env }),
     });
   }
   if (action.startsWith('v2.') || MANAGED_BY_ORIGINAL_NAME.has(action)) {
