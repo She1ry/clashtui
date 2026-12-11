@@ -1,0 +1,36 @@
+[?25l [90mdaemon: online · connections: 3[39m
+    1 Overview       [90mfilter: none · 3/12 connections · read 11:59:58Z[39m
+    2 Proxies        [1m[34mhost                       destination       rule                down         up[39m[22m
+    3 Profiles       [1m[36m>  chatgpt.com                104.18.32.47:443  GPT           [96m 34 Mbit/s[36m [92m2.1 Mbit/s[39m[22m
+ [34m>● 4 Connections[39m       gstatic.com                142.250.4.94:443  GEOSITE/googl [96m524 Kbit/s[39m [92m 66 Kbit/s[39m
+    5 Logs              unknown                    20.205.243.166:22 MATCH         [96m8.4 Mbit/s[39m [92m4.2 Mbit/s[39m
+    6 Activity
+    7 System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Close connection] ·   [Close all] ·   [Refresh]
+ [32mok: profile refreshed[39m

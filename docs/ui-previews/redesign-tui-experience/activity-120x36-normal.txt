@@ -1,0 +1,36 @@
+ daemon: online · operations: 3 · filter: all
+    1 Overview       filter: all · 3/3 operations · read 11:59:58Z
+    2 Proxies        time        kind               state       elapsed operation
+    3 Profiles       >  11:59:30Z   proxy.group.test   running        4.2s op_test…
+    4 Connections       11:58:01Z   profile.refresh    succeeded      3.1s op_refresh…
+    5 Logs              11:40:02Z   profile.use        failed        900ms op_use…
+ >● 6 Activity
+    7 System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Operation details] ·   [Filter state] ·   [Cancel operation]
+ ok: profile refreshed

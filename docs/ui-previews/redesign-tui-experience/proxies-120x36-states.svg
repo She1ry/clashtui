@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="744" viewBox="0 0 1176 744">
+  <title>proxies 120×36 states</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#c4a000" font-weight="bold">! core is restarting; node tests are paused</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="48.0" xml:space="preserve" fill="#555753">group: PROXY · type: Selector · nodes: 5 · tested: 11:59:58Z</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    1 Overview       </text>
+    <text x="213.6" y="68.0" xml:space="preserve" fill="#555753">filter: none · sort: delay · round: testing (PROXY) · test: available</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="88.0" xml:space="preserve" fill="#3465a4">&gt;● 2 Proxies</text>
+    <text x="136.8" y="88.0" xml:space="preserve" fill="#d8d8d8">        </text>
+    <text x="213.6" y="88.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    3 Profiles       </text>
+    <text x="213.6" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="108.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Group PROXY</text>
+    <text x="328.8" y="108.0" xml:space="preserve" fill="#d8d8d8">                                                                              </text>
+    <text x="1077.6" y="108.0" xml:space="preserve" fill="#c4a000">[stale]</text>
+    <text x="1144.8" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    4 Connections    </text>
+    <text x="213.6" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="128.0" xml:space="preserve" fill="#3465a4">current: Los Angeles 01</text>
+    <text x="444.0" y="128.0" xml:space="preserve" fill="#d8d8d8">                                                                         </text>
+    <text x="1144.8" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    5 Logs           </text>
+    <text x="213.6" y="148.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="148.0" xml:space="preserve" fill="#c4a000">[ Testing current group 4s ]</text>
+    <text x="492.0" y="148.0" xml:space="preserve" fill="#d8d8d8">                                                                    </text>
+    <text x="1144.8" y="148.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    6 Activity       </text>
+    <text x="213.6" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="168.0" xml:space="preserve" fill="#cc0000">error: daemon connection closed</text>
+    <text x="520.8" y="168.0" xml:space="preserve" fill="#d8d8d8">                                                                 </text>
+    <text x="1144.8" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">    7 System         </text>
+    <text x="213.6" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="188.0" xml:space="preserve" fill="#c4a000">results are from an older profile · tested 11:59:58Z</text>
+    <text x="722.4" y="188.0" xml:space="preserve" fill="#d8d8d8">                                            </text>
+    <text x="1144.8" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="208.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="228.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="674.4" y="228.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="228.0" xml:space="preserve" fill="#06989a">╭──────────────────────────────────────────────╮</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="248.0" xml:space="preserve" fill="#3465a4" font-weight="bold">● Los Angeles 01</text>
+    <text x="376.8" y="248.0" xml:space="preserve" fill="#d8d8d8">                       </text>
+    <text x="597.6" y="248.0" xml:space="preserve" fill="#c4a000">[stale]</text>
+    <text x="664.8" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="248.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="248.0" xml:space="preserve" fill="#06989a">│</text>
+    <text x="693.6" y="248.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; Los Angeles 02</text>
+    <text x="847.2" y="248.0" xml:space="preserve" fill="#d8d8d8">                              </text>
+    <text x="1135.2" y="248.0" xml:space="preserve" fill="#06989a">│</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="268.0" xml:space="preserve" fill="#c4a000">42 ms · 11:59:58Z</text>
+    <text x="386.4" y="268.0" xml:space="preserve" fill="#d8d8d8">                             </text>
+    <text x="664.8" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="268.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="268.0" xml:space="preserve" fill="#06989a">│</text>
+    <text x="693.6" y="268.0" xml:space="preserve" fill="#cc0000">error</text>
+    <text x="741.6" y="268.0" xml:space="preserve" fill="#d8d8d8">                                         </text>
+    <text x="1135.2" y="268.0" xml:space="preserve" fill="#06989a">│</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="288.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="674.4" y="288.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="288.0" xml:space="preserve" fill="#06989a">╰──────────────────────────────────────────────╯</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="308.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="674.4" y="308.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="308.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="328.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Tokyo 01</text>
+    <text x="300.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                                      </text>
+    <text x="664.8" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="328.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="328.0" xml:space="preserve" fill="#3465a4" font-weight="bold">HK 01</text>
+    <text x="741.6" y="328.0" xml:space="preserve" fill="#d8d8d8">                                         </text>
+    <text x="1135.2" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="348.0" xml:space="preserve" fill="#c4a000">testing…</text>
+    <text x="300.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                                      </text>
+    <text x="664.8" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="348.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="348.0" xml:space="preserve" fill="#c4a000">timeout</text>
+    <text x="760.8" y="348.0" xml:space="preserve" fill="#d8d8d8">                                       </text>
+    <text x="1135.2" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="368.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="674.4" y="368.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="368.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="12.0" y="388.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="388.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="12.0" y="408.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="408.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="408.0" xml:space="preserve" fill="#3465a4" font-weight="bold">DIRECT</text>
+    <text x="280.8" y="408.0" xml:space="preserve" fill="#d8d8d8">                                        </text>
+    <text x="664.8" y="408.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="428.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="428.0" xml:space="preserve" fill="#4e9a06">0 ms · 11:59:58Z</text>
+    <text x="376.8" y="428.0" xml:space="preserve" fill="#d8d8d8">                              </text>
+    <text x="664.8" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="448.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Test current group] ·   [Select node] ·   [Filter nodes] · +1 more · C-k search</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="728.0" xml:space="preserve" fill="#c4a000">warn: results are from the previous profile</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+! core is restarting; node tests are paused
+  3 Profiles · Menu
+detail · Esc returns to the list
+╭──────────────────────────────────────────────────────────╮
+│Profile alpha                              [pending start]│
+│source: url · revision 4                                  │
+╰──────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────╮
+│Override & Schedule                                       │
+│override: script (asset_a)                                │
+│schedule: every 21600s · next 17:58:04Z                   │
+│draft: 299s (unsaved)                                     │
+│interval must be at least 300 seconds                     │
+│  ( Save schedule ) (draft is invalid)                    │
+│Esc cancels and keeps the saved value                     │
+read failed: read timed out; showing the last snapshot─────╯
+> [Use profile] · +3 more · C-k search
+warn: results are from the previous profile

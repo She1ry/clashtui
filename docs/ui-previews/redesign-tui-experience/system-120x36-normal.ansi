@@ -1,0 +1,36 @@
+[?25l [90mdaemon: online · core: running · mode: rule[39m
+    1 Overview       [90m╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮[39m
+    2 Proxies        [90m│[1m[34mInstance[39m[22m                                      [90m│[39m [90m│[1m[34mCore & Service[39m[22m                                [90m│[39m
+    3 Profiles       [90m│[39mid: default                                   [90m│[39m [90m│[39mcore: running                                 [90m│[39m
+    4 Connections    [90m│[39mbackend: unix:/run/clashtui/default.sock      [90m│[39m [90m│[39mversion: v1.19.29                             [90m│[39m
+    5 Logs           [90m│[39muser: ubuntu                                  [90m│[39m [90m│[39mservice: clashtui.service                     [90m│[39m
+    6 Activity       [90m│[39mcontroller: 127.0.0.1:9090                    [90m│[39m [90m│[39mstate: running                                [90m│[39m
+ [34m>● 7 System[39m         [90m│[39mmixed port: 7890                              [90m│[39m [90m│[39mpending ops: 1                                [90m│[39m
+                     [90m╰──────────────────────────────────────────────╯[39m [90m╰──────────────────────────────────────────────╯[39m
+                     [90m╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮[39m
+                     [90m│[1m[34mNetwork[39m[22m                                       [90m│[39m [90m│[1m[34mDoctor[39m[22m                                        [90m│[39m
+                     [90m│[39mmode: rule                                    [90m│[39m [90m│[32m[OK][90m [39mcore: core running v1.19.29              [90m│[39m
+                     [90m│[39mtun: disabled                                 [90m│[39m [90m│[32m[OK][90m [39mcontroller: controller reachable on 90   [90m│[39m
+                     [90m│[39mmixed port: 7890                              [90m│[39m [90m│[33m[WARN][90m [39mtun: TUN is disabled                   [90m│[39m
+                     [90m│[39mexit ip: 198.51.100.7                         [90m│[39m [90m│[SKIP] [39mnetwork: probe disabled in fixtures    [90m│[39m
+                     [90m╰──────────────────────────────────────────────╯[39m [90m│[39m                                              [90m│[39m
+                     [90m╭──────────────────────────────────────────────╮[39m
+                     [90m│[1m[34mSettings[39m[22m                                      [90m│[39m
+                     [90m│[39mmode draft: rule (saved, applied)             [90m│[39m
+                     [90m│[39mdisk: used 40.0 MiB · free 8.0 GiB            [90m│[39m
+                     [90m│[39mrevision: 12                                  [90m│[39m
+                     [90m│Enter Save commits the draft; Esc never save[39m  [90m│[39m
+                     [90m│read 11:59:58Z[39m                                [90m│[39m
+                     [90m│[39m                                              [90m│[39m
+                     [90m╰──────────────────────────────────────────────╯[39m
+
+
+
+
+
+
+
+
+
+ > [Set mode] ·   [Refresh] ·   [Restart core] · +1 more · C-k search
+ [32mok: profile refreshed[39m

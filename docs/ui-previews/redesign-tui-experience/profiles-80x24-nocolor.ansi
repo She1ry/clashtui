@@ -1,0 +1,24 @@
+[?25l [1mProfiles · [22mprofiles: 3 · draft: saved
+ [1m 1 Overview ·  2 Proxies · ●3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit[22m
+ detail · Esc returns to the list
+ ╭────────────────────────────────────────────────────────────────────────────╮
+ │[1mProfile alpha[22m                                                      [applied]│
+ │source: url · revision 4                                                    │
+ │active generation: gen_a1                                                   │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ╭────────────────────────────────────────────────────────────────────────────╮
+ │[1mActivation plan[22m                                                     [reload]│
+ │Use switches this profile with a reload                                     │
+ │! current ports match the saved generation                                  │
+ │revision 4 · generation gen_a1                                              │
+ │[1m> [ Use profile ][22m                                                           │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ╭────────────────────────────────────────────────────────────────────────────╮
+ │[1mQuota & Refresh[22m                                                             │
+ │quota: 30.0 GiB / 100 GiB                                                   │
+ │expires: 2026-12-31                                                         │
+ │refresh: ok 11:58:04Z · next 17:58:04Z                                      │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+
+ > [Use profile] ·   [Save schedule] · +2 more · C-k search
+ ok: profile refreshed

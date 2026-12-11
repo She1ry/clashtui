@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+echo "==> TypeScript typecheck"
+npm --prefix packages/clashtui run typecheck

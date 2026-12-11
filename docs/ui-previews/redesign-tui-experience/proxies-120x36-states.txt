@@ -1,0 +1,36 @@
+ ! core is restarting; node tests are paused
+ group: PROXY · type: Selector · nodes: 5 · tested: 11:59:58Z
+    1 Overview       filter: none · sort: delay · round: testing (PROXY) · test: available
+ >● 2 Proxies        ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+    3 Profiles       │Group PROXY                                                                              [stale]│
+    4 Connections    │current: Los Angeles 01                                                                         │
+    5 Logs           │[ Testing current group 4s ]                                                                    │
+    6 Activity       │error: daemon connection closed                                                                 │
+    7 System         │results are from an older profile · tested 11:59:58Z                                            │
+                     ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │● Los Angeles 01                       [stale]│ │> Los Angeles 02                              │
+                     │42 ms · 11:59:58Z                             │ │error                                         │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Tokyo 01                                      │ │HK 01                                         │
+                     │testing…                                      │ │timeout                                       │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮
+                     │DIRECT                                        │
+                     │0 ms · 11:59:58Z                              │
+                     ╰──────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Test current group] ·   [Select node] ·   [Filter nodes] · +1 more · C-k search
+ warn: results are from the previous profile

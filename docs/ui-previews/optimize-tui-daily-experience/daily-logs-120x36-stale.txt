@@ -1,0 +1,36 @@
+ ClashTui · 日常控制台 · 模式 已暂停 · 行数 18/18
+ 导航                日志                                                                                        已暂停
+    1 总览           日志 · 18 行 ─────────────────────────────────────────────────────────────────────────────────────
+    2 节点           时间      级别  内容
+    3 配置           11:59:00Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+    4 连接           11:59:01Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+ >● 5 日志           11:59:02Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+    6 活动           11:59:03Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+    7 系统           11:59:04Z 警告  controller slow: retrying the operation poll
+                     11:59:05Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+                     11:59:06Z 错误  group PROXY test failed: all probes timed out
+                     11:59:07Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+                     11:59:08Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+                     11:59:09Z 警告  controller slow: retrying the operation poll
+                     11:59:10Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+                     11:59:11Z 信息  profile alpha applied; generation gen_aaaaaaaaaaaaaaaaaaaaaaaa
+                     ↓ 6 · 共 18 项
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Tab 切区域          已暂停 · 18/18 行 · 过滤 无 · 读取 12:00:00Z
+ C-k 搜索            j/k 滚动 · 空格 恢复跟随 · / 过滤 · c 清空本地视图
+ > [ 暂停 / 跟随   ] ·   [ 过滤 / ] ·   [ 清空视图 c ] ·   [ 日志级别 l ] ·   [ 帮助 ? ]
+ warn: 状态读取失败，显示上次成功快照

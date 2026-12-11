@@ -1,0 +1,33 @@
+# Example sidecar settings for the Mihomo extensions.
+#
+# Copy to:  <config-dir>/extensions/extensions.toml
+# default:  ~/.config/clashtui/extensions/extensions.toml
+#
+# All extensions are OFF by default. With this file absent, or with
+# `enabled = false`, clashtui behaves exactly like upstream and Node.js is
+# NOT required. Nothing in this file is committed with real credentials.
+
+[script_override]
+enabled = false
+# v1 supports "node" (PATH lookup) or an absolute path to a Node.js binary.
+# Arbitrary command strings / shell expressions are rejected.
+runtime = "node"
+# `~` and relative paths (relative to the config dir) are accepted.
+script = "~/.config/clashtui/extensions/override.mjs"
+# 1..120000 ms. The child is killed and reaped on timeout.
+timeout_ms = 5000
+# Max bytes for script input and stdout. 1..67108864 (64 MiB). Default 4 MiB.
+max_output_bytes = 4194304
+
+[mixin]
+# Optional declarative config post-processing. OFF by default.
+# The file lives in the config dir (portable plugin layer).
+enabled = false
+file = "~/.config/clashtui/extensions/mixin.yaml"
+
+[snapshot]
+# Summary-only result record (time, status, counts). It never stores config
+# values, node secrets or subscription URLs. ON by default.
+enabled = true
+# Set to false on a shared host if the profile name itself is sensitive.
+include_profile = true

@@ -1,0 +1,22 @@
+mixed-port: 7890
+external-controller: 127.0.0.1:9090
+log-level: info
+mode: rule
+proxy-providers:
+  airport:
+    type: http
+    url: https://alpha.example.invalid/api/v1/client/subscribe?token=REDACTED
+    path: ./providers/airport.yaml
+    interval: 3600
+proxies:
+  - name: alpha-direct
+    type: direct
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - alpha-direct
+    use:
+      - airport
+rules:
+  - MATCH,PROXY

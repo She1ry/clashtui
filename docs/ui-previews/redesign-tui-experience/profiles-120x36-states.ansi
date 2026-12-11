@@ -1,0 +1,36 @@
+[?25l [1m[33m! core is restarting; node tests are paused[39m[22m
+ [90mprofiles: 3 · active: none · draft: unsaved[39m
+    1 Overview       [1m[34mprofile          state         rev[39m[22m      [90m╭────────────────────────────────────────────────────────╮[39m
+    2 Proxies        [1m[36m>  alpha            pending start   4[39m[22m   [90m│[1m[34mProfile alpha[39m[22m                            [33m[pending start][90m│[39m
+ [34m>● 3 Profiles[39m          beta airport     pending start   2   [90m│source: url · revision 4[39m                                [90m│[39m
+    4 Connections       gamma with a ver saved           1   [90m│saved generation: gen_a1[39m                                [90m│[39m
+    5 Logs                                                   [90m│[34mactive generation: gen_a1[39m                               [90m│[39m
+    6 Activity                                               [90m╰────────────────────────────────────────────────────────╯[39m
+    7 System                                                 [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mQuota & Refresh[39m[22m                                         [90m│[39m
+                                                             [90m│[39mquota: 30.0 GiB / 100 GiB                               [90m│[39m
+                                                             [90m│expires: 2026-12-31[39m                                     [90m│[39m
+                                                             [90m│[32mrefresh: ok 11:58:04Z · next 17:58:04Z[39m                  [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                                                             [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mActivation plan[39m[22m                                [33m[restart][90m│[39m
+                                                             [90m│[33mUse restarts the core[39m                                   [90m│[39m
+                                                             [90m│[33m! TUN would be enabled[39m                                  [90m│[39m
+                                                             [90m│[33m! mixed port 7890 → 7891[39m                                [90m│[39m
+                                                             [90m│[33m! old plan, re-read required[39m                            [90m│[39m
+                                                             [90m│revision 2 · generation gen_b1[39m                          [90m│[39m
+                                                             [90m│[31mplan is stale: re-read before Use[39m                       [90m│[39m
+                                                             [90m│[1m[36m> [ Use profile ][39m[22m                                       [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                                                             [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mOverride & Schedule[39m[22m                                     [90m│[39m
+                                                             [90m│override: script (asset_a)[39m                              [90m│[39m
+                                                             [90m│[39mschedule: every 21600s · next 17:58:04Z                 [90m│[39m
+                                                             [90m│[31mdraft: 299s (unsaved)[39m                                   [90m│[39m
+                                                             [90m│[31minterval must be at least 300 seconds[39m                   [90m│[39m
+                                                             [90m│[2m  ( Save schedule ) (draft is invalid)[22m[39m                  [90m│[39m
+                                                             [90m│Esc cancels and keeps the saved value[39m                   [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                     [31mread failed: read timed out; showing the last snapshot[39m
+ > [Use profile] ·   [Save schedule] ·   [Remove profile] · +1 more · C-k search
+ [33mwarn: results are from the previous profile[39m

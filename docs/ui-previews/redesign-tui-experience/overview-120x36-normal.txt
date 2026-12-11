@@ -1,0 +1,36 @@
+ daemon: online · core: running v1.19.29 · mode: rule · profile: alpha airport · node: Los Angeles
+ >● 1 Overview         ____ _           _   _____
+    2 Proxies         / ___| | __ _ ___| |_|_   _|   _ _ __
+    3 Profiles       | |   | |/ _` / __| __| | || | | | | |_
+    4 Connections    | |___| | (_| \__ \ |_  | || |_| | || |_|
+    5 Logs            \____|_|\__,_|___/\__| |_| \__,_|_|\__|
+    6 Activity       ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+    7 System         │General                                       │ │Traffic & Core                                │
+                     │daemon: online                                │ │connections: 12                               │
+                     │core: running v1.19.29                        │ │download: 10 Mbit/s                           │
+                     │mode: rule                                    │ │upload: 197 Kbit/s                            │
+                     │tun: disabled                                 │ │core: v1.19.29                                │
+                     │mixed port: 7890                              │ │state: running                                │
+                     │pending: 1 operation                          │ │pending: 1                                    │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Profile & Quota                               │ │Proxy & Egress                                │
+                     │profile: alpha airport                        │ │node: Los Angeles 01                          │
+                     │source: url                                   │ │latency: 42 ms 11:59:58Z                      │
+                     │state: applied                                │ │group: PROXY                                  │
+                     │quota: 30.0 GiB / 100 GiB                     │ │egress IP: 198.51.100.7                       │
+                     │expires: 2026-12-31                           │ │checked: 11:50:00Z                            │
+                     │refresh: ok 11:58:04Z · next 17:58:04Z        │ │results: current                              │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+                     │Issues & Activity                                                                        [clear]│
+                     │no blocking issue                                                                               │
+                     │11:58:04Z profile.refresh succeeded                                                             │
+                     │11:59:30Z proxy.group.test running                                                              │
+                     ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+ > [Check exit IP] ·   [Open Proxies] ·   [Refresh profile] · +1 more · C-k search
+ ok: profile refreshed

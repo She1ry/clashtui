@@ -1,0 +1,195 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (e.g. v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validate release tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      sha: ${{ steps.tag.outputs.sha }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Resolve existing tag
+        id: tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          git check-ref-format "refs/tags/$RELEASE_TAG"
+          SHA=$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.tag.outputs.sha }}
+
+      - name: Check package version
+        id: version
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["RELEASE_TAG"]
+          match = re.fullmatch(r"v([0-9]+\.[0-9]+\.[0-9]+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?", tag)
+          if not match:
+              raise SystemExit(f"Invalid release tag: {tag}")
+          package_version = json.loads(
+              Path("packages/clashtui/package.json").read_text()
+          )["version"]
+          if package_version != match[1]:
+              raise SystemExit(
+                  f"packages/clashtui/package.json version {package_version} "
+                  f"does not match {tag}"
+              )
+          changelog = Path("CHANGELOG.md").read_text()
+          if not any(line.startswith(f"## [{package_version}] ")
+                     for line in changelog.splitlines()):
+              raise SystemExit(
+                  f"CHANGELOG.md has no ## [{package_version}] release section"
+              )
+          bootstrap = Path("bootstrap/clashtui-bootstrap.sh").read_text()
+          if not re.search(rf'^PINNED_TAG="{re.escape(tag)}"$', bootstrap, re.MULTILINE):
+              raise SystemExit(
+                  f"bootstrap PINNED_TAG does not match {tag}"
+              )
+          default_repo = re.search(r'^DEFAULT_REPO="([^"]+)"$', bootstrap, re.MULTILINE)
+          if default_repo is None or default_repo[1] != "She1ry/clashtui":
+              raise SystemExit(
+                  "bootstrap DEFAULT_REPO must be She1ry/clashtui"
+              )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"prerelease={str(match[2] is not None).lower()}\n")
+
+  build:
+    name: Check and package
+    needs: prepare
+    uses: ./.github/workflows/ci.yml
+    with:
+      source-ref: ${{ needs.prepare.outputs.sha }}
+
+  publish:
+    name: Publish release
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+
+      - name: Download TypeScript package
+        uses: actions/download-artifact@v6
+        with:
+          name: TypeScript_Package
+          path: ./node-artifacts
+
+      - name: Prepare release assets
+        run: |
+          tarball=$(ls ./node-artifacts/*.tgz)
+          cp "$tarball" "clashtui-node-${RELEASE_TAG}.tgz"
+          sha256sum "clashtui-node-${RELEASE_TAG}.tgz" > "clashtui-node-${RELEASE_TAG}.tgz.sha256"
+
+          # The bootstrap is version-pinned to this tag; a mismatch would make the
+          # published script point somewhere else, so it fails the release.
+          cp bootstrap/clashtui-bootstrap.sh "clashtui-bootstrap-${RELEASE_TAG}.sh"
+          chmod +x "clashtui-bootstrap-${RELEASE_TAG}.sh"
+          if ! grep -q "^PINNED_TAG=\"${RELEASE_TAG}\"$" "clashtui-bootstrap-${RELEASE_TAG}.sh"; then
+            echo "bootstrap/clashtui-bootstrap.sh is not pinned to ${RELEASE_TAG}" >&2
+            exit 1
+          fi
+          sha256sum "clashtui-bootstrap-${RELEASE_TAG}.sh" > "clashtui-bootstrap-${RELEASE_TAG}.sh.sha256"
+
+      - name: Generate release body
+        env:
+          REPO: ${{ github.repository }}
+          RELEASE_PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        shell: python
+        run: |
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["RELEASE_TAG"]
+          version = tag.removeprefix("v")
+          base_version = version.split("-", 1)[0].split("+", 1)[0]
+          heading = next((line.removeprefix("## ") for line in
+                          Path("CHANGELOG.md").read_text().splitlines()
+                          if line.startswith(f"## [{version}] ") or
+                          line.startswith(f"## [{base_version}] ")), None)
+          if heading is None:
+              raise SystemExit(f"CHANGELOG.md has no release section for {version}")
+          url = f"https://github.com/{os.environ['REPO']}/blob/{tag}/CHANGELOG.md"
+          anchor = re.sub(r"[^a-z0-9 -]", "", heading.lower()).strip().replace(" ", "-")
+          body = f"Please see [CHANGELOG-{tag}]({url}#{anchor})\n"
+          body += (
+              "\nRelease assets:\n"
+              "- `clashtui-node-{tag}.tgz` — the TypeScript package, requiring "
+              "Node.js >= 22.\n"
+              "- `clashtui-node-{tag}.tgz.sha256` — its checksum.\n"
+              "- `clashtui-bootstrap-{tag}.sh` — the Linux bootstrap: checks the "
+              "host, verifies the tarball against its checksum before installing "
+              "into `$HOME/.local`, then runs first-run setup.\n"
+              "- `clashtui-bootstrap-{tag}.sh.sha256` — its checksum.\n"
+          ).format(tag=tag)
+          if os.environ["RELEASE_PRERELEASE"] == "true":
+              body += (
+                  f"\nThis is a prerelease (`{tag}`) for evaluation. See "
+                  "docs/INSTALL-LINUX.md for the supported Linux setup.\n"
+              )
+          else:
+              body += (
+                  f"\nThis is the stable release `{tag}`. Fresh setup does not "
+                  "import retired direct-write configuration files. An existing "
+                  "managed v2 instance exports to the new user YAML only when "
+                  "that file is absent. See docs/INSTALL-LINUX.md.\n"
+              )
+          Path("release.txt").write_text(body)
+
+      - name: Verify tag still points to the checked commit
+        env:
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          git fetch --force origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$RELEASE_SHA"
+
+      - name: Upload release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
+          body_path: release.txt
+          fail_on_unmatched_files: true
+          files: |
+            clashtui-node-${{ needs.prepare.outputs.tag }}.tgz
+            clashtui-node-${{ needs.prepare.outputs.tag }}.tgz.sha256
+            clashtui-bootstrap-${{ needs.prepare.outputs.tag }}.sh
+            clashtui-bootstrap-${{ needs.prepare.outputs.tag }}.sh.sha256

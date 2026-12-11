@@ -1,0 +1,24 @@
+[?25l [1mClashTui · [22mdaemon: online · core: running v1.19.29 · mode: rule · profile: alp
+ [1m●1 Overview ·  2 Proxies ·  3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit[22m
+ [1mGeneral[22m
+ daemon: online
+ core: running v1.19.29
+ [1mTraffic & Core[22m
+ connections: 12
+ [1mProfile & Quota[22m
+ profile: alpha airport
+ source: url
+ [1mProxy & Egress[22m
+ node: Los Angeles 01
+ latency: 42 ms 11:59:58Z
+ [1mIssues & Activity[22m
+ no blocking issue
+ 11:58:04Z profile.refresh succeeded
+ 11:59:30Z proxy.group.test running
+
+
+
+
+
+ > [Check exit IP] ·   [Open Proxies] · +2 more · C-k search
+ ok: profile refreshed

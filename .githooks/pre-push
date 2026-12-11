@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+echo "==> TypeScript build + tests"
+npm --prefix packages/clashtui test

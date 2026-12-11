@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="504" viewBox="0 0 664 504">
+  <title>connections 80×24 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#06989a" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="28.0" xml:space="preserve" fill="#555753"> · 连接数 3 条 · 刷新 12:00:00Z</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#06989a" font-weight="bold"> 1 总览 ·  2 节点 ·  3 配置 · ●4 连接 ·  5 日志 ·  6 活动 ·  7 系统</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接</text>
+    <text x="52.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                                                                      </text>
+    <text x="612.0" y="68.0" xml:space="preserve" fill="#555753">3 条</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接列表 · 3 条</text>
+    <text x="140.0" y="88.0" xml:space="preserve" fill="#555753"> ──────────────────────────────────────────────────────────────</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="108.0" xml:space="preserve" fill="#555753">  目标                                   规则         节点           累计     </text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="128.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; api.github.com:443                     DOMAIN-SUFF… JP 东京 01 ·…  1.5 MiB  </text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">   cdn.example.net:443                    IP-CIDR      US 洛杉矶 01…  32.0 MiB</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">   未上报                                 未上报       未上报         未上报</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="448.0" xml:space="preserve" fill="#555753">j/k 移动 · Enter 详情 · x 关闭 · X 全部关闭</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="468.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 详情 ↵ ] · </text>
+    <text x="140.0" y="468.0" xml:space="preserve" fill="#d8d8d8">  [ 过滤 / ] ·   [ 关闭连接 x ] ·   [ 更多 2 ▼ ]</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="488.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

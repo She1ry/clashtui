@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="504" viewBox="0 0 792 504">
+  <title>overview 80×24 nocolor</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">ClashTui · </text>
+    <text x="127.2" y="28.0" xml:space="preserve" fill="#d8d8d8">daemon: online · core: running v1.19.29 · mode: rule · profile: alp</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="48.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">●1 Overview ·  2 Proxies ·  3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="68.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">General</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> daemon: online</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> core: running v1.19.29</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="128.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">Traffic &amp; Core</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8"> connections: 12</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="168.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">Profile &amp; Quota</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8"> profile: alpha airport</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8"> source: url</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="228.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">Proxy &amp; Egress</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8"> node: Los Angeles 01</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8"> latency: 42 ms 11:59:58Z</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="288.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">Issues &amp; Activity</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8"> no blocking issue</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8"> 11:58:04Z profile.refresh succeeded</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8"> 11:59:30Z proxy.group.test running</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Check exit IP] ·   [Open Proxies] · +2 more · C-k search</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8"> ok: profile refreshed</text>
+  </g>
+</svg>

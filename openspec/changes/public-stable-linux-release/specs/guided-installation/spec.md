@@ -1,0 +1,44 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: Bootstrap installs the selected release package
+安装入口 SHALL 检查 Linux、Node.js 22+、npm 和发布所支持的架构，不得只因发行版 ID 拒绝安装；并 SHALL 只安装用户明确选择的 GitHub Release 包。安装包 SHALL 在安装前通过对应 SHA-256 校验，且 SHALL 安装到当前用户可写的 prefix。
+
+#### Scenario: Install the selected preview
+- **WHEN** 用户启动一个指向某个稳定版或预览版 tag 的安装入口
+- **THEN** 安装器显示该 tag 与发布通道，校验匹配的 tarball 后安装它，不静默改装其他版本
+
+#### Scenario: Package checksum mismatch
+- **WHEN** tarball 的 SHA-256 与发布校验文件不符
+- **THEN** 安装器拒绝安装，保留当前已安装包并报告校验失败
+
+#### Scenario: Unlisted Linux distribution
+- **WHEN** Linux 主机满足架构与运行时要求，但发行版 ID 未列入实测矩阵
+- **THEN** 安装器继续能力预检，不因发行版名称单独拒绝；若缺少必要能力则说明具体缺项
+
+### Requirement: Unsupported hosts fail before mutation
+自动设置 SHALL 面向 Linux 的 `amd64` 和 `arm64`，不得要求特定发行版 ID。预检 SHALL 识别 Node.js 22+、npm、可用服务管理器或外部启动入口，并在下载核心、创建实例或注册服务前报告无法满足的条件。
+
+#### Scenario: Unsupported distribution or architecture
+- **WHEN** 主机不是 Linux、架构不受发布支持，或 Node.js/npm 不满足要求
+- **THEN** 安装器报告检测到的环境和缺项，不修改系统、实例数据或服务
+
+#### Scenario: No native service manager
+- **WHEN** Linux 主机没有受支持的服务管理器，但用户可配置环境现有的启动入口
+- **THEN** 设置提供可直接调用的常驻启动命令与配置说明，不要求嵌套容器、systemd 或额外镜像
+
+#### Scenario: Existing proxy conflict
+- **WHEN** 目标服务名或端口由其他实例占用且无法确认属于本次设置
+- **THEN** 安装器列出冲突并提供改选端口或退出，不停止服务、不结束进程、不覆盖其配置
+
+### Requirement: First-run wizard creates a fresh managed instance
+首次设置 SHALL 用交互式步骤收集必要选项，复用托管实例的数据模型、核心验证和检测到的服务运行方式。默认实例位于 `${XDG_DATA_HOME:-$HOME/.local/share}/clashtui/default`；完成后，直接运行 `clashtui` SHALL 打开该实例的托管 TUI。
+
+#### Scenario: Fresh supported host
+- **WHEN** 用户在通过预检的 Linux 环境确认新建实例
+- **THEN** 系统创建 schema-v3 实例，安装经可信摘要与候选配置预检的 Mihomo 核心，并注册独立 manager/core 服务；没有受支持服务管理器时显示所需启动入口及其运行结果
+
+#### Scenario: First profile is not configured
+- **WHEN** 用户完成实例、核心和服务设置但尚未添加订阅
+- **THEN** 系统保留空配置并进入可用的托管界面，提供添加配置的下一步，不生成示例订阅或伪造运行状态

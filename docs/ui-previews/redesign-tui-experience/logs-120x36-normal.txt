@@ -1,0 +1,36 @@
+ daemon: online · logs: 3 · mode: following
+    1 Overview       filter: none · 3/128 lines · following · read 11:59:58Z
+    2 Proxies        11:59:30Z info    proxy group PROXY delay test started (74 nodes, concurrency 5)
+    3 Profiles       11:59:34Z warning 9 of 74 nodes timed out; last snapshot kept
+    4 Connections    11:59:58Z debug   dial 104.18.32.47:443 via Los Angeles 01 in 42ms
+ >● 5 Logs
+    6 Activity
+    7 System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Pause stream] ·   [Follow tail] ·   [Filter lines] · +1 more · C-k search
+ ok: profile refreshed

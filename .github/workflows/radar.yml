@@ -1,0 +1,129 @@
+name: Ecosystem radar
+
+on:
+  schedule:
+    # 每月 1 日 03:00 UTC：上月窗口已完整关闭
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 目标月份 YYYY-MM（默认当前 UTC 月）
+        required: false
+        type: string
+
+# 唯一写目标是 docs/radar/；不开 pull-request，避免 fork 接触采集与模型路径
+permissions:
+  contents: write
+
+concurrency:
+  group: ecosystem-radar
+  cancel-in-progress: false
+
+env:
+  WORKDIR: packages/clashtui
+
+jobs:
+  collect:
+    name: Collect upstream raw data
+    runs-on: ubuntu-latest
+    outputs:
+      month: ${{ steps.month.outputs.value }}
+    defaults:
+      run:
+        working-directory: packages/clashtui
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: packages/clashtui/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Resolve month
+        id: month
+        env:
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          if [ -n "$INPUT_MONTH" ]; then
+            echo "value=$INPUT_MONTH" >> "$GITHUB_OUTPUT"
+          else
+            # 每月 1 日运行，报告对象是刚结束的月份
+            echo "value=$(date -u -d 'last month' +%Y-%m)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Collect (GitHub API only, no model calls)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MONTH: ${{ steps.month.outputs.value }}
+        run: node scripts/radar/collect.mjs --month "$MONTH" --out .radar-work
+      - uses: actions/upload-artifact@v6
+        with:
+          name: radar-raw-${{ steps.month.outputs.value }}
+          path: packages/clashtui/.radar-work/raw/*.json
+          retention-days: 30
+
+  digest:
+    name: Render and commit monthly report
+    needs: collect
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/clashtui
+    steps:
+      # 月报只提交到 main：手动触发可能来自任意分支，提交到触发分支会把
+      # 月报写进没人会看的地方。
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: packages/clashtui/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Download collected raw
+        uses: actions/download-artifact@v6
+        with:
+          name: radar-raw-${{ needs.collect.outputs.month }}
+          path: packages/clashtui/.radar-work/raw
+      # 摘要只读 artifact，不再联网采集；模型层可选，未配置时确定性降级
+      - name: Digest (reads raw artifact only, no collection)
+        env:
+          RADAR_LLM: ${{ vars.RADAR_LLM }}
+          RADAR_LLM_BASE_URL: ${{ vars.RADAR_LLM_BASE_URL }}
+          RADAR_LLM_MODEL: ${{ vars.RADAR_LLM_MODEL }}
+          RADAR_LLM_API_KEY: ${{ secrets.RADAR_LLM_API_KEY }}
+          MONTH: ${{ needs.collect.outputs.month }}
+        run: |
+          node scripts/radar/digest.mjs \
+            --raw .radar-work/raw \
+            --out "$GITHUB_WORKSPACE/docs/radar" \
+            --month "$MONTH"
+      - name: Verify citations against raw
+        env:
+          MONTH: ${{ needs.collect.outputs.month }}
+        run: |
+          node scripts/radar/verify.mjs \
+            --raw .radar-work/raw \
+            --report "$GITHUB_WORKSPACE/docs/radar/$MONTH.md"
+      - name: Commit (docs/radar only; nothing changed means no commit)
+        env:
+          MONTH: ${{ needs.collect.outputs.month }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          if [ -z "$(git status --porcelain -- docs/radar)" ]; then
+            echo "本月无变化，不产生提交"
+            exit 0
+          fi
+          git add -- docs/radar
+          node packages/clashtui/scripts/radar/commit-guard.mjs
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "radar: $MONTH ecosystem digest"
+          git push origin HEAD:main

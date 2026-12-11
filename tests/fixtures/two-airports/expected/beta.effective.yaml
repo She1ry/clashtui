@@ -1,0 +1,30 @@
+mixed-port: 7890
+external-controller: 127.0.0.1:19090
+secret: fixture-controller-secret
+log-level: debug
+mode: rule
+tun:
+  enable: false
+dns:
+  enable: false
+keep-alive-interval: 30
+proxy-providers:
+  airport:
+    type: http
+    url: https://beta.example.invalid/api/v1/client/subscribe?token=REDACTED
+    path: ./providers/airport.yaml
+    interval: 7200
+proxies:
+  - name: beta-direct
+    type: direct
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - beta-direct
+    use:
+      - airport
+rules:
+  - MATCH,PROXY
+  - DOMAIN-SUFFIX,script.beta.example,PROXY
+  - DOMAIN-SUFFIX,mixin.beta.example,PROXY

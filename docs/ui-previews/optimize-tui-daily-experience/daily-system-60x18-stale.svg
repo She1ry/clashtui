@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="384" viewBox="0 0 504 384">
+  <title>system 60×18 stale</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8">  7 系统 · 菜单</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">系统</text>
+    <text x="44.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                                          </text>
+    <text x="380.0" y="48.0" xml:space="preserve" fill="#c4a000">有待重启的变更</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">核心</text>
+    <text x="44.0" y="68.0" xml:space="preserve" fill="#555753"> ───────────────────────────────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#555753"> 状态   </text>
+    <text x="76.0" y="88.0" xml:space="preserve" fill="#4e9a06">运行中</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#555753"> 版本   </text>
+    <text x="76.0" y="108.0" xml:space="preserve" fill="#d8d8d8">v1.19.29</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#555753"> 模式   </text>
+    <text x="76.0" y="128.0" xml:space="preserve" fill="#d8d8d8">Rule 规则</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#555753"> TUN    关闭</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#555753"> 端口   </text>
+    <text x="76.0" y="168.0" xml:space="preserve" fill="#d8d8d8">7890 (混合)</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#555753"> 服务   </text>
+    <text x="76.0" y="188.0" xml:space="preserve" fill="#d8d8d8">active</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#3465a4" font-weight="bold">维护</text>
+    <text x="44.0" y="208.0" xml:space="preserve" fill="#555753"> ───────────────────────────────────────────────────────</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#555753"> 待处理 </text>
+    <text x="76.0" y="228.0" xml:space="preserve" fill="#c4a000">1 项</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#555753"> 修订   </text>
+    <text x="76.0" y="248.0" xml:space="preserve" fill="#c4a000">revision 7 · 待重启</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#555753"> 磁盘   1.0 GiB 已用 · 10.0 GiB 可用</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#555753"> 出口   </text>
+    <text x="76.0" y="288.0" xml:space="preserve" fill="#d8d8d8">198.51.100.7</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#555753"> 后端   systemd</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#555753">m 模式 · Enter 保存 · R 重启内核 · X 停止内核</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 切换模式 m ] · </text>
+    <text x="164.0" y="348.0" xml:space="preserve" fill="#d8d8d8">  [ 保存设置 ↵ ] ·   [ 更多 5 ▼ ]</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#c4a000">warn: 状态读取失败，显示上次成功快照</text>
+  </g>
+</svg>

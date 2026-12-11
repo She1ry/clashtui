@@ -1,0 +1,36 @@
+ ✖ core is stopped: node tests and profile switches are blocked — System
+ group: PROXY · type: Selector · nodes: 5 · tested: 11:59:58Z
+    1 Overview       filter: none · sort: delay · round: idle · test: core stopped
+ >● 2 Proxies        ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+    3 Profiles       │Group PROXY                                                                     [tests disabled]│
+    4 Connections    │current: Los Angeles 01                                                                         │
+    5 Logs           │round: no automatic round on this visit yet                                                     │
+    6 Activity       │error: daemon offline                                                                           │
+    7 System         ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │● Los Angeles 01                              │ │> Los Angeles 02                              │
+                     │disabled · 11:59:58Z                          │ │disabled · 11:59:58Z                          │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Tokyo 01                                      │ │HK 01                                         │
+                     │disabled                                      │ │disabled                                      │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮
+                     │DIRECT                                        │
+                     │disabled · 11:59:58Z                          │
+                     ╰──────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Test current group] (core stopped) ·   [Filter nodes] · +2 more · C-k search
+ fail: last action failed: daemon offline

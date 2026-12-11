@@ -1,0 +1,18 @@
+[?25l[1m[33m! core is restarting; node tests are paused[39m[22m
+  2 Proxies · Menu
+[90mfilter: none · sort: delay · round: testing (PROXY) · test: [39m
+[90m╭──────────────────────────────────────────────────────────╮[39m
+[90m│[1m[34mGroup PROXY[39m[22m                                        [33m[stale][90m│[39m
+[90m│[34mcurrent: Los Angeles 01[39m                                   [90m│[39m
+[90m│[33m[ Testing current group 4s ][39m                              [90m│[39m
+[90m│[31merror: daemon connection closed[39m                           [90m│[39m
+[90m│[33mresults are from an older profile · tested 11:59:58Z[39m      [90m│[39m
+[90m╰──────────────────────────────────────────────────────────╯[39m
+[1m[34mnode                                                delay[39m[22m
+[34m ● Los Angeles 01                                      42 ms[39m
+[1m[36m>  Los Angeles 02                                      error[39m[22m
+   Tokyo 01                                         testing…
+   HK 01                                             timeout
+   DIRECT                                               0 ms
+> [Test current group] · +3 more · C-k search
+[33mwarn: results are from the previous profile[39m

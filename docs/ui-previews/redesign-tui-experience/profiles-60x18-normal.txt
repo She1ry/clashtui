@@ -1,0 +1,18 @@
+  3 Profiles · Menu
+detail · Esc returns to the list
+╭──────────────────────────────────────────────────────────╮
+│Profile alpha                                    [applied]│
+│source: url · revision 4                                  │
+╰──────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────╮
+│Activation plan                                   [reload]│
+│Use switches this profile with a reload                   │
+│! current ports match the saved generation                │
+│revision 4 · generation gen_a1                            │
+│> [ Use profile ]                                         │
+╰──────────────────────────────────────────────────────────╯
+
+
+
+> [Use profile] · +3 more · C-k search
+ok: profile refreshed

@@ -1,0 +1,4 @@
+prepend-rules:
+  - DOMAIN-SUFFIX,mixin.alpha.example,PROXY
+set:
+  unified-delay: true

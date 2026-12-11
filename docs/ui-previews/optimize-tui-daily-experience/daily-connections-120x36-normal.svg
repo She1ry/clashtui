@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="744" viewBox="0 0 984 744">
+  <title>connections 120×36 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#06989a" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="28.0" xml:space="preserve" fill="#555753"> · 连接数 3 条 · 刷新 12:00:00Z</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">导航</text>
+    <text x="52.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                </text>
+    <text x="180.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接</text>
+    <text x="212.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                                                                                          </text>
+    <text x="932.0" y="48.0" xml:space="preserve" fill="#555753">3 条</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    1 总览           </text>
+    <text x="180.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接列表 · 3 条</text>
+    <text x="300.0" y="68.0" xml:space="preserve" fill="#555753"> ────────────────────────────────────────</text>
+    <text x="628.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接详情</text>
+    <text x="692.0" y="68.0" xml:space="preserve" fill="#555753"> ─────────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    2 节点           </text>
+    <text x="180.0" y="88.0" xml:space="preserve" fill="#555753">  目标                 规则       节点         累计      目标   </text>
+    <text x="692.0" y="88.0" xml:space="preserve" fill="#d8d8d8">api.github.com:443</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    3 配置           </text>
+    <text x="180.0" y="108.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; api.github.com:443   DOMAIN-SU… JP 东京 01…  1.5 MiB  </text>
+    <text x="628.0" y="108.0" xml:space="preserve" fill="#555753"> 规则   </text>
+    <text x="692.0" y="108.0" xml:space="preserve" fill="#d8d8d8">DOMAIN-SUFFIX</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="128.0" xml:space="preserve" fill="#3465a4">&gt;● 4 连接</text>
+    <text x="92.0" y="128.0" xml:space="preserve" fill="#d8d8d8">             cdn.example.net:443  IP-CIDR    US 洛杉矶 0… 32.0 MiB </text>
+    <text x="628.0" y="128.0" xml:space="preserve" fill="#555753"> 链路   </text>
+    <text x="692.0" y="128.0" xml:space="preserve" fill="#d8d8d8">PROXY → 自动选择 → JP 东京 01 · I…</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    5 日志             未上报               未上报     未上报       未上报   </text>
+    <text x="628.0" y="148.0" xml:space="preserve" fill="#555753"> 下行   </text>
+    <text x="692.0" y="148.0" xml:space="preserve" fill="#34e2e2">1.5 MiB</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    6 活动                                                                   </text>
+    <text x="628.0" y="168.0" xml:space="preserve" fill="#555753"> 上行   </text>
+    <text x="692.0" y="168.0" xml:space="preserve" fill="#8ae234">20.0 KiB</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">    7 系统                                                                   </text>
+    <text x="628.0" y="188.0" xml:space="preserve" fill="#555753"> ID     conn-1</text>
+    <text x="12.0" y="668.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="668.0" xml:space="preserve" fill="#555753">Tab 切区域</text>
+    <text x="12.0" y="688.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="688.0" xml:space="preserve" fill="#555753">C-k 搜索</text>
+    <text x="84.0" y="688.0" xml:space="preserve" fill="#d8d8d8">            </text>
+    <text x="180.0" y="688.0" xml:space="preserve" fill="#555753">j/k 移动 · Enter 详情 · x 关闭 · X 全部关闭</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="708.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 详情 ↵ ] · </text>
+    <text x="140.0" y="708.0" xml:space="preserve" fill="#d8d8d8">  [ 过滤 / ] ·   [ 关闭连接 x ] ·   [ 关闭全部 X ] ·   [ 帮助 ? ]</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="728.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

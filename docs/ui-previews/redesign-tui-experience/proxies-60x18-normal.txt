@@ -1,0 +1,18 @@
+  2 Proxies · Menu
+filter: none · sort: delay · round: done (PROXY) · test: ava
+╭──────────────────────────────────────────────────────────╮
+│Group PROXY                                               │
+│current: Los Angeles 01                                   │
+│[ round done 4s ]                                         │
+╰──────────────────────────────────────────────────────────╯
+node                                                delay
+ ● Los Angeles 01                                      42 ms
+>  Los Angeles 02                                     187 ms
+   Tokyo 01                                         testing…
+   HK 01                                             timeout
+   DIRECT                                               0 ms
+
+
+
+> [Test current group] · +3 more · C-k search
+ok: profile refreshed

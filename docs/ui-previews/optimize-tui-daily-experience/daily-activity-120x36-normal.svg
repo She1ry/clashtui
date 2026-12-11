@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="744" viewBox="0 0 984 744">
+  <title>activity 120×36 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#06989a" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="28.0" xml:space="preserve" fill="#555753"> · 页 1 · 总数 150</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">导航</text>
+    <text x="52.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                </text>
+    <text x="180.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">活动</text>
+    <text x="212.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                                                                                      </text>
+    <text x="900.0" y="48.0" xml:space="preserve" fill="#555753">4/150 条</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    1 总览           </text>
+    <text x="180.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">活动 · 全部  第 1 页 · 共 150 条 · 还有更早历史（n）</text>
+    <text x="596.0" y="68.0" xml:space="preserve" fill="#555753"> ─────</text>
+    <text x="644.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">操作详情</text>
+    <text x="708.0" y="68.0" xml:space="preserve" fill="#555753"> ───────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    2 节点           </text>
+    <text x="180.0" y="88.0" xml:space="preserve" fill="#555753">  类型                          开始      状态   耗时    </text>
+    <text x="636.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="644.0" y="88.0" xml:space="preserve" fill="#555753"> 类型   </text>
+    <text x="708.0" y="88.0" xml:space="preserve" fill="#d8d8d8">proxy.test</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    3 配置           </text>
+    <text x="180.0" y="108.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; proxy.test                    11:59:40Z 进行中 —       </text>
+    <text x="636.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="644.0" y="108.0" xml:space="preserve" fill="#555753"> 状态   </text>
+    <text x="708.0" y="108.0" xml:space="preserve" fill="#c4a000">进行中</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    4 连接           </text>
+    <text x="180.0" y="128.0" xml:space="preserve" fill="#cc0000">  profile.refresh               11:55:00Z 失败   2m30s   </text>
+    <text x="636.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="644.0" y="128.0" xml:space="preserve" fill="#555753"> 开始   </text>
+    <text x="708.0" y="128.0" xml:space="preserve" fill="#d8d8d8">11:59:40Z</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    5 日志           </text>
+    <text x="180.0" y="148.0" xml:space="preserve" fill="#4e9a06">  profile.use                   11:50:00Z 成功   12.0 s  </text>
+    <text x="636.0" y="148.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="644.0" y="148.0" xml:space="preserve" fill="#555753"> 更新   </text>
+    <text x="708.0" y="148.0" xml:space="preserve" fill="#d8d8d8">11:59:58Z</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="168.0" xml:space="preserve" fill="#3465a4">&gt;● 6 活动</text>
+    <text x="92.0" y="168.0" xml:space="preserve" fill="#d8d8d8">           </text>
+    <text x="180.0" y="168.0" xml:space="preserve" fill="#555753">  core.restart                  11:40:00Z 已取消 1.0 s   </text>
+    <text x="636.0" y="168.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="644.0" y="168.0" xml:space="preserve" fill="#555753"> 耗时   </text>
+    <text x="708.0" y="168.0" xml:space="preserve" fill="#d8d8d8">—</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">    7 系统                                                                     </text>
+    <text x="644.0" y="188.0" xml:space="preserve" fill="#555753"> 阶段   </text>
+    <text x="708.0" y="188.0" xml:space="preserve" fill="#d8d8d8">testing</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8">                                                                               </text>
+    <text x="644.0" y="208.0" xml:space="preserve" fill="#555753"> 错误   无</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8">                                                                               </text>
+    <text x="644.0" y="228.0" xml:space="preserve" fill="#555753"> 结果   未上报</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                                                                               </text>
+    <text x="644.0" y="248.0" xml:space="preserve" fill="#555753"> ID     op_aaaaaaaaaaaaaaaaaaaaaaaa</text>
+    <text x="12.0" y="668.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="668.0" xml:space="preserve" fill="#555753">Tab 切区域</text>
+    <text x="12.0" y="688.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="688.0" xml:space="preserve" fill="#555753">C-k 搜索</text>
+    <text x="84.0" y="688.0" xml:space="preserve" fill="#d8d8d8">            </text>
+    <text x="180.0" y="688.0" xml:space="preserve" fill="#555753">j/k 移动 · Enter 详情 · f 过滤 · n/p 翻页</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="708.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 详情 ↵ ] · </text>
+    <text x="140.0" y="708.0" xml:space="preserve" fill="#d8d8d8">  [ 过滤 f ] ·   [ 更早记录 n ] ·   [ 较新记录 p ] ·   [ 更多 2 ▼ ]</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="728.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

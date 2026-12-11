@@ -1,0 +1,4 @@
+.vscode
+
+packages/clashtui/artifacts/
+*.tgz

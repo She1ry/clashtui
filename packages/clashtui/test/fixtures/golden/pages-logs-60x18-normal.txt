@@ -1,0 +1,18 @@
+  5 Logs · Menu
+filter: none · 4/4 lines · following · read 12:00:00Z
+11:59:57Z info    start profile alpha airport · generation …
+11:59:58Z warning controller slow: retrying in 250ms
+11:59:59Z error   group PROXY probe timed out after 5000ms
+12:00:00Z info    mode set to rule · 1 connection
+
+
+
+
+
+
+
+
+
+
+
+  [Refresh r] ·   [Help ?]

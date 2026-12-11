@@ -1,0 +1,36 @@
+ ✖ core is stopped: node tests and profile switches are blocked — System
+ daemon: offline · health: core stopped · core: stopped v1.19.29 · mode: rule · profile: alpha airp
+ >● 1 Overview         ____ _           _   _____
+    2 Proxies         / ___| | __ _ ___| |_|_   _|   _ _ __
+    3 Profiles       | |   | |/ _` / __| __| | || | | | | |_
+    4 Connections    | |___| | (_| \__ \ |_  | || |_| | || |_|
+    5 Logs            \____|_|\__,_|___/\__| |_| \__,_|_|\__|
+    6 Activity       ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+    7 System         │General                                       │ │Traffic & Core                                │
+                     │daemon: offline                               │ │connections: 12                               │
+                     │core: stopped v1.19.29                        │ │download: 10 Mbit/s                           │
+                     │mode: rule                                    │ │upload: 197 Kbit/s                            │
+                     │tun: disabled                                 │ │core: v1.19.29                                │
+                     │mixed port: 7890                              │ │state: stopped                                │
+                     │pending: 0 operations                         │ │pending: 0                                    │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Profile & Quota                               │ │Proxy & Egress                                │
+                     │profile: alpha airport                        │ │node: Los Angeles 01                          │
+                     │source: url                                   │ │latency: 42 ms 09:00:00Z (stale)              │
+                     │state: applied                                │ │group: PROXY                                  │
+                     │quota: 30.0 GiB / 100 GiB                     │ │egress IP: 198.51.100.7                       │
+                     │expires: 2026-12-31                           │ │checked: 09:00:00Z · stale                    │
+                     │refresh: ok 11:58:04Z · next 17:58:04Z        │ │results: stale, older profile                 │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+                     │Issues & Activity                                                                       [2 open]│
+                     │! core stopped: 0 nodes are testable                                                            │
+                     │! profile beta must be applied at the next start                                                │
+                     │11:40:02Z profile.use failed                                                                    │
+                     ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+ > [Check exit IP] (daemon offline) ·   [Open Proxies] · +2 more · C-k search
+ fail: last action failed: daemon offline

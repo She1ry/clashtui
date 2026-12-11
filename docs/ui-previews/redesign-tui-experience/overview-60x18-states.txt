@@ -1,0 +1,18 @@
+! core is restarting; node tests are paused
+  1 Overview · Menu
+health: refresh failed
+General
+daemon: online
+core: running v1.19.29
+Traffic & Core
+connections: 12
+Profile & Quota
+profile: alpha airport
+source: url
+Proxy & Egress
+node: Los Angeles 01
+latency: 42 ms 11:59:58Z
++1 section(s) hidden; resize for more
+
+> [Check exit IP] · +3 more · C-k search
+warn: results are from the previous profile

@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - "packages/clashtui/**"
+      - "docs/**"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+  push:
+    branches: [main, dev]
+    paths:
+      - "packages/clashtui/**"
+      - "docs/**"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      source-ref:
+        description: Commit to check and build
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.source-ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript (Node ${{ matrix.node }}, ${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    env:
+      TERM: xterm-256color
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            node: "22"
+          - runner: ubuntu-24.04
+            arch: amd64
+            node: "24"
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            node: "22"
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            node: "24"
+    defaults:
+      run:
+        working-directory: packages/clashtui
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source-ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: packages/clashtui/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test (CLI parity + TUI PTY)
+        run: npm test
+
+  typescript-package:
+    name: TypeScript package (Node 24, ${{ matrix.arch }})
+    needs: [typescript]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    defaults:
+      run:
+        working-directory: packages/clashtui
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source-ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: packages/clashtui/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build distributable
+        run: npm run build
+      - name: Pack production tarball
+        run: |
+          mkdir -p artifacts
+          npm pack --pack-destination artifacts
+      - name: Install packed tarball and smoke test
+        run: |
+          tarball=$(ls artifacts/*.tgz)
+          prefix=$(mktemp -d)
+          node scripts/install-linux.mjs --no-build --tarball "$tarball" --prefix "$prefix"
+          "$prefix/bin/clashtui" --version
+          test -x "$prefix/bin/clashtui-daemon"
+      - uses: actions/upload-artifact@v6
+        if: matrix.arch == 'amd64'
+        with:
+          name: TypeScript_Package
+          path: packages/clashtui/artifacts/*.tgz
+          retention-days: 7
+          if-no-files-found: error
+
+  alpine-musl:
+    name: Alpine musl (OpenRC and external-mode fixtures)
+    runs-on: ubuntu-24.04
+    env:
+      TERM: xterm-256color
+    container:
+      image: node:22-alpine
+    defaults:
+      run:
+        shell: sh
+        working-directory: packages/clashtui
+    steps:
+      - name: Install test tools
+        run: apk add --no-cache bash coreutils git python3 tar
+        working-directory: /
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source-ref }}
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test Linux lifecycle and package contracts
+        run: npm test
+      - name: Install packed package into an isolated prefix
+        run: |
+          mkdir -p artifacts
+          npm pack --pack-destination artifacts
+          tarball=$(find artifacts -maxdepth 1 -name '*.tgz' -print -quit)
+          prefix=$(mktemp -d)
+          node scripts/install-linux.mjs --no-build --tarball "$tarball" --prefix "$prefix"
+          "$prefix/bin/clashtui" --version
+          test -x "$prefix/bin/clashtui-daemon"

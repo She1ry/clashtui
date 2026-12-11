@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="384" viewBox="0 0 504 384">
+  <title>overview 60×18 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8">  1 总览 · 菜单</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">总览</text>
+    <text x="44.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                                 </text>
+    <text x="308.0" y="48.0" xml:space="preserve" fill="#555753">12:00:00Z · 每 5 秒刷新</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">运行状态</text>
+    <text x="76.0" y="68.0" xml:space="preserve" fill="#555753"> ───────────────────────────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#555753"> 后台   </text>
+    <text x="76.0" y="88.0" xml:space="preserve" fill="#4e9a06">在线 · 待处理 1</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#555753"> 内核   </text>
+    <text x="76.0" y="108.0" xml:space="preserve" fill="#4e9a06">运行中 v1.19.29</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#555753"> 模式   </text>
+    <text x="76.0" y="128.0" xml:space="preserve" fill="#3465a4">Rule 规则</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#555753"> TUN    </text>
+    <text x="76.0" y="148.0" xml:space="preserve" fill="#c4a000">关闭</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#555753"> 端口   </text>
+    <text x="76.0" y="168.0" xml:space="preserve" fill="#d8d8d8">7890 (混合)</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#3465a4" font-weight="bold">出口</text>
+    <text x="44.0" y="188.0" xml:space="preserve" fill="#555753"> ───────────────────────────────────────────────────────</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#555753"> IP     </text>
+    <text x="76.0" y="208.0" xml:space="preserve" fill="#d8d8d8">198.51.100.7</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#555753"> 地区   </text>
+    <text x="76.0" y="228.0" xml:space="preserve" fill="#d8d8d8">美国 · 洛杉矶 (近似)</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#555753"> 来源   ipinfo.io</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#555753"> 检测   11:59:58Z · 本次启动</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#555753"> 状态   </text>
+    <text x="76.0" y="288.0" xml:space="preserve" fill="#4e9a06">有效</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#555753">区块 1/3 ↓</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 检测出口 e ] · </text>
+    <text x="164.0" y="348.0" xml:space="preserve" fill="#d8d8d8">  [ 打开节点 2 ] ·   [ 更多 4 ▼ ]</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

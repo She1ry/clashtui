@@ -1,0 +1,18 @@
+[?25l  1 Overview · Menu
+[1m[34mGeneral[39m[22m
+[32mdaemon: online[39m
+[32mcore: running v1.19.29[39m
+[1m[34mTraffic & Core[39m[22m
+connections: 12
+[1m[34mProfile & Quota[39m[22m
+[32mprofile: alpha airport[39m
+[90msource: url[39m
+[1m[34mProxy & Egress[39m[22m
+[34mnode: Los Angeles 01[39m
+latency: 42 ms 11:59:58Z
+[1m[34mIssues & Activity[39m[22m
+[32mno blocking issue[39m
+[90m11:58:04Z profile.refresh succeeded[39m
+[90m11:59:30Z proxy.group.test running[39m
+> [Check exit IP] · +3 more · C-k search
+[32mok: profile refreshed[39m

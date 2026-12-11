@@ -1,0 +1,33 @@
+mixed-port: 7891
+external-controller: 127.0.0.1:19090
+secret: fixture-controller-secret
+log-level: warning
+mode: rule
+ipv6: false
+dns:
+  enable: true
+  nameserver:
+    - 1.1.1.1
+profile:
+  store-selected: true
+unified-delay: true
+proxy-providers:
+  airport:
+    type: http
+    url: https://alpha.example.invalid/api/v1/client/subscribe?token=REDACTED
+    path: ./providers/airport.yaml
+    interval: 3600
+proxies:
+  - name: alpha-direct
+    type: direct
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - alpha-direct
+    use:
+      - airport
+rules:
+  - DOMAIN-SUFFIX,mixin.alpha.example,PROXY
+  - MATCH,PROXY
+  - DOMAIN-SUFFIX,script.alpha.example,PROXY

@@ -1,0 +1,36 @@
+ daemon: online · connections: 3
+    1 Overview       filter: none · 3/3 connections · read 12:00:00Z
+    2 Proxies        host       destina rule   down    up    ╭────────────────────────────────────────────────────────╮
+    3 Profiles          api.exampl 93.184. DOMAI  4.0K  2.0K │> Connection c2                                         │
+  ● 4 Connections    >  cdn.exampl 151.101 GEOIP  1.0M  256K │host: cdn.example.net                                   │
+    5 Logs              (no host)  -       MATCH    0B    0B │destination: 151.101.1.69                               │
+    6 Activity                                               │rule: GEOIP                                             │
+    7 System                                                 │chains: PROXY → Tokyo 01                                │
+                                                             │download: 1.0 MiB                                       │
+                                                             │upload: 256 KiB                                         │
+                                                             ╰────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   [Refresh r] ·   [Help ?]

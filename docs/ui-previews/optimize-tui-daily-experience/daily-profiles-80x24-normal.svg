@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="504" viewBox="0 0 664 504">
+  <title>profiles 80×24 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#06989a" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="28.0" xml:space="preserve" fill="#555753"> · 机场 环球加速机场 · 数量 4 个</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#06989a" font-weight="bold"> 1 总览 ·  2 节点 · ●3 配置 ·  4 连接 ·  5 日志 ·  6 活动 ·  7 系统</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">配置</text>
+    <text x="52.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                                            </text>
+    <text x="404.0" y="68.0" xml:space="preserve" fill="#555753">4 个配置 · 环球加速机场 运行中</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">配置列表</text>
+    <text x="84.0" y="88.0" xml:space="preserve" fill="#555753"> ─────────────────────────────────────────────────────────────────────</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="108.0" xml:space="preserve" fill="#3465a4"> ● 环球加速机场                                               </text>
+    <text x="516.0" y="108.0" xml:space="preserve" fill="#555753">订阅 </text>
+    <text x="556.0" y="108.0" xml:space="preserve" fill="#3465a4">运行中</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="128.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt;  备用机房                                                   </text>
+    <text x="516.0" y="128.0" xml:space="preserve" fill="#555753">订阅 </text>
+    <text x="556.0" y="128.0" xml:space="preserve" fill="#d8d8d8">已保存</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    本地脚本                                                   </text>
+    <text x="516.0" y="148.0" xml:space="preserve" fill="#555753">文件 </text>
+    <text x="556.0" y="148.0" xml:space="preserve" fill="#c4a000">待下次启动</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    实验线路                                                   </text>
+    <text x="516.0" y="168.0" xml:space="preserve" fill="#555753">订阅 未启用</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="188.0" xml:space="preserve" fill="#555753">共 4 项</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="248.0" xml:space="preserve" fill="#3465a4" font-weight="bold">操作说明</text>
+    <text x="84.0" y="248.0" xml:space="preserve" fill="#555753"> ─────────────────────────────────────────────────────────────────────</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="268.0" xml:space="preserve" fill="#555753"> ↵    </text>
+    <text x="68.0" y="268.0" xml:space="preserve" fill="#d8d8d8">使用此配置</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="288.0" xml:space="preserve" fill="#555753"> a    </text>
+    <text x="68.0" y="288.0" xml:space="preserve" fill="#d8d8d8">添加订阅链接</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="308.0" xml:space="preserve" fill="#555753"> r    </text>
+    <text x="68.0" y="308.0" xml:space="preserve" fill="#d8d8d8">刷新当前配置</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="328.0" xml:space="preserve" fill="#555753"> s    </text>
+    <text x="68.0" y="328.0" xml:space="preserve" fill="#d8d8d8">编辑刷新计划</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="348.0" xml:space="preserve" fill="#555753"> Tab  </text>
+    <text x="68.0" y="348.0" xml:space="preserve" fill="#d8d8d8">切换区域</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="368.0" xml:space="preserve" fill="#555753"> Esc  </text>
+    <text x="68.0" y="368.0" xml:space="preserve" fill="#d8d8d8">返回列表</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="448.0" xml:space="preserve" fill="#555753">i 详情 · ↵ 使用 · a 添加订阅</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="468.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 使用此配置 ↵ ] · </text>
+    <text x="188.0" y="468.0" xml:space="preserve" fill="#d8d8d8">  [ 添加订阅 a ] ·   [ 刷新配置 r ] ·   [ 更多 3 ▼ ]</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="488.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

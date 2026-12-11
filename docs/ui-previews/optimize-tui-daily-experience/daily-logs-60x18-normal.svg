@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="384" viewBox="0 0 504 384">
+  <title>logs 60×18 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8">  5 日志 · 菜单</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">日志</text>
+    <text x="44.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                                        </text>
+    <text x="364.0" y="48.0" xml:space="preserve" fill="#555753">跟随中 · 每 5 秒</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">日志 · 18 行</text>
+    <text x="108.0" y="68.0" xml:space="preserve" fill="#555753"> ───────────────────────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#555753">时间      级别  内容                                        </text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#555753">11:59:08Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#555753">11:59:09Z </text>
+    <text x="92.0" y="128.0" xml:space="preserve" fill="#c4a000">警告  controller slow: retrying the operation poll</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#555753">11:59:10Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#555753">11:59:11Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#555753">11:59:12Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#555753">11:59:13Z </text>
+    <text x="92.0" y="208.0" xml:space="preserve" fill="#cc0000">错误  group PROXY test failed: all probes timed o…</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#555753">11:59:14Z </text>
+    <text x="92.0" y="228.0" xml:space="preserve" fill="#c4a000">警告  controller slow: retrying the operation poll</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#555753">11:59:15Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#555753">11:59:16Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#555753">11:59:17Z 信息  profile alpha applied; generation gen_aaaaa…</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#4e9a06">跟随中 · 18/18 行 · 过滤 无 · 读取 12:00:00Z</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#555753">空格 暂停 · / 过滤 · c 清空本地视图</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 暂停 / 跟随   ] · </text>
+    <text x="188.0" y="348.0" xml:space="preserve" fill="#d8d8d8">  [ 过滤 / ] ·   [ 更多 3 ▼ ]</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#4e9a06">ok: 配置已刷新</text>
+  </g>
+</svg>

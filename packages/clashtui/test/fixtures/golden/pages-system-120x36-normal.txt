@@ -1,0 +1,36 @@
+ daemon: online · core: running · mode: rule
+    1 Overview       ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+    2 Proxies        │Instance                                      │ │Core & Service                                │
+    3 Profiles       │id: inst_0123456789a                          │ │core: running                                 │
+    4 Connections    │backend: systemd                              │ │version: not reported                         │
+    5 Logs           │user: ubuntu                                  │ │service: clashtui-core                        │
+    6 Activity       │controller: 127.0.0.1:9090                    │ │state: running                                │
+  ● 7 System         │mixed port: 7890                              │ │pending ops: 0                                │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Network                                       │ │Doctor                                        │
+                     │mode: rule                                    │ │[OK] core: core answers over the controlle…   │
+                     │tun: disabled                                 │ │[WARN service: unit restarted twice this we…  │
+                     │mixed port: 7890                              │ │[OK] network: loopback controller reachable   │
+                     │exit ip: 198.51.100.7                         │ │                                              │
+                     ╰──────────────────────────────────────────────╯ │                                              │
+                     ╭──────────────────────────────────────────────╮
+                     │Settings                                      │
+                     │mode draft: rule (saved, applied)             │
+                     │disk: used 30.0 GiB · free 100 GiB            │
+                     │revision: 7                                   │
+                     │Enter Save commits the draft; Esc never save  │
+                     │read 12:00:00Z                                │
+                     │                                              │
+                     ╰──────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+   [Refresh r] ·   [Help ?]

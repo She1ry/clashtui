@@ -1,0 +1,34 @@
+# 声明式覆写（可选，默认关闭）
+#
+# 放到 <config-dir>/extensions/mixin.yaml，并把 extensions.toml 的
+# [mixin] enabled 改成 true 才会生效。整个 extensions/ 目录可以拷走。
+#
+# 执行顺序：Profile -> core_override -> JS 覆写脚本 -> mixin -> mihomo -t 校验
+# 所以 mixin 是最终裁决；任何写错都会在校阶段拦下并回滚，不会改到线上配置。
+#
+# 支持 5 个键（写错键名会直接报错，不会静默忽略）：
+
+# 1) 在规则最前面插入（数组）
+# prepend-rules:
+#   - DOMAIN-SUFFIX,example.com,DIRECT
+
+# 2) 在规则最后面追加（数组）
+# append-rules:
+#   - DOMAIN-SUFFIX,example.org,PROXY
+
+# 3) 覆盖顶层字段（映射，不管原来有没有）
+# set:
+#   allow-lan: false
+#   log-level: info
+
+# 4) 只在字段缺失时补入（映射，不覆盖已有值）
+# fill-if-absent:
+#   dns:
+#     enable: true
+#     enhanced-mode: fake-ip
+#     fake-ip-range: 198.18.0.1/16
+
+# 5) 往策略组前面注入节点（映射：组名 -> 节点名数组，自动去重）
+# inject-node:
+#   PROXY:
+#     - 🇺🇸美·洛杉矶|专线-DS2

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="744" viewBox="0 0 1176 744">
+  <title>activity 120×36 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#555753">daemon: online · operations: 3 · filter: all</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8">    1 Overview       </text>
+    <text x="213.6" y="48.0" xml:space="preserve" fill="#555753">filter: all · 3/3 operations · read 11:59:58Z</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    2 Proxies        </text>
+    <text x="213.6" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">time        kind               state       elapsed operation     </text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    3 Profiles       </text>
+    <text x="213.6" y="88.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt;  11:59:30Z   proxy.group.test   </text>
+    <text x="540.0" y="88.0" xml:space="preserve" fill="#c4a000" font-weight="bold">running   </text>
+    <text x="636.0" y="88.0" xml:space="preserve" fill="#06989a" font-weight="bold">     4.2s op_test…      </text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    4 Connections       11:58:01Z   profile.refresh    </text>
+    <text x="540.0" y="108.0" xml:space="preserve" fill="#4e9a06">succeeded </text>
+    <text x="636.0" y="108.0" xml:space="preserve" fill="#d8d8d8">     3.1s op_refresh…</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    5 Logs              11:40:02Z   profile.use        </text>
+    <text x="540.0" y="128.0" xml:space="preserve" fill="#cc0000">failed    </text>
+    <text x="636.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    900ms op_use…</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="148.0" xml:space="preserve" fill="#3465a4">&gt;● 6 Activity</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    7 System</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Operation details] ·   [Filter state] ·   [Cancel operation]</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="728.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

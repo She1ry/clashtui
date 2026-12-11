@@ -1,0 +1,36 @@
+ profiles: 3 · active: alpha · draft: saved
+    1 Overview       profile          state         rev      ╭────────────────────────────────────────────────────────╮
+    2 Proxies        >● alpha            applied         4   │Profile alpha                                  [applied]│
+ >● 3 Profiles          beta airport     pending start   2   │source: url · revision 4                                │
+    4 Connections       gamma with a ver saved           1   │saved generation: gen_a1                                │
+    5 Logs                                                   │active generation: gen_a1                               │
+    6 Activity                                               ╰────────────────────────────────────────────────────────╯
+    7 System                                                 ╭────────────────────────────────────────────────────────╮
+                                                             │Quota & Refresh                                         │
+                                                             │quota: 30.0 GiB / 100 GiB                               │
+                                                             │expires: 2026-12-31                                     │
+                                                             │refresh: ok 11:58:04Z · next 17:58:04Z                  │
+                                                             ╰────────────────────────────────────────────────────────╯
+                                                             ╭────────────────────────────────────────────────────────╮
+                                                             │Activation plan                                 [reload]│
+                                                             │Use switches this profile with a reload                 │
+                                                             │! current ports match the saved generation              │
+                                                             │revision 4 · generation gen_a1                          │
+                                                             │> [ Use profile ]                                       │
+                                                             ╰────────────────────────────────────────────────────────╯
+                                                             ╭────────────────────────────────────────────────────────╮
+                                                             │Override & Schedule                                     │
+                                                             │override: script (asset_a)                              │
+                                                             │schedule: every 21600s · next 17:58:04Z                 │
+                                                             │draft: 21600s (saved, not applied)                      │
+                                                             │  [ Save schedule ]                                     │
+                                                             │Esc cancels and keeps the saved value                   │
+                                                             ╰────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+ > [Use profile] ·   [Save schedule] ·   [Remove profile] · +1 more · C-k search
+ ok: profile refreshed

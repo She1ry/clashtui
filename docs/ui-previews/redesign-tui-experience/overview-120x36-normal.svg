@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="744" viewBox="0 0 1176 744">
+  <title>overview 120×36 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#555753">daemon: online · core: running v1.19.29 · mode: rule · profile: alpha airport · node: Los Angeles </text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="48.0" xml:space="preserve" fill="#3465a4">&gt;● 1 Overview</text>
+    <text x="146.4" y="48.0" xml:space="preserve" fill="#d8d8d8">       </text>
+    <text x="213.6" y="48.0" xml:space="preserve" fill="#75507b" font-weight="bold">  ____ _           _   _____              </text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    2 Proxies        </text>
+    <text x="213.6" y="68.0" xml:space="preserve" fill="#75507b" font-weight="bold"> / ___| | __ _ ___| |_|_   _|   _ _ __    </text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    3 Profiles       </text>
+    <text x="213.6" y="88.0" xml:space="preserve" fill="#75507b" font-weight="bold">| |   | |/ _` / __| __| | || | | | | |_  </text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    4 Connections    </text>
+    <text x="213.6" y="108.0" xml:space="preserve" fill="#75507b" font-weight="bold">| |___| | (_| \__ \ |_  | || |_| | || |_| </text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    5 Logs           </text>
+    <text x="213.6" y="128.0" xml:space="preserve" fill="#75507b" font-weight="bold"> \____|_|\__,_|___/\__| |_| \__,_|_|\__| </text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    6 Activity       </text>
+    <text x="213.6" y="148.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="674.4" y="148.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="148.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    7 System         </text>
+    <text x="213.6" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="168.0" xml:space="preserve" fill="#3465a4" font-weight="bold">General</text>
+    <text x="290.4" y="168.0" xml:space="preserve" fill="#d8d8d8">                                       </text>
+    <text x="664.8" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="168.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="168.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Traffic &amp; Core</text>
+    <text x="828.0" y="168.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1135.2" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="188.0" xml:space="preserve" fill="#4e9a06">daemon: online</text>
+    <text x="357.6" y="188.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="664.8" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="188.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="188.0" xml:space="preserve" fill="#d8d8d8">connections: 12                               </text>
+    <text x="1135.2" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="208.0" xml:space="preserve" fill="#4e9a06">core: running v1.19.29</text>
+    <text x="434.4" y="208.0" xml:space="preserve" fill="#d8d8d8">                        </text>
+    <text x="664.8" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="208.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="208.0" xml:space="preserve" fill="#34e2e2">download: 10 Mbit/s</text>
+    <text x="876.0" y="208.0" xml:space="preserve" fill="#d8d8d8">                           </text>
+    <text x="1135.2" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="228.0" xml:space="preserve" fill="#d8d8d8">mode: rule                                    </text>
+    <text x="664.8" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="228.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="228.0" xml:space="preserve" fill="#8ae234">upload: 197 Kbit/s</text>
+    <text x="866.4" y="228.0" xml:space="preserve" fill="#d8d8d8">                            </text>
+    <text x="1135.2" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="248.0" xml:space="preserve" fill="#d8d8d8">tun: disabled                                 </text>
+    <text x="664.8" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="248.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="248.0" xml:space="preserve" fill="#555753">│core: v1.19.29</text>
+    <text x="828.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1135.2" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="268.0" xml:space="preserve" fill="#d8d8d8">mixed port: 7890                              </text>
+    <text x="664.8" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="268.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="268.0" xml:space="preserve" fill="#4e9a06">state: running</text>
+    <text x="828.0" y="268.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1135.2" y="268.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="288.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="288.0" xml:space="preserve" fill="#c4a000">pending: 1 operation</text>
+    <text x="415.2" y="288.0" xml:space="preserve" fill="#d8d8d8">                          </text>
+    <text x="664.8" y="288.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="288.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="288.0" xml:space="preserve" fill="#555753">│pending: 1</text>
+    <text x="789.6" y="288.0" xml:space="preserve" fill="#d8d8d8">                                    </text>
+    <text x="1135.2" y="288.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="308.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="674.4" y="308.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="308.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="328.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="674.4" y="328.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="328.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────╮</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="348.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Profile &amp; Quota</text>
+    <text x="367.2" y="348.0" xml:space="preserve" fill="#d8d8d8">                               </text>
+    <text x="664.8" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="348.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="348.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Proxy &amp; Egress</text>
+    <text x="828.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1135.2" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="368.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="368.0" xml:space="preserve" fill="#4e9a06">profile: alpha airport</text>
+    <text x="434.4" y="368.0" xml:space="preserve" fill="#d8d8d8">                        </text>
+    <text x="664.8" y="368.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="368.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="368.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="368.0" xml:space="preserve" fill="#3465a4">node: Los Angeles 01</text>
+    <text x="885.6" y="368.0" xml:space="preserve" fill="#d8d8d8">                          </text>
+    <text x="1135.2" y="368.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="388.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="388.0" xml:space="preserve" fill="#555753">│source: url</text>
+    <text x="328.8" y="388.0" xml:space="preserve" fill="#d8d8d8">                                   </text>
+    <text x="664.8" y="388.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="388.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="388.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="388.0" xml:space="preserve" fill="#d8d8d8">latency: 42 ms 11:59:58Z                      </text>
+    <text x="1135.2" y="388.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="408.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="408.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="408.0" xml:space="preserve" fill="#4e9a06">state: applied</text>
+    <text x="357.6" y="408.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="664.8" y="408.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="408.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="408.0" xml:space="preserve" fill="#555753">│group: PROXY</text>
+    <text x="808.8" y="408.0" xml:space="preserve" fill="#d8d8d8">                                  </text>
+    <text x="1135.2" y="408.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="428.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="428.0" xml:space="preserve" fill="#d8d8d8">quota: 30.0 GiB / 100 GiB                     </text>
+    <text x="664.8" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="428.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="428.0" xml:space="preserve" fill="#d8d8d8">egress IP: 198.51.100.7                       </text>
+    <text x="1135.2" y="428.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="448.0" xml:space="preserve" fill="#555753">│expires: 2026-12-31</text>
+    <text x="405.6" y="448.0" xml:space="preserve" fill="#d8d8d8">                           </text>
+    <text x="664.8" y="448.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="448.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="448.0" xml:space="preserve" fill="#555753">│checked: 11:50:00Z</text>
+    <text x="866.4" y="448.0" xml:space="preserve" fill="#d8d8d8">                            </text>
+    <text x="1135.2" y="448.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="468.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="468.0" xml:space="preserve" fill="#4e9a06">refresh: ok 11:58:04Z · next 17:58:04Z</text>
+    <text x="588.0" y="468.0" xml:space="preserve" fill="#d8d8d8">        </text>
+    <text x="664.8" y="468.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="674.4" y="468.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="468.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="693.6" y="468.0" xml:space="preserve" fill="#4e9a06">results: current</text>
+    <text x="847.2" y="468.0" xml:space="preserve" fill="#d8d8d8">                              </text>
+    <text x="1135.2" y="468.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="488.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="674.4" y="488.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="684.0" y="488.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────╯</text>
+    <text x="12.0" y="508.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="508.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="528.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="528.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="528.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Issues &amp; Activity</text>
+    <text x="386.4" y="528.0" xml:space="preserve" fill="#d8d8d8">                                                                        </text>
+    <text x="1077.6" y="528.0" xml:space="preserve" fill="#555753">[clear]│</text>
+    <text x="12.0" y="548.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="548.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="223.2" y="548.0" xml:space="preserve" fill="#4e9a06">no blocking issue</text>
+    <text x="386.4" y="548.0" xml:space="preserve" fill="#d8d8d8">                                                                               </text>
+    <text x="1144.8" y="548.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="568.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="568.0" xml:space="preserve" fill="#555753">│11:58:04Z profile.refresh succeeded</text>
+    <text x="559.2" y="568.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="1144.8" y="568.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="588.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="588.0" xml:space="preserve" fill="#555753">│11:59:30Z proxy.group.test running</text>
+    <text x="549.6" y="588.0" xml:space="preserve" fill="#d8d8d8">                                                              </text>
+    <text x="1144.8" y="588.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="608.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="213.6" y="608.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Check exit IP] ·   [Open Proxies] ·   [Refresh profile] · +1 more · C-k search</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="728.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

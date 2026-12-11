@@ -1,0 +1,36 @@
+[?25l [90mdaemon: online · operations: 3 · filter: all[39m
+    1 Overview       [90mfilter: all · 3/3 operations · read 11:59:58Z[39m
+    2 Proxies        [1m[34mtime        kind               state       elapsed operation     [39m[22m
+    3 Profiles       [1m[36m>  11:59:30Z   proxy.group.test   [33mrunning   [36m     4.2s op_test…      [39m[22m
+    4 Connections       11:58:01Z   profile.refresh    [32msucceeded [39m     3.1s op_refresh…
+    5 Logs              11:40:02Z   profile.use        [31mfailed    [39m    900ms op_use…
+ [34m>● 6 Activity[39m
+    7 System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ > [Operation details] ·   [Filter state] ·   [Cancel operation]
+ [32mok: profile refreshed[39m

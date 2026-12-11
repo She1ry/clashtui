@@ -1,0 +1,18 @@
+  4 Connections · Menu
+filter: none · 3/3 connections
+host                destination  rule       down    up
+   api.example.com     93.184.216.3 DOMAIN-SU  4.0K  2.0K
+>  cdn.example.net     151.101.1.69 GEOIP      1.0M  256K
+   (no host)           -            MATCH        0B    0B
+╭──────────────────────────────────────────────────────────╮
+│> Connection c2                                           │
+│host: cdn.example.net                                     │
+│destination: 151.101.1.69                                 │
+│rule: GEOIP                                               │
+│chains: PROXY → Tokyo 01                                  │
+│download: 1.0 MiB                                         │
+│upload: 256 KiB                                           │
+╰──────────────────────────────────────────────────────────╯
+
+
+  [Refresh r] ·   [Help ?]

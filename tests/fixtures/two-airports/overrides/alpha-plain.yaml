@@ -1,0 +1,6 @@
+dns:
+  enable: true
+  nameserver:
+    - 1.1.1.1
+profile:
+  store-selected: true

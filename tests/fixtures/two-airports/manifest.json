@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "instance": {
+    "instanceId": "inst_000000000000000000000000",
+    "controller": "127.0.0.1:19090",
+    "secret": "fixture-controller-secret",
+    "mixedPort": 7890
+  },
+  "bootstrap": "clashtui.db",
+  "profiles": [
+    {
+      "name": "alpha",
+      "profileId": "prof_111111111111111111111111",
+      "source": "sources/alpha.yaml",
+      "plainOverride": "overrides/alpha-plain.yaml",
+      "script": "scripts/alpha-override.mjs",
+      "mixin": "mixins/alpha-mixin.yaml",
+      "settings": "settings/alpha.json",
+      "expected": "expected/alpha.effective.yaml",
+      "expectedLogLevel": "warning",
+      "expectedScriptRules": [
+        "DOMAIN-SUFFIX,script.alpha.example,PROXY"
+      ],
+      "expectedMixinRules": [
+        "DOMAIN-SUFFIX,mixin.alpha.example,PROXY"
+      ],
+      "expectedRules": [
+        "DOMAIN-SUFFIX,mixin.alpha.example,PROXY",
+        "MATCH,PROXY",
+        "DOMAIN-SUFFIX,script.alpha.example,PROXY"
+      ],
+      "expectedSettings": {
+        "mixed-port": 7891,
+        "ipv6": false
+      },
+      "expectedProvider": {
+        "name": "airport",
+        "path": "./providers/airport.yaml",
+        "url": "https://alpha.example.invalid/api/v1/client/subscribe?token=REDACTED",
+        "interval": 3600
+      }
+    },
+    {
+      "name": "beta",
+      "profileId": "prof_222222222222222222222222",
+      "source": "sources/beta.yaml",
+      "plainOverride": "overrides/beta-plain.yaml",
+      "script": "scripts/beta-override.mjs",
+      "mixin": "mixins/beta-mixin.yaml",
+      "settings": "settings/beta.json",
+      "expected": "expected/beta.effective.yaml",
+      "expectedLogLevel": "debug",
+      "expectedScriptRules": [
+        "DOMAIN-SUFFIX,script.beta.example,PROXY"
+      ],
+      "expectedMixinRules": [
+        "DOMAIN-SUFFIX,mixin.beta.example,PROXY"
+      ],
+      "expectedRules": [
+        "MATCH,PROXY",
+        "DOMAIN-SUFFIX,script.beta.example,PROXY",
+        "DOMAIN-SUFFIX,mixin.beta.example,PROXY"
+      ],
+      "expectedSettings": {
+        "mixed-port": 7890
+      },
+      "expectedProvider": {
+        "name": "airport",
+        "path": "./providers/airport.yaml",
+        "url": "https://beta.example.invalid/api/v1/client/subscribe?token=REDACTED",
+        "interval": 7200
+      }
+    }
+  ],
+  "providerCollision": {
+    "name": "airport",
+    "generationPath": "./providers/airport.yaml",
+    "profiles": [
+      "alpha",
+      "beta"
+    ]
+  },
+  "legacyDatabase": {
+    "activeProfile": "alpha",
+    "tagForms": [
+      "File",
+      "!Url",
+      "!Generated",
+      "!Template",
+      "Singbox"
+    ],
+    "profilesNotMigrated": [
+      "legacy-singbox"
+    ]
+  }
+}

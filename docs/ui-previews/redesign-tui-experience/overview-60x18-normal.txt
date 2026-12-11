@@ -1,0 +1,18 @@
+  1 Overview · Menu
+General
+daemon: online
+core: running v1.19.29
+Traffic & Core
+connections: 12
+Profile & Quota
+profile: alpha airport
+source: url
+Proxy & Egress
+node: Los Angeles 01
+latency: 42 ms 11:59:58Z
+Issues & Activity
+no blocking issue
+11:58:04Z profile.refresh succeeded
+11:59:30Z proxy.group.test running
+> [Check exit IP] · +3 more · C-k search
+ok: profile refreshed

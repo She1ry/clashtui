@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="504" viewBox="0 0 792 504">
+  <title>proxies 80×24 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#75507b" font-weight="bold">Proxies · </text>
+    <text x="117.6" y="28.0" xml:space="preserve" fill="#555753">group: PROXY · tested: 11:59:58Z</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="48.0" xml:space="preserve" fill="#06989a" font-weight="bold"> 1 Overview · ●2 Proxies ·  3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="68.0" xml:space="preserve" fill="#555753">filter: none · sort: delay · round: done (PROXY) · test: available</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="88.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="31.2" y="108.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Group PROXY</text>
+    <text x="136.8" y="108.0" xml:space="preserve" fill="#d8d8d8">                                                                 </text>
+    <text x="760.8" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="31.2" y="128.0" xml:space="preserve" fill="#3465a4">current: Los Angeles 01</text>
+    <text x="252.0" y="128.0" xml:space="preserve" fill="#d8d8d8">                                                     </text>
+    <text x="760.8" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="148.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="31.2" y="148.0" xml:space="preserve" fill="#c4a000">[ round done 4s ]</text>
+    <text x="194.4" y="148.0" xml:space="preserve" fill="#d8d8d8">                                                           </text>
+    <text x="760.8" y="148.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="168.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="188.0" xml:space="preserve" fill="#3465a4" font-weight="bold">node                                                      delay state    </text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="208.0" xml:space="preserve" fill="#3465a4"> ● Los Angeles 01                                            42 ms ok       </text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="228.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt;  Los Angeles 02                                           187 ms ok       </text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">    Tokyo 01                                               testing… testing</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">    HK 01                                                   timeout timeout</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">    DIRECT                                                     0 ms ok</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Test current group] ·   [Select node] · +2 more · C-k search</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="488.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+dns:
+  enable: false
+tun:
+  enable: false

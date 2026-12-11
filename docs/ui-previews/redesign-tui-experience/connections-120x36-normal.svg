@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="744" viewBox="0 0 1176 744">
+  <title>connections 120×36 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#555753">daemon: online · connections: 3</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8">    1 Overview       </text>
+    <text x="213.6" y="48.0" xml:space="preserve" fill="#555753">filter: none · 3/12 connections · read 11:59:58Z</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    2 Proxies        </text>
+    <text x="213.6" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">host                       destination       rule                down         up</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    3 Profiles       </text>
+    <text x="213.6" y="88.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt;  chatgpt.com                104.18.32.47:443  GPT           </text>
+    <text x="808.8" y="88.0" xml:space="preserve" fill="#34e2e2" font-weight="bold"> 34 Mbit/s</text>
+    <text x="904.8" y="88.0" xml:space="preserve" fill="#06989a" font-weight="bold"> </text>
+    <text x="914.4" y="88.0" xml:space="preserve" fill="#8ae234" font-weight="bold">2.1 Mbit/s</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="108.0" xml:space="preserve" fill="#3465a4">&gt;● 4 Connections</text>
+    <text x="175.2" y="108.0" xml:space="preserve" fill="#d8d8d8">       gstatic.com                142.250.4.94:443  GEOSITE/googl </text>
+    <text x="808.8" y="108.0" xml:space="preserve" fill="#34e2e2">524 Kbit/s</text>
+    <text x="904.8" y="108.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="914.4" y="108.0" xml:space="preserve" fill="#8ae234"> 66 Kbit/s</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    5 Logs              unknown                    20.205.243.166:22 MATCH         </text>
+    <text x="808.8" y="128.0" xml:space="preserve" fill="#34e2e2">8.4 Mbit/s</text>
+    <text x="904.8" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="914.4" y="128.0" xml:space="preserve" fill="#8ae234">4.2 Mbit/s</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    6 Activity</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    7 System</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Close connection] ·   [Close all] ·   [Refresh]</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="728.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

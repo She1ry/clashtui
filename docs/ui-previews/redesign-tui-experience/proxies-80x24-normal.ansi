@@ -1,0 +1,24 @@
+[?25l [1m[35mProxies · [22m[90mgroup: PROXY · tested: 11:59:58Z[39m
+ [1m[36m 1 Overview · ●2 Proxies ·  3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit[39m[22m
+ [90mfilter: none · sort: delay · round: done (PROXY) · test: available[39m
+ [90m╭────────────────────────────────────────────────────────────────────────────╮[39m
+ [90m│[1m[34mGroup PROXY[39m[22m                                                                 [90m│[39m
+ [90m│[34mcurrent: Los Angeles 01[39m                                                     [90m│[39m
+ [90m│[33m[ round done 4s ][39m                                                           [90m│[39m
+ [90m╰────────────────────────────────────────────────────────────────────────────╯[39m
+ [1m[34mnode                                                      delay state    [39m[22m
+ [34m ● Los Angeles 01                                            42 ms ok       [39m
+ [1m[36m>  Los Angeles 02                                           187 ms ok       [39m[22m
+    Tokyo 01                                               testing… testing
+    HK 01                                                   timeout timeout
+    DIRECT                                                     0 ms ok
+
+
+
+
+
+
+
+
+ > [Test current group] ·   [Select node] · +2 more · C-k search
+ [32mok: profile refreshed[39m

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="384" viewBox="0 0 504 384">
+  <title>connections 60×18 stale</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8">  4 连接 · 菜单</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接</text>
+    <text x="44.0" y="48.0" xml:space="preserve" fill="#d8d8d8">                       </text>
+    <text x="228.0" y="48.0" xml:space="preserve" fill="#cc0000">旧数据 · daemon connection closed</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">连接列表 · 3 条</text>
+    <text x="132.0" y="68.0" xml:space="preserve" fill="#555753"> ────────────────────────────────────────────</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#555753">  目标                    规则       节点          累计     </text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; api.github.com:443      DOMAIN-SU… JP 东京 01 ·… 1.5 MiB  </text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">  cdn.example.net:443     IP-CIDR    US 洛杉矶 01… 32.0 MiB</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">  未上报                  未上报     未上报        未上报</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#555753">j/k 移动 · Enter 详情 · x 关闭 · X 全部关闭</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ 详情 ↵ ] · </text>
+    <text x="132.0" y="348.0" xml:space="preserve" fill="#d8d8d8">  [ 过滤 / ] ·   [ 更多 3 ▼ ]</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#c4a000">warn: 状态读取失败，显示上次成功快照</text>
+  </g>
+</svg>

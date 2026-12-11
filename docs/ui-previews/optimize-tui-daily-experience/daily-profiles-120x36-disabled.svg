@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="744" viewBox="0 0 984 744">
+  <title>profiles 120×36 disabled</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#c4a000" font-weight="bold">! 后台不支持强制新鲜检测：请升级后台</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#06989a" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="48.0" xml:space="preserve" fill="#555753"> · 机场 环球加速机场 · 数量 4 个</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">导航</text>
+    <text x="52.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                </text>
+    <text x="180.0" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">配置</text>
+    <text x="212.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                                                                </text>
+    <text x="724.0" y="68.0" xml:space="preserve" fill="#555753">4 个配置 · 环球加速机场 运行中</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8">    1 总览           </text>
+    <text x="180.0" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">配置列表</text>
+    <text x="244.0" y="88.0" xml:space="preserve" fill="#555753"> ──────────────────────────────</text>
+    <text x="492.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="500.0" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">配置详情</text>
+    <text x="564.0" y="88.0" xml:space="preserve" fill="#555753"> ─────────────────────────────────────────────────</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    2 节点           </text>
+    <text x="180.0" y="108.0" xml:space="preserve" fill="#3465a4"> ● 环球加速机场        </text>
+    <text x="364.0" y="108.0" xml:space="preserve" fill="#555753">订阅 </text>
+    <text x="404.0" y="108.0" xml:space="preserve" fill="#3465a4">运行中</text>
+    <text x="452.0" y="108.0" xml:space="preserve" fill="#d8d8d8">      </text>
+    <text x="500.0" y="108.0" xml:space="preserve" fill="#555753"> 机场   </text>
+    <text x="564.0" y="108.0" xml:space="preserve" fill="#3465a4">备用机房</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="128.0" xml:space="preserve" fill="#3465a4">&gt;● 3 配置</text>
+    <text x="92.0" y="128.0" xml:space="preserve" fill="#d8d8d8">           </text>
+    <text x="180.0" y="128.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt;  备用机房            </text>
+    <text x="364.0" y="128.0" xml:space="preserve" fill="#555753">订阅 </text>
+    <text x="404.0" y="128.0" xml:space="preserve" fill="#d8d8d8">已保存      </text>
+    <text x="500.0" y="128.0" xml:space="preserve" fill="#555753"> 来源   订阅链接</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    4 连接              本地脚本            </text>
+    <text x="364.0" y="148.0" xml:space="preserve" fill="#555753">文件 </text>
+    <text x="404.0" y="148.0" xml:space="preserve" fill="#c4a000">待下次启动</text>
+    <text x="484.0" y="148.0" xml:space="preserve" fill="#d8d8d8">  </text>
+    <text x="500.0" y="148.0" xml:space="preserve" fill="#555753"> 状态   </text>
+    <text x="564.0" y="148.0" xml:space="preserve" fill="#d8d8d8">已保存</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    5 日志              实验线路            </text>
+    <text x="364.0" y="168.0" xml:space="preserve" fill="#555753">订阅 未启用</text>
+    <text x="452.0" y="168.0" xml:space="preserve" fill="#d8d8d8">      </text>
+    <text x="500.0" y="168.0" xml:space="preserve" fill="#555753"> 已用   </text>
+    <text x="564.0" y="168.0" xml:space="preserve" fill="#d8d8d8">12.0 GiB / 200 GiB · 6%</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">    6 活动           </text>
+    <text x="180.0" y="188.0" xml:space="preserve" fill="#555753">共 4 项</text>
+    <text x="236.0" y="188.0" xml:space="preserve" fill="#d8d8d8">                                        </text>
+    <text x="556.0" y="188.0" xml:space="preserve" fill="#34e2e2">███</text>
+    <text x="580.0" y="188.0" xml:space="preserve" fill="#555753" opacity="0.65">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+    <text x="940.0" y="188.0" xml:space="preserve" fill="#555753"> 6%</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8">    7 系统                                                   </text>
+    <text x="500.0" y="208.0" xml:space="preserve" fill="#555753"> 到期   </text>
+    <text x="564.0" y="208.0" xml:space="preserve" fill="#c4a000">2027-03-31 (120 天后)</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="500.0" y="228.0" xml:space="preserve" fill="#555753"> 刷新   </text>
+    <text x="564.0" y="228.0" xml:space="preserve" fill="#4e9a06">成功 11:30:00Z · 下次 17:30:00Z</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="248.0" xml:space="preserve" fill="#3465a4" font-weight="bold">草稿与计划</text>
+    <text x="260.0" y="248.0" xml:space="preserve" fill="#555753"> ────────────────────────────</text>
+    <text x="492.0" y="248.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="500.0" y="248.0" xml:space="preserve" fill="#555753"> 覆写   </text>
+    <text x="564.0" y="248.0" xml:space="preserve" fill="#d8d8d8">2 个脚本 · 18 条规则 · merge</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="268.0" xml:space="preserve" fill="#555753"> 间隔   </text>
+    <text x="244.0" y="268.0" xml:space="preserve" fill="#4e9a06">21600 秒 · 已保存</text>
+    <text x="380.0" y="268.0" xml:space="preserve" fill="#d8d8d8">               </text>
+    <text x="500.0" y="268.0" xml:space="preserve" fill="#555753"> 验证   </text>
+    <text x="564.0" y="268.0" xml:space="preserve" fill="#4e9a06">已通过</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="288.0" xml:space="preserve" fill="#555753"> 草稿   无未保存修改</text>
+    <text x="340.0" y="288.0" xml:space="preserve" fill="#d8d8d8">                    </text>
+    <text x="500.0" y="288.0" xml:space="preserve" fill="#555753"> 版本   gen_b1 · 11:30:00Z</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="308.0" xml:space="preserve" fill="#555753"> 下次   17:58:04Z · 后台调度</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="328.0" xml:space="preserve" fill="#555753">s 编辑计划 · Esc 取消</text>
+    <text x="348.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                   </text>
+    <text x="500.0" y="328.0" xml:space="preserve" fill="#3465a4" font-weight="bold">切换影响</text>
+    <text x="564.0" y="328.0" xml:space="preserve" fill="#555753"> ─────────────────────────────────────────────────</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="500.0" y="348.0" xml:space="preserve" fill="#555753"> 影响   </text>
+    <text x="564.0" y="348.0" xml:space="preserve" fill="#cc0000">不可执行</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="500.0" y="368.0" xml:space="preserve" fill="#555753"> 目标   不可得</text>
+    <text x="12.0" y="388.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="388.0" xml:space="preserve" fill="#3465a4" font-weight="bold">操作说明</text>
+    <text x="244.0" y="388.0" xml:space="preserve" fill="#555753"> ──────────────────────────────</text>
+    <text x="492.0" y="388.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="500.0" y="388.0" xml:space="preserve" fill="#555753"> 修订   revision 1</text>
+    <text x="12.0" y="408.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="408.0" xml:space="preserve" fill="#555753"> ↵    </text>
+    <text x="228.0" y="408.0" xml:space="preserve" fill="#d8d8d8">使用此配置                        </text>
+    <text x="500.0" y="408.0" xml:space="preserve" fill="#555753"> 计划   </text>
+    <text x="564.0" y="408.0" xml:space="preserve" fill="#4e9a06">当前</text>
+    <text x="12.0" y="428.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="428.0" xml:space="preserve" fill="#555753"> a    </text>
+    <text x="228.0" y="428.0" xml:space="preserve" fill="#d8d8d8">添加订阅链接                      </text>
+    <text x="500.0" y="428.0" xml:space="preserve" fill="#cc0000">✖ 后台未声明 activation-plan 能力</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="448.0" xml:space="preserve" fill="#555753"> r    </text>
+    <text x="228.0" y="448.0" xml:space="preserve" fill="#d8d8d8">刷新当前配置                      </text>
+    <text x="500.0" y="448.0" xml:space="preserve" fill="#cc0000">✖ 请升级后台后重试</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="468.0" xml:space="preserve" fill="#555753"> s    </text>
+    <text x="228.0" y="468.0" xml:space="preserve" fill="#d8d8d8">编辑刷新计划</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="488.0" xml:space="preserve" fill="#555753"> Tab  </text>
+    <text x="228.0" y="488.0" xml:space="preserve" fill="#d8d8d8">切换区域</text>
+    <text x="12.0" y="508.0" xml:space="preserve" fill="#d8d8d8">                     </text>
+    <text x="180.0" y="508.0" xml:space="preserve" fill="#555753"> Esc  </text>
+    <text x="228.0" y="508.0" xml:space="preserve" fill="#d8d8d8">返回列表</text>
+    <text x="12.0" y="668.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="668.0" xml:space="preserve" fill="#555753">Tab 切区域</text>
+    <text x="12.0" y="688.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="688.0" xml:space="preserve" fill="#555753">C-k 搜索</text>
+    <text x="84.0" y="688.0" xml:space="preserve" fill="#d8d8d8">            </text>
+    <text x="180.0" y="688.0" xml:space="preserve" fill="#555753">↵ 使用 · a 添加订阅 · i 详情</text>
+    <text x="404.0" y="688.0" xml:space="preserve" fill="#d8d8d8">            </text>
+    <text x="500.0" y="688.0" xml:space="preserve" fill="#555753">Tab 切区域 · Esc 返回</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="708.0" xml:space="preserve" fill="#555753" opacity="0.65">  ( 使用此配置 ↵ ) (后台需要升级) ·  ( 添加订阅 a ) (后台离线) · </text>
+    <text x="540.0" y="708.0" xml:space="preserve" fill="#d8d8d8">  [ 刷新配置 r ]</text>
+    <text x="668.0" y="708.0" xml:space="preserve" fill="#06989a" font-weight="bold"> · &gt; [ 更多 3 ▼ ]</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="728.0" xml:space="preserve" fill="#c4a000">warn: 退出检测未执行</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+[?25l[1m[33m! core is restarting; node tests are paused[39m[22m
+  1 Overview · Menu
+[33mhealth: refresh failed[39m
+[1m[34mGeneral[39m[22m
+[32mdaemon: online[39m
+[32mcore: running v1.19.29[39m
+[1m[34mTraffic & Core[39m[22m
+connections: 12
+[1m[34mProfile & Quota[39m[22m
+[32mprofile: alpha airport[39m
+[90msource: url[39m
+[1m[34mProxy & Egress[39m[22m
+[34mnode: Los Angeles 01[39m
+latency: 42 ms 11:59:58Z
+[90m+1 section(s) hidden; resize for more[39m
+
+> [Check exit IP] · +3 more · C-k search
+[33mwarn: results are from the previous profile[39m

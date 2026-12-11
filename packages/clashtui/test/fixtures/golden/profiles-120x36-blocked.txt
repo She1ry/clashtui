@@ -1,0 +1,36 @@
+ ✖ core is stopped: node tests and profile switches are blocked — System
+ profiles: 3 · active: alpha · draft: unsaved
+    1 Overview       profile          state         rev      ╭────────────────────────────────────────────────────────╮
+    2 Proxies        >● alpha            applied         4   │Profile alpha                                  [applied]│
+ >● 3 Profiles          beta airport     pending start   2   │source: url · revision 4                                │
+    4 Connections       gamma with a ver saved           1   │saved generation: gen_a1                                │
+    5 Logs                                                   │active generation: gen_a1                               │
+    6 Activity                                               ╰────────────────────────────────────────────────────────╯
+    7 System                                                 ╭────────────────────────────────────────────────────────╮
+                                                             │Quota & Refresh                                         │
+                                                             │quota: 30.0 GiB / 100 GiB                               │
+                                                             │expires: 2026-12-31                                     │
+                                                             │refresh: ok 11:58:04Z · next 17:58:04Z                  │
+                                                             ╰────────────────────────────────────────────────────────╯
+                                                             ╭────────────────────────────────────────────────────────╮
+                                                             │Activation plan                                 [reload]│
+                                                             │Use switches this profile with a reload                 │
+                                                             │! current ports match the saved generation              │
+                                                             │revision 4 · generation gen_a1                          │
+                                                             │> ( Use profile ) (daemon upgrade required)             │
+                                                             ╰────────────────────────────────────────────────────────╯
+                                                             ╭────────────────────────────────────────────────────────╮
+                                                             │Override & Schedule                                     │
+                                                             │override: script (asset_a)                              │
+                                                             │schedule: every 21600s · next 17:58:04Z                 │
+                                                             │draft: 21600s (unsaved)                                 │
+                                                             │  ( Save schedule ) (no valid draft)                    │
+                                                             │Esc cancels and keeps the saved value                   │
+                                                             ╰────────────────────────────────────────────────────────╯
+                     read failed: daemon offline
+
+
+
+
+ > [Use profile] (daemon upgrade required) ·   [Remove profile] · +2 more · C-k search
+ fail: last action failed: daemon offline

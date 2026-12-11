@@ -1,0 +1,36 @@
+[?25l [1m[31m✖ core is stopped: node tests and profile switches are blocked — System[39m[22m
+ [90mprofiles: 3 · active: alpha · draft: unsaved[39m
+    1 Overview       [1m[34mprofile          state         rev[39m[22m      [90m╭────────────────────────────────────────────────────────╮[39m
+    2 Proxies        [34m>● alpha            applied         4[39m   [90m│[1m[34mProfile alpha[39m[22m                                  [32m[applied][90m│[39m
+ [34m>● 3 Profiles[39m          beta airport     pending start   2   [90m│source: url · revision 4[39m                                [90m│[39m
+    4 Connections       gamma with a ver saved           1   [90m│saved generation: gen_a1[39m                                [90m│[39m
+    5 Logs                                                   [90m│[34mactive generation: gen_a1[39m                               [90m│[39m
+    6 Activity                                               [90m╰────────────────────────────────────────────────────────╯[39m
+    7 System                                                 [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mQuota & Refresh[39m[22m                                         [90m│[39m
+                                                             [90m│[39mquota: 30.0 GiB / 100 GiB                               [90m│[39m
+                                                             [90m│expires: 2026-12-31[39m                                     [90m│[39m
+                                                             [90m│[32mrefresh: ok 11:58:04Z · next 17:58:04Z[39m                  [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                                                             [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mActivation plan[39m[22m                                 [32m[reload][90m│[39m
+                                                             [90m│[32mUse switches this profile with a reload[39m                 [90m│[39m
+                                                             [90m│[33m! current ports match the saved generation[39m              [90m│[39m
+                                                             [90m│revision 4 · generation gen_a1[39m                          [90m│[39m
+                                                             [90m│[2m> ( Use profile ) (daemon upgrade required)[22m[39m             [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                                                             [90m╭────────────────────────────────────────────────────────╮[39m
+                                                             [90m│[1m[34mOverride & Schedule[39m[22m                                     [90m│[39m
+                                                             [90m│override: script (asset_a)[39m                              [90m│[39m
+                                                             [90m│[39mschedule: every 21600s · next 17:58:04Z                 [90m│[39m
+                                                             [90m│[33mdraft: 21600s (unsaved)[39m                                 [90m│[39m
+                                                             [90m│[2m  ( Save schedule ) (no valid draft)[22m[39m                    [90m│[39m
+                                                             [90m│Esc cancels and keeps the saved value[39m                   [90m│[39m
+                                                             [90m╰────────────────────────────────────────────────────────╯[39m
+                     [31mread failed: daemon offline[39m
+
+
+
+
+ > [Use profile] (daemon upgrade required) ·   [Remove profile] · +2 more · C-k search
+ [31mfail: last action failed: daemon offline[39m

@@ -1,0 +1,36 @@
+ daemon: online · logs: 4 · mode: following
+    1 Overview       filter: none · 4/4 lines · following · read 12:00:00Z
+    2 Proxies        11:59:57Z info    start profile alpha airport · generation gen_a
+    3 Profiles       11:59:58Z warning controller slow: retrying in 250ms
+    4 Connections    11:59:59Z error   group PROXY probe timed out after 5000ms
+  ● 5 Logs           12:00:00Z info    mode set to rule · 1 connection
+    6 Activity
+    7 System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   [Refresh r] ·   [Help ?]

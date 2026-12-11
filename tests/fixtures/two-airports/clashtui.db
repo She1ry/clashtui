@@ -1,0 +1,27 @@
+core_type: mihomo
+mihomo:
+  cur_profile: alpha
+  profiles:
+    alpha:
+      dtype: !Url https://alpha.example.invalid/api/v1/client/subscribe?token=REDACTED
+      no_pp: false
+      update_with_proxy: true
+    beta:
+      dtype: !Url https://beta.example.invalid/api/v1/client/subscribe?token=REDACTED
+      no_pp: true
+      update_with_proxy: false
+    beta-legacy-template:
+      dtype: !Generated beta-template.yaml
+      no_pp: false
+    legacy-provider-groups:
+      dtype: !Template
+        template: legacy-template.yaml
+        proxy_provider_groups:
+          airport:
+            airport: https://legacy.example.invalid/api/v1/client/subscribe?token=REDACTED
+      no_pp: false
+singbox:
+  profiles:
+    legacy-singbox:
+      dtype: Singbox
+      no_pp: true

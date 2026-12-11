@@ -1,0 +1,5 @@
+node_modules/
+dist/
+packages/clashtui/node_modules/
+packages/clashtui/dist/
+*.tsbuildinfo

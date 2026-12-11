@@ -1,0 +1,4 @@
+append-rules:
+  - DOMAIN-SUFFIX,mixin.beta.example,PROXY
+fill-if-absent:
+  keep-alive-interval: 30

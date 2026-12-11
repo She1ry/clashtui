@@ -1,0 +1,73 @@
+{
+  "name": "clashtui",
+  "version": "1.0.0",
+  "description": "A Mihomo TUI, CLI and management daemon",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "clashtui": "./dist/cli.js",
+    "clashtui-daemon": "./dist/daemon/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "directories": {
+    "bin": "dist"
+  },
+  "scripts": {
+    "build": "node scripts/gen-version.mjs && tsc --build tsconfig.build.json && node scripts/postbuild.mjs",
+    "clean": "node scripts/clean.mjs",
+    "typecheck": "node scripts/gen-version.mjs && tsc --build tsconfig.json",
+    "prepublishOnly": "npm run clean && npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "spike:ink": "python3 spike/pty-check.py",
+    "preview:tui": "node scripts/preview-tui.mjs",
+    "install:linux": "node scripts/install-linux.mjs",
+    "measure": "node scripts/measure-linux.mjs",
+    "accept": "node scripts/final-acceptance.mjs",
+    "resource": "node scripts/resource-report.mjs",
+    "preview:tui:daily": "node scripts/preview-tui.mjs --suite daily",
+    "radar:collect": "node scripts/radar/collect.mjs",
+    "radar:digest": "node scripts/radar/digest.mjs",
+    "radar:verify": "node scripts/radar/verify.mjs"
+  },
+  "dependencies": {
+    "ink": "8.0.0",
+    "react": "19.3.1",
+    "smol-toml": "1.9.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "tui",
+    "clash",
+    "mihomo",
+    "daemon",
+    "ipc",
+    "terminal"
+  ],
+  "homepage": "https://github.com/She1ry/clashtui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/She1ry/clashtui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/She1ry/clashtui/issues"
+  }
+}

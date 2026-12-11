@@ -1,0 +1,18 @@
+[?25l  5 日志 · 菜单
+[1m[34m日志[39m[22m                                        [90m跟随中 · 每 5 秒[39m
+[1m[34m日志 · 18 行[22m[90m ───────────────────────────────────────────────[39m
+[90m时间      级别  内容                                        [39m
+[90m11:59:08Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:09Z [33m警告  controller slow: retrying the operation poll[39m
+[90m11:59:10Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:11Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:12Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:13Z [31m错误  group PROXY test failed: all probes timed o…[39m
+[90m11:59:14Z [33m警告  controller slow: retrying the operation poll[39m
+[90m11:59:15Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:16Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[90m11:59:17Z 信息  profile alpha applied; generation gen_aaaaa…[39m
+[32m跟随中 · 18/18 行 · 过滤 无 · 读取 12:00:00Z[39m
+[90m空格 暂停 · / 过滤 · c 清空本地视图[39m
+[1m[36m> [ 暂停 / 跟随   ] · [39m[22m  [ 过滤 / ] ·   [ 更多 3 ▼ ]
+[32mok: 配置已刷新[39m

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="384" viewBox="0 0 600 384">
+  <title>overview 60×18 states</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#c4a000" font-weight="bold">! core is restarting; node tests are paused</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8">  1 Overview · Menu</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#c4a000">health: refresh failed</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">General</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#4e9a06">daemon: online</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#4e9a06">core: running v1.19.29</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Traffic &amp; Core</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">connections: 12</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Profile &amp; Quota</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#4e9a06">profile: alpha airport</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#555753">source: url</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Proxy &amp; Egress</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#3465a4">node: Los Angeles 01</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">latency: 42 ms 11:59:58Z</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#555753">+1 section(s) hidden; resize for more</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">&gt; [Check exit IP] · +3 more · C-k search</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#c4a000">warn: results are from the previous profile</text>
+  </g>
+</svg>

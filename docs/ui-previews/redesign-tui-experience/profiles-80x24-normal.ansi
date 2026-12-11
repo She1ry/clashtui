@@ -1,0 +1,24 @@
+[?25l [1m[35mProfiles · [22m[90mprofiles: 3 · draft: saved[39m
+ [1m[36m 1 Overview ·  2 Proxies · ●3 Profiles ·  4 Connections ·  5 Logs ·  6 Activit[39m[22m
+ [90mdetail · Esc returns to the list[39m
+ [90m╭────────────────────────────────────────────────────────────────────────────╮[39m
+ [90m│[1m[34mProfile alpha[39m[22m                                                      [32m[applied][90m│[39m
+ [90m│source: url · revision 4[39m                                                    [90m│[39m
+ [90m│[34mactive generation: gen_a1[39m                                                   [90m│[39m
+ [90m╰────────────────────────────────────────────────────────────────────────────╯[39m
+ [90m╭────────────────────────────────────────────────────────────────────────────╮[39m
+ [90m│[1m[34mActivation plan[39m[22m                                                     [32m[reload][90m│[39m
+ [90m│[32mUse switches this profile with a reload[39m                                     [90m│[39m
+ [90m│[33m! current ports match the saved generation[39m                                  [90m│[39m
+ [90m│revision 4 · generation gen_a1[39m                                              [90m│[39m
+ [90m│[1m[36m> [ Use profile ][39m[22m                                                           [90m│[39m
+ [90m╰────────────────────────────────────────────────────────────────────────────╯[39m
+ [90m╭────────────────────────────────────────────────────────────────────────────╮[39m
+ [90m│[1m[34mQuota & Refresh[39m[22m                                                             [90m│[39m
+ [90m│[39mquota: 30.0 GiB / 100 GiB                                                   [90m│[39m
+ [90m│expires: 2026-12-31[39m                                                         [90m│[39m
+ [90m│[32mrefresh: ok 11:58:04Z · next 17:58:04Z[39m                                      [90m│[39m
+ [90m╰────────────────────────────────────────────────────────────────────────────╯[39m
+
+ > [Use profile] ·   [Save schedule] · +2 more · C-k search
+ [32mok: profile refreshed[39m

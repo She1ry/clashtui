@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="384" viewBox="0 0 600 384">
+  <title>profiles 60×18 normal</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8">  3 Profiles · Menu</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#555753">detail · Esc returns to the list</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="21.6" y="88.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Profile alpha</text>
+    <text x="146.4" y="88.0" xml:space="preserve" fill="#d8d8d8">                                    </text>
+    <text x="492.0" y="88.0" xml:space="preserve" fill="#4e9a06">[applied]</text>
+    <text x="578.4" y="88.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#555753">│source: url · revision 4</text>
+    <text x="252.0" y="108.0" xml:space="preserve" fill="#d8d8d8">                                  </text>
+    <text x="578.4" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#555753">╭──────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="21.6" y="168.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Activation plan</text>
+    <text x="165.6" y="168.0" xml:space="preserve" fill="#d8d8d8">                                   </text>
+    <text x="501.6" y="168.0" xml:space="preserve" fill="#4e9a06">[reload]</text>
+    <text x="578.4" y="168.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="21.6" y="188.0" xml:space="preserve" fill="#4e9a06">Use switches this profile with a reload</text>
+    <text x="396.0" y="188.0" xml:space="preserve" fill="#d8d8d8">                   </text>
+    <text x="578.4" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="21.6" y="208.0" xml:space="preserve" fill="#c4a000">! current ports match the saved generation</text>
+    <text x="424.8" y="208.0" xml:space="preserve" fill="#d8d8d8">                </text>
+    <text x="578.4" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#555753">│revision 4 · generation gen_a1</text>
+    <text x="309.6" y="228.0" xml:space="preserve" fill="#d8d8d8">                            </text>
+    <text x="578.4" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="21.6" y="248.0" xml:space="preserve" fill="#06989a" font-weight="bold">&gt; [ Use profile ]</text>
+    <text x="184.8" y="248.0" xml:space="preserve" fill="#d8d8d8">                                         </text>
+    <text x="578.4" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#555753">╰──────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">&gt; [Use profile] · +3 more · C-k search</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

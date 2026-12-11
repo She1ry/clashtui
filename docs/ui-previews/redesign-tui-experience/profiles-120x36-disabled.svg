@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="744" viewBox="0 0 1176 744">
+  <title>profiles 120×36 disabled</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="28.0" xml:space="preserve" fill="#555753">profiles: 3 · active: alpha · draft: none</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8">    1 Overview       </text>
+    <text x="213.6" y="48.0" xml:space="preserve" fill="#3465a4" font-weight="bold">profile          state         rev</text>
+    <text x="540.0" y="48.0" xml:space="preserve" fill="#d8d8d8">      </text>
+    <text x="597.6" y="48.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8">    2 Proxies        </text>
+    <text x="213.6" y="68.0" xml:space="preserve" fill="#3465a4">&gt;● alpha            applied         4</text>
+    <text x="568.8" y="68.0" xml:space="preserve" fill="#d8d8d8">   </text>
+    <text x="597.6" y="68.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="68.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Profile alpha</text>
+    <text x="732.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                                    </text>
+    <text x="1077.6" y="68.0" xml:space="preserve" fill="#555753">[saved]│</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="88.0" xml:space="preserve" fill="#3465a4">&gt;● 3 Profiles</text>
+    <text x="146.4" y="88.0" xml:space="preserve" fill="#d8d8d8">          beta airport     pending start   2   </text>
+    <text x="597.6" y="88.0" xml:space="preserve" fill="#555753">│source: url · revision 4</text>
+    <text x="837.6" y="88.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1144.8" y="88.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">    4 Connections       gamma with a ver saved           1   </text>
+    <text x="597.6" y="108.0" xml:space="preserve" fill="#555753">│saved generation: gen_a1</text>
+    <text x="837.6" y="108.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1144.8" y="108.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">    5 Logs                                                   </text>
+    <text x="597.6" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="128.0" xml:space="preserve" fill="#3465a4">active generation: gen_a1</text>
+    <text x="847.2" y="128.0" xml:space="preserve" fill="#d8d8d8">                               </text>
+    <text x="1144.8" y="128.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">    6 Activity                                               </text>
+    <text x="597.6" y="148.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">    7 System                                                 </text>
+    <text x="597.6" y="168.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="188.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Quota &amp; Refresh</text>
+    <text x="751.2" y="188.0" xml:space="preserve" fill="#d8d8d8">                                         </text>
+    <text x="1144.8" y="188.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="208.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="208.0" xml:space="preserve" fill="#d8d8d8">quota: 30.0 GiB / 100 GiB                               </text>
+    <text x="1144.8" y="208.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="228.0" xml:space="preserve" fill="#555753">│expires: 2026-12-31</text>
+    <text x="789.6" y="228.0" xml:space="preserve" fill="#d8d8d8">                                     </text>
+    <text x="1144.8" y="228.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="248.0" xml:space="preserve" fill="#4e9a06">refresh: ok 11:58:04Z · next 17:58:04Z</text>
+    <text x="972.0" y="248.0" xml:space="preserve" fill="#d8d8d8">                  </text>
+    <text x="1144.8" y="248.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="268.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="288.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="308.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="308.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Activation plan</text>
+    <text x="751.2" y="308.0" xml:space="preserve" fill="#d8d8d8">                                </text>
+    <text x="1058.4" y="308.0" xml:space="preserve" fill="#cc0000">[blocked]</text>
+    <text x="1144.8" y="308.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="328.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="328.0" xml:space="preserve" fill="#cc0000">Use is blocked until the reason is resolved</text>
+    <text x="1020.0" y="328.0" xml:space="preserve" fill="#d8d8d8">             </text>
+    <text x="1144.8" y="328.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="348.0" xml:space="preserve" fill="#c4a000">! daemon did not advertise activation-plan</text>
+    <text x="1010.4" y="348.0" xml:space="preserve" fill="#d8d8d8">              </text>
+    <text x="1144.8" y="348.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="368.0" xml:space="preserve" fill="#555753">│revision 1 · generation none</text>
+    <text x="876.0" y="368.0" xml:space="preserve" fill="#d8d8d8">                            </text>
+    <text x="1144.8" y="368.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="388.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="388.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="388.0" xml:space="preserve" fill="#555753" opacity="0.65">&gt; ( Use profile ) (daemon upgrade required)</text>
+    <text x="1020.0" y="388.0" xml:space="preserve" fill="#d8d8d8">             </text>
+    <text x="1144.8" y="388.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="408.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="408.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="428.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="428.0" xml:space="preserve" fill="#555753">╭────────────────────────────────────────────────────────╮</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="448.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="448.0" xml:space="preserve" fill="#3465a4" font-weight="bold">Override &amp; Schedule</text>
+    <text x="789.6" y="448.0" xml:space="preserve" fill="#d8d8d8">                                     </text>
+    <text x="1144.8" y="448.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="468.0" xml:space="preserve" fill="#555753">│override: script (asset_a)</text>
+    <text x="856.8" y="468.0" xml:space="preserve" fill="#d8d8d8">                              </text>
+    <text x="1144.8" y="468.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="488.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="488.0" xml:space="preserve" fill="#d8d8d8">schedule: every 21600s · next 17:58:04Z                 </text>
+    <text x="1144.8" y="488.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="508.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="508.0" xml:space="preserve" fill="#555753">│draft: none</text>
+    <text x="712.8" y="508.0" xml:space="preserve" fill="#d8d8d8">                                             </text>
+    <text x="1144.8" y="508.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="528.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="528.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="607.2" y="528.0" xml:space="preserve" fill="#555753" opacity="0.65">  ( Save schedule ) (no valid draft)</text>
+    <text x="952.8" y="528.0" xml:space="preserve" fill="#d8d8d8">                    </text>
+    <text x="1144.8" y="528.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="548.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="548.0" xml:space="preserve" fill="#555753">│Esc cancels and keeps the saved value</text>
+    <text x="962.4" y="548.0" xml:space="preserve" fill="#d8d8d8">                   </text>
+    <text x="1144.8" y="548.0" xml:space="preserve" fill="#555753">│</text>
+    <text x="12.0" y="568.0" xml:space="preserve" fill="#d8d8d8">                                                             </text>
+    <text x="597.6" y="568.0" xml:space="preserve" fill="#555753">╰────────────────────────────────────────────────────────╯</text>
+    <text x="12.0" y="708.0" xml:space="preserve" fill="#d8d8d8"> &gt; [Use profile] (daemon upgrade required) ·   [Remove profile] · +2 more · C-k search</text>
+    <text x="12.0" y="728.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="21.6" y="728.0" xml:space="preserve" fill="#4e9a06">ok: profile refreshed</text>
+  </g>
+</svg>

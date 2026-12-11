@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="504" viewBox="0 0 664 504">
+  <title>overview 80×24 nocolor</title>
+  <rect width="100%" height="100%" fill="#1c1b22"/>
+  <g font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" fill="#d8d8d8">
+    <text x="12.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="28.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">ClashTui · 日常控制台</text>
+    <text x="188.0" y="28.0" xml:space="preserve" fill="#d8d8d8"> · 机场 环球加速机场 · 模式 Rule 规则 · 内核 运行中</text>
+    <text x="12.0" y="48.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="48.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">●1 总览 ·  2 节点 ·  3 配置 ·  4 连接 ·  5 日志 ·  6 活动 ·  7 系统</text>
+    <text x="12.0" y="68.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="68.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">总览</text>
+    <text x="52.0" y="68.0" xml:space="preserve" fill="#d8d8d8">                                                   12:00:00Z · 每 5 秒刷新</text>
+    <text x="12.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="88.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">运行状态</text>
+    <text x="84.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> ─────────────────────────────  </text>
+    <text x="340.0" y="88.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">出口</text>
+    <text x="372.0" y="88.0" xml:space="preserve" fill="#d8d8d8"> ─────────────────────────────────</text>
+    <text x="12.0" y="108.0" xml:space="preserve" fill="#d8d8d8">  后台   在线 · 待处理 1                  IP     198.51.100.7</text>
+    <text x="12.0" y="128.0" xml:space="preserve" fill="#d8d8d8">  内核   运行中 v1.19.29                  地区   美国 · 洛杉矶 (近似)</text>
+    <text x="12.0" y="148.0" xml:space="preserve" fill="#d8d8d8">  模式   Rule 规则                        来源   ipinfo.io</text>
+    <text x="12.0" y="168.0" xml:space="preserve" fill="#d8d8d8">  TUN    关闭                             检测   11:59:58Z · 本次启动</text>
+    <text x="12.0" y="188.0" xml:space="preserve" fill="#d8d8d8">  端口   7890 (混合)                      状态   有效</text>
+    <text x="12.0" y="228.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="228.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">流量</text>
+    <text x="52.0" y="228.0" xml:space="preserve" fill="#d8d8d8"> ─────────────────────────────────  </text>
+    <text x="340.0" y="228.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">当前节点</text>
+    <text x="404.0" y="228.0" xml:space="preserve" fill="#d8d8d8"> ─────────────────────────────</text>
+    <text x="12.0" y="248.0" xml:space="preserve" fill="#d8d8d8">  下载   10 Mbit/s                        分组   PROXY</text>
+    <text x="12.0" y="268.0" xml:space="preserve" fill="#d8d8d8">  上传   197 Kbit/s                       节点   US 洛杉矶 01 · 三网优化</text>
+    <text x="12.0" y="288.0" xml:space="preserve" fill="#d8d8d8">  连接   12 条                            延迟   42 ms · 11:59:58Z</text>
+    <text x="12.0" y="308.0" xml:space="preserve" fill="#d8d8d8">  样本   12:00:00Z                        状态   已测速</text>
+    <text x="12.0" y="348.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="348.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">订阅与额度</text>
+    <text x="100.0" y="348.0" xml:space="preserve" fill="#d8d8d8"> ───────────────────────────  </text>
+    <text x="340.0" y="348.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">提醒</text>
+    <text x="372.0" y="348.0" xml:space="preserve" fill="#d8d8d8"> ─────────────────────────────────</text>
+    <text x="12.0" y="368.0" xml:space="preserve" fill="#d8d8d8">  机场   环球加速机场                    ! 订阅将在 31 天后到期</text>
+    <text x="12.0" y="388.0" xml:space="preserve" fill="#d8d8d8">  已用   30.0 GiB / 100 GiB              ! 1 项待处理操作：下次启动应用配置</text>
+    <text x="12.0" y="408.0" xml:space="preserve" fill="#d8d8d8">        ████████</text>
+    <text x="140.0" y="408.0" xml:space="preserve" fill="#d8d8d8" opacity="0.65">░░░░░░░░░░░░░░░░░░░</text>
+    <text x="292.0" y="408.0" xml:space="preserve" fill="#d8d8d8"> 30%  ✓ 出口检测：本次启动已完成</text>
+    <text x="12.0" y="428.0" xml:space="preserve" fill="#d8d8d8">  到期   2026-12-31 (30 天后)</text>
+    <text x="12.0" y="448.0" xml:space="preserve" fill="#d8d8d8">  刷新   成功 11:58:04Z</text>
+    <text x="12.0" y="468.0" xml:space="preserve" fill="#d8d8d8"> </text>
+    <text x="20.0" y="468.0" xml:space="preserve" fill="#d8d8d8" font-weight="bold">&gt; [ 检测出口 e ] · </text>
+    <text x="172.0" y="468.0" xml:space="preserve" fill="#d8d8d8">  [ 打开节点 2 ] ·   [ 刷新配置 r ] ·   [ 更多 3 ▼ ]</text>
+    <text x="12.0" y="488.0" xml:space="preserve" fill="#d8d8d8"> ok: 配置已刷新</text>
+  </g>
+</svg>

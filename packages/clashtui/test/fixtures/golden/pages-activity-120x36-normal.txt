@@ -1,0 +1,36 @@
+ daemon: online · operations: 2 · filter: all
+    1 Overview       filter: all · 2/2 operations · linked op_aaaaaaaaa · read 12:00:00Z
+    2 Proxies        time  kind      state elap operati      ╭────────────────────────────────────────────────────────╮
+    3 Profiles       >● 12:00 proxy.tes runni  0ms op_aaaa   │> proxy.test op_aaaaaaa                       can cancel│
+    4 Connections       11:58 profile.r faile 4.0s op_bbbb   │state: running                                          │
+    5 Logs                                                   │stage: testing                                          │
+  ● 6 Activity                                               │accepted: 2026-11-30T12:00:00.000Z                      │
+    7 System                                                 │finished: running                                       │
+                                                             ╰────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   [Refresh r] ·   [Help ?]

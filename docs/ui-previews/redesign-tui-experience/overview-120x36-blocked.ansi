@@ -1,0 +1,36 @@
+[?25l [1m[31m✖ core is stopped: node tests and profile switches are blocked — System[39m[22m
+ [90mdaemon: offline · health: core stopped · core: stopped v1.19.29 · mode: rule · profile: alpha airp[39m
+ [34m>● 1 Overview[39m       [1m[35m  ____ _           _   _____              [39m[22m
+    2 Proxies        [1m[35m / ___| | __ _ ___| |_|_   _|   _ _ __    [39m[22m
+    3 Profiles       [1m[35m| |   | |/ _` / __| __| | || | | | | |_  [39m[22m
+    4 Connections    [1m[35m| |___| | (_| \__ \ |_  | || |_| | || |_| [39m[22m
+    5 Logs           [1m[35m \____|_|\__,_|___/\__| |_| \__,_|_|\__| [39m[22m
+    6 Activity       [90m╭──────────────────────────────────────────────╮[39m [90m╭──────────────────────────────────────────────╮[39m
+    7 System         [90m│[1m[34mGeneral[39m[22m                                       [90m│[39m [90m│[1m[34mTraffic & Core[39m[22m                                [90m│[39m
+                     [90m│[31mdaemon: offline[39m                               [90m│[39m [90m│[39mconnections: 12                               [90m│[39m
+                     [90m│[33mcore: stopped v1.19.29[39m                        [90m│[39m [90m│[96mdownload: 10 Mbit/s[39m                           [90m│[39m
+                     [90m│[39mmode: rule                                    [90m│[39m [90m│[92mupload: 197 Kbit/s[39m                            [90m│[39m
+                     [90m│[39mtun: disabled                                 [90m│[39m [90m│core: v1.19.29[39m                                [90m│[39m
+                     [90m│[39mmixed port: 7890                              [90m│[39m [90m│[33mstate: stopped[39m                                [90m│[39m
+                     [90m│pending: 0 operations[39m                         [90m│[39m [90m│pending: 0[39m                                    [90m│[39m
+                     [90m╰──────────────────────────────────────────────╯[39m [90m╰──────────────────────────────────────────────╯[39m
+                     [90m╭──────────────────────────────────────────────╮[39m [90m╭──────────────────────────────────────────────╮[39m
+                     [90m│[1m[34mProfile & Quota[39m[22m                               [90m│[39m [90m│[1m[34mProxy & Egress[39m[22m                                [90m│[39m
+                     [90m│[32mprofile: alpha airport[39m                        [90m│[39m [90m│[34mnode: Los Angeles 01[39m                          [90m│[39m
+                     [90m│source: url[39m                                   [90m│[39m [90m│[33mlatency: 42 ms 09:00:00Z (stale)[39m              [90m│[39m
+                     [90m│[32mstate: applied[39m                                [90m│[39m [90m│group: PROXY[39m                                  [90m│[39m
+                     [90m│[39mquota: 30.0 GiB / 100 GiB                     [90m│[39m [90m│[39megress IP: 198.51.100.7                       [90m│[39m
+                     [90m│expires: 2026-12-31[39m                           [90m│[39m [90m│[33mchecked: 09:00:00Z · stale[39m                    [90m│[39m
+                     [90m│[32mrefresh: ok 11:58:04Z · next 17:58:04Z[39m        [90m│[39m [90m│[33mresults: stale, older profile[39m                 [90m│[39m
+                     [90m╰──────────────────────────────────────────────╯[39m [90m╰──────────────────────────────────────────────╯[39m
+                     [90m╭────────────────────────────────────────────────────────────────────────────────────────────────╮[39m
+                     [90m│[1m[34mIssues & Activity[39m[22m                                                                       [33m[2 open][90m│[39m
+                     [90m│[31m! core stopped: 0 nodes are testable[39m                                                            [90m│[39m
+                     [90m│[33m! profile beta must be applied at the next start[39m                                                [90m│[39m
+                     [90m│11:40:02Z profile.use failed[39m                                                                    [90m│[39m
+                     [90m╰────────────────────────────────────────────────────────────────────────────────────────────────╯[39m
+
+
+
+ > [Check exit IP] (daemon offline) ·   [Open Proxies] · +2 more · C-k search
+ [31mfail: last action failed: daemon offline[39m

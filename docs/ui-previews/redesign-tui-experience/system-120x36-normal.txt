@@ -1,0 +1,36 @@
+ daemon: online · core: running · mode: rule
+    1 Overview       ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+    2 Proxies        │Instance                                      │ │Core & Service                                │
+    3 Profiles       │id: default                                   │ │core: running                                 │
+    4 Connections    │backend: unix:/run/clashtui/default.sock      │ │version: v1.19.29                             │
+    5 Logs           │user: ubuntu                                  │ │service: clashtui.service                     │
+    6 Activity       │controller: 127.0.0.1:9090                    │ │state: running                                │
+ >● 7 System         │mixed port: 7890                              │ │pending ops: 1                                │
+                     ╰──────────────────────────────────────────────╯ ╰──────────────────────────────────────────────╯
+                     ╭──────────────────────────────────────────────╮ ╭──────────────────────────────────────────────╮
+                     │Network                                       │ │Doctor                                        │
+                     │mode: rule                                    │ │[OK] core: core running v1.19.29              │
+                     │tun: disabled                                 │ │[OK] controller: controller reachable on 90   │
+                     │mixed port: 7890                              │ │[WARN] tun: TUN is disabled                   │
+                     │exit ip: 198.51.100.7                         │ │[SKIP] network: probe disabled in fixtures    │
+                     ╰──────────────────────────────────────────────╯ │                                              │
+                     ╭──────────────────────────────────────────────╮
+                     │Settings                                      │
+                     │mode draft: rule (saved, applied)             │
+                     │disk: used 40.0 MiB · free 8.0 GiB            │
+                     │revision: 12                                  │
+                     │Enter Save commits the draft; Esc never save  │
+                     │read 11:59:58Z                                │
+                     │                                              │
+                     ╰──────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+ > [Set mode] ·   [Refresh] ·   [Restart core] · +1 more · C-k search
+ ok: profile refreshed
