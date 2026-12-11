@@ -27,11 +27,11 @@ const NOW = '2026-12-11T00:00:00.000Z';
 const PACKAGE_DIR = fileURLToPath(new URL('../', import.meta.url));
 const CLI = join(PACKAGE_DIR, 'dist', 'cli.js');
 
-async function waitFor(predicate, timeoutMs = 8_000) {
+async function waitFor(predicate, timeoutMs = 8_000, intervalMs = 20) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (predicate()) return;
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
   }
   throw new Error('condition was not reached before timeout');
 }
@@ -186,6 +186,20 @@ test('the configured shell entry owns one instance, survives CLI exit, and resta
       return record !== null && record.managerPid !== null && record.corePid !== null;
     });
     await waitFor(() => markerPids(markerA).length === 1 && markerPids(markerB).length === 1);
+    // The owner record is written as soon as the manager process is spawned;
+    // its IPC socket can become ready a little later on slower runners.
+    await waitFor(() => {
+      const ready = (root, env) => {
+        const result = cliStatus(root, env);
+        if (result.status !== 0) return false;
+        try {
+          return JSON.parse(result.stdout).ok === true;
+        } catch {
+          return false;
+        }
+      };
+      return ready(rootA, envA) && ready(rootB, envB);
+    }, 8_000, 100);
 
     const ownerA = owner(rootA);
     const ownerB = owner(rootB);
