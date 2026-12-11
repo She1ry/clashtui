@@ -24,7 +24,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
@@ -62,9 +62,12 @@ function sandbox(facts = {}) {
     mkdirSync(join(home, 'openrc-running'), { recursive: true });
     writeFileSync(openrcSoftlevel, 'default\n');
   }
+  const hostPath = (process.env.PATH ?? '').split(delimiter);
   for (const tool of ESSENTIAL) {
-    const source = `/usr/bin/${tool}`;
-    if (existsSync(source)) symlinkSync(source, join(minbin, tool));
+    const source = hostPath
+      .map((directory) => join(directory, tool))
+      .find((candidate) => existsSync(candidate));
+    if (source !== undefined) symlinkSync(source, join(minbin, tool));
   }
 
   const record = (name) => `printf '%s\\n' "$*" >> "${calls}/${name}";`;
