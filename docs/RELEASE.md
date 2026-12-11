@@ -51,10 +51,15 @@ explicit release request, after the acceptance and privacy gates pass.
 
 ## Release assets
 
-Each release contains four files:
+Every release contains four versioned files:
 
 - `clashtui-node-<tag>.tgz` and its `.sha256` sidecar;
 - `clashtui-bootstrap-<tag>.sh` and its `.sha256` sidecar.
+
+Stable releases also contain four unversioned aliases (`clashtui-node.tgz`,
+`clashtui-bootstrap.sh`, and their `.sha256` sidecars). Prereleases do not
+publish or update these aliases. The default installer uses GitHub's latest
+release asset URL to follow the latest stable release.
 
 The bootstrap checks Linux, `amd64`/`arm64`, Node.js 22+, npm, and an absolute
 installation prefix. It verifies the package checksum before installation.
@@ -62,9 +67,18 @@ The tarball contains the CLI, daemon, service templates, package metadata, and
 license; Mihomo core binaries are downloaded and verified separately by the
 manager.
 
-## Install a published release
+## Install the latest stable release
 
-Wait until the stable tag and assets are visible. Then download and verify them:
+The normal user command follows the latest stable release automatically:
+
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
+```
+
+## Verify or install one exact release
+
+For release acceptance or a fixed-version install, wait until the tag and assets
+are visible. Then download and verify them:
 
 ```bash
 tag=v1.0.0

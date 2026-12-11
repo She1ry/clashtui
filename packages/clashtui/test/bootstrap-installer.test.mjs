@@ -31,6 +31,43 @@ import { test } from 'node:test';
 const SCRIPT = fileURLToPath(new URL('../../../bootstrap/clashtui-bootstrap.sh', import.meta.url));
 const PINNED = readFileSync(SCRIPT, 'utf8').match(/^PINNED_TAG="([^"]+)"/m)?.[1] ?? '';
 const ESCAPED = PINNED.replace(/\./g, '\\.');
+const PTY_RUNNER = String.raw`
+import os, pty, select, sys, time
+
+pid, master = pty.fork()
+if pid == 0:
+    os.execvpe('/bin/sh', ['/bin/sh', '-c', sys.argv[1]], os.environ)
+
+output = bytearray()
+sent_confirmation = False
+status = None
+deadline = time.monotonic() + 15
+while time.monotonic() < deadline:
+    readable, _, _ = select.select([master], [], [], 0.1)
+    if readable:
+        try:
+            chunk = os.read(master, 4096)
+        except OSError:
+            chunk = b''
+        if chunk:
+            output.extend(chunk)
+        if not sent_confirmation and b'Install ClashTui (' in output:
+            os.write(master, b'y\n')
+            sent_confirmation = True
+    child, child_status = os.waitpid(pid, os.WNOHANG)
+    if child:
+        status = child_status
+        break
+
+if status is None:
+    os.kill(pid, 9)
+    _, status = os.waitpid(pid, 0)
+    print(output.decode('utf-8', 'replace'))
+    raise SystemExit(124)
+
+print(output.decode('utf-8', 'replace'))
+raise SystemExit(os.waitstatus_to_exitcode(status))
+`;
 
 /** Tools the script legitimately calls besides the ones being faked. */
 const ESSENTIAL = [
@@ -113,7 +150,16 @@ function sandbox(facts = {}) {
       ].join('\n'),
     );
   }
-  file('clashtui', `#!/bin/sh\n${record('clashtui')}printf 'clashtui fake\\n'\n`);
+  file(
+    'clashtui',
+    [
+      '#!/bin/sh',
+      record('clashtui'),
+      'if [ -n "$CLASHTUI_TTY_MARKER" ]; then if [ -t 0 ]; then printf tty > "$CLASHTUI_TTY_MARKER"; else printf no-tty > "$CLASHTUI_TTY_MARKER"; fi; fi',
+      "printf 'clashtui fake\\n'",
+      '',
+    ].join('\n'),
+  );
 
   const path = facts.downloaders === 'none' ? `${bin}:${minbin}` : `${bin}:/usr/bin:/bin`;
   return {
@@ -168,18 +214,22 @@ function localPackage(box, { tamper = false } = {}) {
   return { tarball, digest };
 }
 
-test('the published bootstrap is pinned to the first stable tag', () => {
+test('the default bootstrap follows latest stable; an explicit tag stays pinned', () => {
   assert.equal(PINNED, 'v1.0.0', `PINNED_TAG is ${PINNED}`);
   const run = sandbox().run(['--dry-run', '--no-setup']);
   assert.equal(run.status, 0, run.text);
-  assert.match(run.text, new RegExp(`tag\\s+${ESCAPED}  \\(stable release\\)`));
-  assert.match(run.text, new RegExp(`asset\\s+clashtui-node-${ESCAPED}\\.tgz`));
-  // The default download target is the release page of the pinned tag.
-  assert.match(run.text, new RegExp(`github\\.com/She1ry/clashtui/releases/download/${ESCAPED}/clashtui-node-${ESCAPED}\\.tgz`));
+  assert.match(run.text, /release\s+latest stable release/);
+  assert.match(run.text, /asset\s+clashtui-node\.tgz/);
+  assert.match(run.text, /github\.com\/She1ry\/clashtui\/releases\/latest\/download\/clashtui-node\.tgz/);
+
+  const stable = sandbox().run(['--dry-run', '--no-setup', '--tag', PINNED]);
+  assert.equal(stable.status, 0, stable.text);
+  assert.match(stable.text, new RegExp(`release\\s+${ESCAPED} \\(stable release\\)`));
+  assert.match(stable.text, new RegExp(`github\\.com/She1ry/clashtui/releases/download/${ESCAPED}/clashtui-node-${ESCAPED}\\.tgz`));
 
   const prerelease = sandbox().run(['--dry-run', '--no-setup', '--tag', 'v1.0.0-rc.1']);
   assert.equal(prerelease.status, 0, prerelease.text);
-  assert.match(prerelease.text, /tag\s+v1\.0\.0-rc\.1  \(prerelease release\)/);
+  assert.match(prerelease.text, /release\s+v1\.0\.0-rc\.1 \(prerelease release\)/);
 });
 
 test('a dry run fetches nothing, writes nothing and still names every step', () => {
@@ -310,11 +360,11 @@ test('a checksum mismatch stops the install and keeps what is already there', ()
   assert.equal(readFileSync(join(box.prefix, 'bin', 'clashtui'), 'utf8'), before);
 });
 
-test('a verified package installs into the user prefix and starts setup', () => {
+test('a verified package installs into the user prefix and prints the setup command without a terminal', () => {
   const box = sandbox();
   const { tarball, digest } = localPackage(box);
 
-  const run = box.run(['--from', tarball, '--yes']);
+  const run = box.run(['--from', tarball, '--yes', '--no-setup']);
   assert.equal(run.status, 0, run.text);
   assert.match(run.text, new RegExp(`verified ${digest}`));
   const installs = box.read('npm');
@@ -327,8 +377,35 @@ test('a verified package installs into the user prefix and starts setup', () => 
   }
   assert.match(run.text, /is not on PATH\. Add it to your shell profile/);
   assert.match(run.text, /export PATH="/);
-  assert.match(run.text, /Starting first-run setup/);
-  assert.ok(box.ran('clashtui'), 'first-run setup was not launched');
+  assert.match(run.text, /Run '.*\/bin\/clashtui' for first-run setup/);
+  assert.equal(box.ran('clashtui'), false, 'setup launched without an interactive terminal');
+});
+
+test('a curl-piped bootstrap keeps its confirmation and first-run TUI on the terminal', () => {
+  const box = sandbox();
+  const { tarball } = localPackage(box);
+  const marker = join(box.home, 'tui-stdin');
+  const command = 'cat "$CLASHTUI_SCRIPT" | /bin/sh -s -- --from "$CLASHTUI_PACKAGE"';
+  const run = spawnSync('python3', ['-c', PTY_RUNNER, command], {
+    encoding: 'utf8',
+    timeout: 20000,
+    env: {
+      PATH: `${box.bin}:/usr/bin:/bin`,
+      HOME: box.home,
+      TMPDIR: tmpdir(),
+      TERM: 'xterm',
+      CLASHTUI_SYSTEMD_DIR: box.systemd,
+      CLASHTUI_OPENRC_SOFTLEVEL: join(box.home, 'openrc-running', 'softlevel'),
+      CLASHTUI_SCRIPT: SCRIPT,
+      CLASHTUI_PACKAGE: tarball,
+      CLASHTUI_TTY_MARKER: marker,
+    },
+  });
+  assert.equal(run.status, 0, `${run.stdout ?? ''}${run.stderr ?? ''}`);
+  assert.match(run.stdout, /Install ClashTui \(latest stable release\)/);
+  assert.match(run.stdout, /Starting first-run setup/);
+  assert.equal(readFileSync(marker, 'utf8'), 'tty');
+  assert.ok(box.ran('clashtui'), 'the first-run interface was not launched');
 });
 
 test('PATH already containing the prefix silences the guidance', () => {
@@ -413,7 +490,7 @@ test('a downloaded asset is verified against its published sidecar', () => {
   const publish = join(box.home, 'publish');
   mkdirSync(publish, { recursive: true });
   const payload = 'clashtui-release-bytes';
-  const asset = `clashtui-node-${PINNED}.tgz`;
+  const asset = 'clashtui-node.tgz';
   writeFileSync(join(publish, asset), payload);
   const digest = createHash('sha256').update(payload).digest('hex');
   writeFileSync(join(publish, `${asset}.sha256`), `${digest}  ${asset}\n`);
@@ -423,9 +500,24 @@ test('a downloaded asset is verified against its published sidecar', () => {
 
   const good = box.run(['--base-url', publish, '--yes', '--no-setup'], { CURL_SERVE: serve });
   assert.equal(good.status, 0, good.text);
+  assert.ok(box.read('curl')[0].includes(`${publish}/clashtui-node.tgz`));
+  assert.ok(box.read('curl')[1].includes(`${publish}/clashtui-node.tgz.sha256`));
   assert.match(good.text, new RegExp(`verified ${digest}`));
   assert.equal(box.read('curl').length, 2, 'both the asset and its sidecar should be fetched');
   assert.equal(box.read('npm').length, 1);
+
+  const pinnedBox = sandbox();
+  const pinnedPublish = join(pinnedBox.home, 'publish');
+  mkdirSync(pinnedPublish, { recursive: true });
+  const pinnedAsset = `clashtui-node-${PINNED}.tgz`;
+  writeFileSync(join(pinnedPublish, pinnedAsset), payload);
+  writeFileSync(join(pinnedPublish, `${pinnedAsset}.sha256`), `${digest}  ${pinnedAsset}\n`);
+  const pinnedRun = pinnedBox.run(['--base-url', pinnedPublish, '--tag', PINNED, '--yes', '--no-setup'], {
+    CURL_SERVE: `${pinnedPublish}/${pinnedAsset} ${pinnedPublish}/${pinnedAsset}.sha256`,
+  });
+  assert.equal(pinnedRun.status, 0, pinnedRun.text);
+  assert.ok(pinnedBox.read('curl')[0].includes(`${pinnedPublish}/clashtui-node-${PINNED}.tgz`));
+  assert.ok(pinnedBox.read('curl')[1].includes(`${pinnedPublish}/clashtui-node-${PINNED}.tgz.sha256`));
 
   // Sidecar content that does not describe the downloaded bytes must be fatal.
   const box2 = sandbox();
@@ -445,7 +537,7 @@ test('a missing sidecar or asset is reported as unavailable, not as success', ()
   const box = sandbox();
   const publish = join(box.home, 'publish');
   mkdirSync(publish, { recursive: true });
-  const asset = `clashtui-node-${PINNED}.tgz`;
+  const asset = 'clashtui-node.tgz';
   writeFileSync(join(publish, asset), 'bytes');
   const run = box.run(['--base-url', publish, '--yes', '--no-setup'], {
     CURL_SERVE: `${publish}/${asset}`,

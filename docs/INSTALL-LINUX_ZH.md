@@ -2,36 +2,41 @@
 
 Language: [English](./INSTALL-LINUX.md) | [中文](./INSTALL-LINUX_ZH.md)
 
-ClashTui 在 Linux 上以托管实例运行 Mihomo。systemd/OpenRC 主机使用独立的
-manager 与核心服务；其他环境可由已有启动入口调用 `service run` 前台管理器。
+ClashTui 用于在 **Linux 上管理 Mihomo**。它不提供订阅或代理节点，也不会修改系统代理设置。
 
-## 环境要求
+新设置不会导入退役的直接写入配置文件，也不会删除这些旧文件。已有托管 v2
+实例仅在用户 YAML 不存在时导出到新 YAML。
 
-| 项目 | 要求 |
-| --- | --- |
-| 系统 | Linux；不按发行版 ID 拒绝 |
-| 架构 | `amd64` 或 `arm64` |
-| 运行时 | Node.js 22 或更高版本、npm |
-| 服务方式 | systemd、OpenRC，或环境已有的启动入口 |
+## 安装要求
 
-未列入验收矩阵的 Linux 组合按尽力支持处理。TUN 默认关闭。程序不会
-修改系统代理、宿主机路由、宿主机端口映射，也不会结束无关进程。
+- `amd64` 或 `arm64` Linux。
+- Node.js 22 或更高版本，以及 npm。
+- 运行下面一键命令需要 `curl`。（bootstrap 脚本本身也支持 `wget`。）
+- 自动注册服务需要系统正在运行 systemd 或 OpenRC。没有这两者时，向导会给出一条可加入现有启动入口的命令。
 
-## 安装程序
+如果还没有 Node.js，请先安装 [Node.js LTS](https://nodejs.org/en/download)。安装器会检查运行环境；缺少要求时会说明原因并停止。它不会自动安装系统软件包或自行提权。
 
-从公开发布仓库的源码检出安装：
+TUN 默认关闭。ClashTui 不会修改宿主机路由、宿主机端口映射或系统代理，也不会停止已有进程。
 
-```bash
-git clone https://github.com/She1ry/clashtui.git
-cd clashtui/packages/clashtui
-npm ci
-npm run install:linux -- --prefix "$HOME/.local"
-export PATH="$HOME/.local/bin:$PATH"
-clashtui --version
+## 一键安装（推荐）
+
+安装最新稳定版只需运行这一行：
+
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
 ```
 
-首个稳定 tag 计划使用 `v1.0.0`。只在 [Releases 页面](https://github.com/She1ry/clashtui/releases)
-出现该 tag 及资产后安装：
+安装器会下载最新稳定版、校验 SHA-256、安装到 `$HOME/.local`，然后启动首次设置。即使用 `curl | sh` 启动，交互界面也会连接回当前终端。以后更新时再次运行同一行即可；实例和用户配置与程序包分开保存。
+
+如果终端提示找不到 `clashtui`，可以直接运行：
+
+```sh
+$HOME/.local/bin/clashtui
+```
+
+## 固定安装某个版本（进阶）
+
+大多数用户使用上面的一键安装即可。如需固定版本，先确认版本出现在 [Releases 页面](https://github.com/She1ry/clashtui/releases)，再下载并校验资产：
 
 ```bash
 tag=v1.0.0
@@ -41,10 +46,35 @@ sha256sum -c "clashtui-node-$tag.tgz.sha256"
 sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 ```
 
-bootstrap 会验证 SHA-256、运行时和架构；`--dry-run` 不会下载或写入。稳定
-发布使用新公开仓库 `She1ry/clashtui` 的审查快照，不包含旧仓库历史。稳定 tag
-发布前要完成源码隐私扫描并验证匿名资产下载；旧仓库 `She1ry/mihomo-tui`
-继续保持私有。
+bootstrap 也可以自行下载指定 tag 的程序包：
+
+```sh
+sh clashtui-bootstrap-v1.0.0.sh --tag v1.0.0
+```
+
+离线或本地安装时，`--from FILE` 要求 tarball 旁边有匹配的 `.sha256` 文件。摘要无法验证时，安装器会拒绝安装。
+
+## 从源码安装（开发者）
+
+```bash
+git clone https://github.com/She1ry/clashtui.git
+cd clashtui/packages/clashtui
+npm ci
+npm run install:linux -- --prefix "$HOME/.local"
+```
+
+从干净源码检出安装的版本号不应包含 `-dirty`。
+
+## Bootstrap 选项
+
+| 选项 | 作用 |
+| --- | --- |
+| `--tag <TAG>` | 安装指定版本（默认使用最新稳定版） |
+| `--prefix <DIR>` | 选择当前用户可写的安装目录（默认 `$HOME/.local`） |
+| `--from <FILE>` | 安装本地 tarball；旁边必须有 `.sha256` 文件 |
+| `--dry-run` | 显示计划，不下载或写入文件 |
+| `--no-setup` | 只安装程序，不启动首次设置 |
+| `--yes` | 跳过安装确认；系统设置仍会单独等待你确认 |
 
 ## 首次设置
 

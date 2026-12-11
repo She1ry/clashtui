@@ -38,18 +38,30 @@ preview。已有 tag 不得移动或强制推送。
 
 ## 发布资产
 
-每个版本有四个资产：
+每个版本有四个带 tag 的资产：
 
 - `clashtui-node-<tag>.tgz` 及对应 `.sha256`；
 - `clashtui-bootstrap-<tag>.sh` 及对应 `.sha256`。
+
+稳定版还会附加四个无版本别名：`clashtui-node.tgz`、
+`clashtui-bootstrap.sh` 及对应 `.sha256`。预发布版不会发布或更新这些别名。
+默认安装命令通过 GitHub latest-release URL 跟随最新稳定版。
 
 bootstrap 检查 Linux、`amd64`/`arm64`、Node.js 22+、npm 和绝对安装路径，并在安装前
 校验程序包摘要。tarball 包含 CLI、daemon、服务模板、包元数据和许可文件；Mihomo
 核心由管理器单独下载并校验。
 
-## 安装已发布版本
+## 安装最新稳定版
 
-等稳定 tag 和资产都可见后，再下载并校验：
+普通用户直接运行下面这一行即可自动获取最新稳定版：
+
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
+```
+
+## 验证或固定某个版本
+
+发布验收或需要固定版本时，等对应 tag 与资产都可见后，再下载并校验：
 
 ```bash
 tag=v1.0.0

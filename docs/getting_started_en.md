@@ -1,40 +1,42 @@
 # ClashTui Getting Started
 
-ClashTui manages **Mihomo on Linux** through a per-instance manager. The terminal UI and CLI talk to that manager; setup installs Mihomo as a separate service. This guide covers the maintained workflow.
+ClashTui manages **Mihomo on Linux** through a terminal interface. It does not provide subscriptions or proxy nodes.
 
 Language: [English](./getting_started_en.md) | [中文](./getting_started_zh.md)
 
 ## Requirements
 
-ClashTui supports Linux on `amd64` and `arm64`, with Node.js 22 or newer and npm. Setup does not reject a distribution by ID. It uses systemd or OpenRC when detected; otherwise it prints a foreground command for an existing startup entry. Native service registration may require administrator permission. Setup shows each privileged command and waits for confirmation before applying the plan.
+Linux on `amd64` or `arm64`, Node.js 22 or newer, npm, and `curl`. If you do not have Node.js, install the [Node.js LTS release](https://nodejs.org/en/download) first.
 
-## Install
+## Install the latest stable release
 
-Choose a published release or install from the source repository.
+For most users, copy this one command into a terminal:
 
-### Install from a published release
-
-The first stable tag is planned as `v1.0.0`. Use it only after it appears on the [Releases page](https://github.com/She1ry/clashtui/releases). Stable assets will be available after the reviewed source snapshot and release are published.
-
-```bash
-tag=v1.0.0
-gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
-sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
-sha256sum -c "clashtui-node-$tag.tgz.sha256"
-sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
 ```
 
-The bootstrap checks Linux, architecture, Node.js, npm, and the package checksum, then installs under `$HOME/.local` and opens first-run setup. systemd, OpenRC, and no-init hosts can all install; the detected service mode changes setup, not bootstrap eligibility. The bootstrap never elevates by itself. If the stable assets are not published yet, use a source checkout with authorized repository access.
+The installer downloads the latest stable version, checks its SHA-256, installs it under `$HOME/.local`, and opens first-run setup. You do not need to choose a tag or download checksum files. The installer does not elevate automatically. Setup shows the actions it plans to take and asks before confirming system changes. If a requirement is missing, it explains what to fix and stops.
 
-To install only the package and run setup later, use the verified tarball directly:
+## First run
 
-```bash
-npm install --global --prefix "$HOME/.local" "./clashtui-node-$tag.tgz"
+When setup finishes, ClashTui opens in your terminal. To open it again later, run:
+
+```sh
+$HOME/.local/bin/clashtui
 ```
 
-### Install from source
+To start using your own subscription:
 
-This route installs the code from the public release repository checkout:
+1. Press `3` to open **Profiles**, then press `a` and enter your Mihomo subscription URL.
+2. Select the profile and press `u` to use it.
+3. Press `2` to open **Proxies**, then select a proxy.
+
+Press `?` for help and `q` to quit. ClashTui does not change your system proxy settings. On a host without systemd or OpenRC, setup displays an extra startup command; see [Linux installation](./INSTALL-LINUX.md) for details.
+
+The commands and setup details below are optional if you only want to install and use ClashTui.
+
+## Install from source (developers)
 
 ```bash
 git clone https://github.com/She1ry/clashtui.git
@@ -43,21 +45,7 @@ npm ci
 npm run install:linux -- --prefix "$HOME/.local"
 ```
 
-Add the user-level bin directory to your `PATH` if needed, then start the program:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-clashtui --version
-clashtui
-```
-
-The version from a clean clone should not include `-dirty`. The detailed installation, rollback, and service-removal instructions are in [INSTALL-LINUX.md](./INSTALL-LINUX.md).
-
-## First run
-
-With no instance selected and no default instance configured, `clashtui` opens the setup wizard. The default instance directory is `${XDG_DATA_HOME:-$HOME/.local/share}/clashtui/default`. The wizard checks the host, asks for the instance and service settings, and shows a plan before making system changes. Review it and confirm only if the listed paths, ports, user, core version, and service names are right.
-
-Fresh setup creates a managed instance and installs a verified Mihomo core. It does not import retired direct-write files or delete old files. When an existing managed v2 instance starts with no user YAML, the migration exports its profiles and settings to `clashtui.yaml` without replacing the active generation. A fresh instance starts without a subscription; add one from the Profiles page or with `profile add`.
+The version from a clean clone should not include `-dirty`. For pinned releases, offline packages, rollback, and service removal, see [INSTALL-LINUX.md](./INSTALL-LINUX.md).
 
 ## Select an instance
 

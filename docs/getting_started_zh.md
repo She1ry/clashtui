@@ -1,40 +1,42 @@
 # ClashTui 入门指南
 
-ClashTui 通过每个实例专属的 manager 管理 **Linux 上的 Mihomo**。终端界面和命令行都与该 manager 通信，Mihomo 则作为独立服务运行。本指南介绍当前维护的安装与使用流程。
+ClashTui 用于在 **Linux 上管理 Mihomo**，提供终端界面、命令行和后台管理服务。它不提供订阅或代理节点。
 
 Language: [English](./getting_started_en.md) | [中文](./getting_started_zh.md)
 
-## 环境要求
+## 安装前需要什么
 
-ClashTui 支持 `amd64` 和 `arm64` Linux，需要 Node.js 22 或更高版本及 npm。设置不会按发行版 ID 拒绝主机；检测到 systemd 或 OpenRC 时使用原生服务，否则显示由环境已有启动入口调用的前台命令。注册原生服务可能需要管理员权限。设置会先列出特权命令并等待你确认。
+需要 `amd64` 或 `arm64` Linux、Node.js 22 或更高版本、npm 和 `curl`。如果还没有 Node.js，请先安装 [Node.js LTS](https://nodejs.org/en/download)。
 
-## 安装
+## 安装最新稳定版
 
-可以安装已发布的版本，也可以从源码仓库安装。
+大多数用户只需复制下面这一行，在终端中运行：
 
-### 安装已发布版本
-
-首个稳定 tag 计划使用 `v1.0.0`。只有在 [Releases 页面](https://github.com/She1ry/clashtui/releases) 出现该版本后才安装。完成审查后的源码快照和 release 发布后，稳定版资产即可匿名下载。
-
-```bash
-tag=v1.0.0
-gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
-sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
-sha256sum -c "clashtui-node-$tag.tgz.sha256"
-sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
 ```
 
-bootstrap 会检查 Linux、架构、Node.js、npm 和程序包 SHA-256，然后将程序安装到 `$HOME/.local` 并启动首次设置。systemd、OpenRC 和无 init 环境都可以安装；服务能力会影响设置方式，不影响 bootstrap 的安装资格。bootstrap 不会自行提权。如果稳定版资产尚未发布，请使用有权限访问仓库的源码检出。
+安装器会自动下载最新稳定版、校验 SHA-256、安装到 `$HOME/.local`，然后打开首次设置。不需要选择 tag，也不用手动下载校验文件。安装器不会自动提权；首次设置会先显示计划执行的操作，等你确认后才会应用系统更改。若环境不符合要求，安装器会说明原因并停止。
 
-若要只安装程序包、稍后再设置实例，也可以直接安装已校验的 tarball：
+## 第一次使用
 
-```bash
-npm install --global --prefix "$HOME/.local" "./clashtui-node-$tag.tgz"
+设置完成后，ClashTui 会在终端中打开。以后要再次打开时，运行：
+
+```sh
+$HOME/.local/bin/clashtui
 ```
 
-### 从源码安装
+添加并使用自己的订阅：
 
-程序可从公开发布仓库的源码检出安装：
+1. 按 `3` 打开“配置”，再按 `a`，输入你的 Mihomo 订阅链接。
+2. 选中该配置并按 `u` 使用它。
+3. 按 `2` 打开“节点”，选中要使用的节点。
+
+按 `?` 查看帮助，按 `q` 退出。ClashTui 不会修改系统代理设置。如果主机没有 systemd 或 OpenRC，设置时会额外显示一条启动命令；详情见 [Linux 安装指南](./INSTALL-LINUX_ZH.md)。
+
+如果只是想安装和使用 ClashTui，下面的命令参考和设置细节可以先跳过。
+
+## 从源码安装（开发者）
 
 ```bash
 git clone https://github.com/She1ry/clashtui.git
@@ -43,21 +45,7 @@ npm ci
 npm run install:linux -- --prefix "$HOME/.local"
 ```
 
-如有需要，把用户级 `bin` 目录加入 `PATH`，然后启动程序：
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-clashtui --version
-clashtui
-```
-
-干净检出安装出的版本号不应包含 `-dirty`。完整安装、回滚和服务注销步骤见 [INSTALL-LINUX.md](./INSTALL-LINUX.md)。
-
-## 首次设置
-
-没有选择实例且默认实例尚不存在时，运行 `clashtui` 会打开设置向导。默认实例目录是 `${XDG_DATA_HOME:-$HOME/.local/share}/clashtui/default`。向导会检查主机、询问实例与服务设置，并在修改系统前显示计划。请核对路径、端口、运行用户、核心版本和服务名称后再确认。
-
-首次设置会创建托管实例并安装经过验证的 Mihomo 核心。它不会导入退役的直接写入格式，也不会删除旧文件。已有托管 v2 实例首次启动且用户 YAML 不存在时，迁移会将现有配置导出到 `clashtui.yaml`，并保留当前运行代次。新实例最初没有订阅，可以在“配置”页面添加，或使用 `profile add`。
+干净的源码检出安装后，版本号不应包含 `-dirty`。固定版本、离线安装、回滚和服务注销见 [Linux 安装指南](./INSTALL-LINUX_ZH.md)。
 
 ## 选择实例
 

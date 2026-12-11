@@ -29,15 +29,23 @@
 - **THEN** Release 标记为 prerelease，发布说明明确显示预发布状态
 
 ### Requirement: Linux release assets are verifiable and reachable
-每个 Linux 发布 SHALL 为应用包和 bootstrap 提供 SHA-256 sidecar；校验失败 SHALL 阻止安装。稳定发布所指向的公开仓库和 Release 资产 SHALL 对匿名用户可下载，且中英文入口 SHALL 指向同一仓库与版本。
+每个 Linux 发布 SHALL 为应用包和 bootstrap 提供带 tag 的 SHA-256 sidecar；校验失败 SHALL 阻止安装。稳定发布 SHALL 额外发布供 GitHub latest-release URL 使用的无版本资产别名与摘要，预发布版 SHALL NOT 覆盖这些别名。稳定发布所指向的公开仓库和 Release 资产 SHALL 对匿名用户可下载，且中英文入口 SHALL 指向同一仓库与版本。
 
 #### Scenario: Download stable assets
 - **WHEN** 用户从公开仓库下载稳定版资产
 - **THEN** 可匿名获取包、bootstrap 与校验文件，按指南验证摘要并安装
 
+#### Scenario: Install the newest stable version
+- **WHEN** 用户使用未指定 tag 的默认安装命令
+- **THEN** GitHub latest-release URL 提供最新稳定版的 bootstrap、应用包和校验文件；alpha、beta 或 rc 预发布版本不会成为默认安装目标
+
 #### Scenario: Asset checksum mismatch
 - **WHEN** 用户下载资产的摘要与 sidecar 不符
 - **THEN** bootstrap 拒绝安装并保留现有包与用户数据
+
+#### Scenario: Prerelease does not replace stable aliases
+- **WHEN** workflow 发布一个 alpha、beta 或 rc tag
+- **THEN** 该 Release 只包含带 tag 的资产，不改变默认 latest-stable 安装入口
 
 ### Requirement: First public repository uses an audited clean snapshot
 首个公开仓库 SHALL 使用经审阅的当前源码快照创建新的根提交，不得带入旧仓库的 `.git` 数据、分支、tag 或提交历史。推送前 SHALL 检查快照文件中的凭据、真实订阅地址、个人路径、日志和其他私人材料；旧仓库 SHALL 保持私有，MIT license 与必要归属信息 SHALL 保留。

@@ -1,129 +1,81 @@
-# Linux install and first-run setup
+# Linux installation and first-run setup
 
 Language: [English](./INSTALL-LINUX.md) | [中文](./INSTALL-LINUX_ZH.md)
 
-This release runs **Mihomo (Clash.Meta) on Linux** through a managed instance.
-Setup uses independent manager and core units when systemd or OpenRC is active.
-Without either manager, `clashtui service run --instance=<DIR>` supervises the
-manager and core in the foreground for the environment's existing startup
-entry.
-
-The retired direct-write runtime is gone: its root `config.yaml`,
-`clashtui.db`, sing-box readers, template engine, old profile/update commands,
-and migration command are not part of this product. Fresh setup does not import
-those files and never deletes them. An existing managed v2 instance is different:
-if its user YAML is absent, startup exports the managed profiles and settings to
-the new YAML while preserving its active generation.
+ClashTui manages **Mihomo on Linux**. It does not provide subscriptions or proxy nodes, and it does not change your system proxy settings.
 
 Fresh setup does not import retired direct-write configuration files or delete
-them.
+them. An existing managed v2 instance exports to the new user YAML only when
+that YAML is absent.
 
 ## Requirements
 
-| Needed | Value | Why |
-| --- | --- | --- |
-| Linux | Any distribution that meets the runtime and architecture checks | distro ID is not an installation gate |
-| Architecture | `amd64` or `arm64` | official mihomo release assets |
-| Service manager | systemd or OpenRC when active; otherwise an existing startup entry | no-init mode does not need sudo or a native unit |
-| Node.js | **>= 22 (LTS)** | CLI, TUI and daemon are JavaScript |
-| npm | present and runnable | installs the package and its dependencies |
-| A user with sudo | for native unit installs only | setup prints every privileged command first |
+- Linux on `amd64` or `arm64`.
+- Node.js 22 or newer and npm.
+- `curl` for the one-line install command. (The bootstrap itself can also use `wget`.)
+- An active systemd or OpenRC service manager for automatic service registration. Without one, setup prints a command for your existing startup entry.
 
-TUN defaults to off. The system proxy and shell environment are never changed,
-and no existing service or file is stopped, adopted or deleted.
+If you need Node.js, install the [Node.js LTS release](https://nodejs.org/en/download) first. The installer checks the requirements and stops with an explanation if anything is missing. It does not install system packages or elevate itself.
 
-If the installed `clashtui` answers `needs Node.js 22 or newer`, the interpreter
-`/usr/bin/env node` resolved is not the one the installer checked — the message
-prints the path it actually used, which is the thing to fix (a stock Ubuntu ships
-Node 18 in `/usr/bin`).
+TUN is off by default. ClashTui does not change host routes, host port mappings, or the system proxy, and it does not stop existing processes.
 
-## Where the release assets live
+## Quick install (recommended)
 
-This project publishes its Linux package and bootstrap from its own release
-repository. An install command must name the repository that carries these
-assets.
+For the latest stable release, run this one command:
 
-| | |
-| --- | --- |
-| Releases live in | `She1ry/clashtui` — the new public repository for the reviewed clean-history snapshot |
-| Assets per release | `clashtui-node-<tag>.tgz`, `clashtui-bootstrap-<tag>.sh`, each with its `.sha256` |
-| First stable tag | `v1.0.0` |
-| Published by | pushing that tag: `.github/workflows/release.yml` builds and attaches the four files |
-
-The bootstrap downloads with plain `curl` and no credentials. The first stable
-tag must wait until the reviewed source snapshot is pushed, its public contents
-pass the privacy scan, and anonymous asset downloads are verified. The old
-`She1ry/mihomo-tui` repository remains private and is not the release source.
-
-## Install from a clone
-
-This is the path your own machines use: SSH is the credential a fresh machine
-already has, and the clone is the same tree a release is built from.
-
-```bash
-git clone https://github.com/She1ry/clashtui.git
-cd clashtui/packages/clashtui
-npm ci
-npm run install:linux -- --prefix "$HOME/.local"
-export PATH="$HOME/.local/bin:$PATH"
-clashtui --version
+```sh
+curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh
 ```
 
-`clashtui --version` must not carry a `-dirty` suffix — that suffix means the
-tree it was built from is not the committed code. Add `--dry-run` to the
-installer to print its steps without writing anything.
+The bootstrap downloads the latest stable package, verifies its SHA-256, installs it under `$HOME/.local`, and starts first-run setup. It uses your terminal for the setup prompts even when started through `curl | sh`. To update later, run the same command again. Your instance and user configuration are kept separately from the program package.
 
-## Install a published release with the bootstrap
+If `clashtui` is not on `PATH` after setup, you can always open it with:
 
-The bootstrap is a version-pinned script published beside each release. It
-checks the host, verifies the package's SHA-256 against its sidecar, installs
-into **your own** prefix and then starts first-run setup.
+```sh
+$HOME/.local/bin/clashtui
+```
+
+## Install a specific release (advanced)
+
+Most users should use the quick install above. To pin an exact version, first confirm it appears on the [Releases page](https://github.com/She1ry/clashtui/releases), then download and verify its assets:
 
 ```bash
-tag=v1.0.0 # use only after the public release and assets are available
+tag=v1.0.0
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
 sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 ```
 
-`--from` is the offline path: the script refuses a tarball with no `.sha256`
-beside it, and never installs what it cannot verify. Without `--from` the script
-fetches the pinned tag's asset anonymously from `She1ry/clashtui`.
+The bootstrap can also fetch a tag's package by itself:
 
-`sh clashtui-bootstrap-<tag>.sh --help` lists the options:
+```sh
+sh clashtui-bootstrap-v1.0.0.sh --tag v1.0.0
+```
+
+For local/offline installs, `--from FILE` requires a matching `.sha256` file beside the tarball. The bootstrap will refuse a package it cannot verify.
+
+## Install from source (developers)
+
+```bash
+git clone https://github.com/She1ry/clashtui.git
+cd clashtui/packages/clashtui
+npm ci
+npm run install:linux -- --prefix "$HOME/.local"
+```
+
+A clean source install must not show a `-dirty` version suffix.
+
+## Bootstrap options
 
 | Option | Effect |
 | --- | --- |
-| `--tag <v…>` | install a different release tag (the script prints the pinned one by default) |
-| `--prefix <DIR>` | user-writable install prefix (default `$HOME/.local`) |
-| `--from <FILE>` | install a tarball you already have; needs its `.sha256` beside it |
-| `--repo <OWNER/NAME>` | release assets of another repository |
-| `--base-url <URL>` | fetch the assets from somewhere else |
-| `--dry-run` | print every step, fetch and write nothing |
-| `--no-setup` | install only |
-| `--yes` | skip the confirmation prompt |
-
-Check first without touching anything:
-
-```bash
-sh clashtui-bootstrap-v1.0.0.sh --dry-run
-```
-
-If a check fails, the bootstrap stops and says so; it never installs an
-unverified package and never elevates:
-
-```
-clashtui-bootstrap: this host is not ready: node npm
-clashtui-bootstrap: nothing was downloaded, installed or changed.
-```
-
-`$HOME/.local/bin` is added to PATH only by you — the script prints the line:
-
-```
-The user-level bin directory is not on PATH. Add it to your shell profile:
-  export PATH="$HOME/.local/bin:$PATH"
-```
+| `--tag <TAG>` | install an exact release (default: latest stable) |
+| `--prefix <DIR>` | choose the user-writable install directory (default `$HOME/.local`) |
+| `--from <FILE>` | install a local tarball with its `.sha256` sidecar |
+| `--dry-run` | show the plan without downloading or writing files |
+| `--no-setup` | install the package and skip first-run setup |
+| `--yes` | skip the install confirmation; setup still asks before system changes |
 
 ## First-run setup
 

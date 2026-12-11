@@ -68,10 +68,16 @@ function commandsIn(text) {
 
 const allDocs = DOC_FILES.map((file) => ({ file, text: readFileSync(join(REPO, file), 'utf8') }));
 
-test('the stable install instructions name the pinned tag everywhere they appear', () => {
+test('the standard install path follows latest stable while advanced examples can pin a tag', () => {
   assert.equal(TAG, 'v1.0.0');
   const base = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8')).version;
   assert.equal(TAG, `v${base}`);
+  const latestCommand = 'curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-bootstrap.sh | sh';
+  for (const file of ['README.md', 'README_ZH.md', 'docs/getting_started_en.md', 'docs/getting_started_zh.md']) {
+    const text = readFileSync(join(REPO, file), 'utf8');
+    assert.ok(text.includes(latestCommand), `${file} does not show the one-command latest-stable install`);
+    assert.doesNotMatch(text, /gh release download/, `${file} makes users choose a tag`);
+  }
   for (const { file, text } of allDocs.filter((d) => d.file !== 'docs/README.md')) {
     // Only the lines a user copies may name a version: a prose example of how a
     // tag is parsed is not an install instruction.
@@ -93,12 +99,14 @@ test('the documented release assets are the assets the workflow publishes', () =
     `clashtui-node-${TAG}.tgz.sha256`,
     `clashtui-bootstrap-${TAG}.sh`,
     `clashtui-bootstrap-${TAG}.sh.sha256`,
+    'clashtui-node.tgz',
+    'clashtui-node.tgz.sha256',
+    'clashtui-bootstrap.sh',
+    'clashtui-bootstrap.sh.sha256',
   ];
-  const listed = String(WORKFLOW.match(/files: \|\n((?:\s+clashtui.*\n)+)/)?.[1] ?? '')
-    .trim()
-    .split('\n')
-    .map((line) => line.trim().replace('${{ needs.prepare.outputs.tag }}', TAG));
-  assert.deepEqual(listed, published);
+  assert.match(WORKFLOW, /release_assets<<ASSETS_EOF/);
+  assert.match(WORKFLOW, /if \[ "\$RELEASE_PRERELEASE" = "false" \]/);
+  assert.match(WORKFLOW, /files: \$\{\{ steps\.assets\.outputs\.release_assets \}\}/);
 
   for (const { file, text } of allDocs) {
     const named = new Set([...text.matchAll(/clashtui-(?:node|bootstrap)-[\w.-]+(?:\.sha256)?/g)].map((m) => m[0]));
@@ -229,27 +237,26 @@ test('the install guide covers the boundaries a user needs before installing', (
     [/service remove/, 'service removal'],
     [/tar -C/, 'an instance backup command'],
     [/not a managed instance|is not running/, 'the honest refusal messages'],
-    [/TUN defaults to off|TUN defaults off/i, 'the TUN boundary'],
+    [/TUN defaults to off|TUN defaults off|TUN is off by default/i, 'the TUN boundary'],
   ];
   for (const [pattern, what] of required) {
     assert.match(guide, pattern, `docs/INSTALL-LINUX.md does not describe ${what}`);
   }
 });
 
-test('both README languages state the same stable-release boundaries', () => {
+test('both README languages lead with the same beginner install and Mihomo scope', () => {
   const en = allDocs.find((d) => d.file === 'README.md').text;
   const zh = allDocs.find((d) => d.file === 'README_ZH.md').text;
   // Markdown wraps, so prose patterns must survive newlines inside a sentence.
   const wrap = (source) => new RegExp(source.replace(/ /g, '\\s+'), source.includes('i') ? 'i' : '');
   const pairs = [
-    [wrap('Fresh setup does not import retired direct-write configuration files'), /新设置不会导入退役的直接写入配置文件/],
-    [/first stable release is planned as `v1\.0\.0`/i, /首个稳定版本计划使用 `v1\.0\.0`/],
-    [/prereleases/i, /预发布版/],
-    [/clashtui-bootstrap-/, /clashtui-bootstrap-/],
-    [/--dry-run/, /--dry-run/],
-    [wrap('clashtui core rollback'), /clashtui core rollback/],
-    [wrap('Fresh configuration keeps TUN disabled'), /新配置默认关闭 TUN/],
-    [wrap('sha256sum -c'), /sha256sum -c/],
+    [wrap('latest stable version'), /最新稳定版/],
+    [wrap('You do not need to choose a version'), /不需要选择版本/],
+    [wrap('does not provide subscriptions or proxy nodes'), /不提供订阅或代理节点/],
+    [wrap('does not change your system proxy settings'), /不会修改系统代理设置/],
+    [/releases\/latest\/download\/clashtui-bootstrap\.sh/, /releases\/latest\/download\/clashtui-bootstrap\.sh/],
+    [/press `3`/i, /按 `3`/],
+    [/Press `2`/, /按 `2`/],
   ];
   for (const [enPattern, zhPattern] of pairs) {
     assert.match(en, enPattern, `English README is missing ${enPattern}`);
@@ -259,6 +266,7 @@ test('both README languages state the same stable-release boundaries', () => {
   for (const text of [en, zh]) {
     assert.ok(!text.includes('examples/mihomo-cli'), 'a README still advertises the removed mihomo-cli helper');
     assert.ok(!/tun on\|off/.test(text), 'a README still advertises TUN toggling');
+    assert.ok(!text.includes('gh release download'), 'a README still makes a first-time user choose a release tag');
   }
 });
 

@@ -3,11 +3,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: Bootstrap installs the selected release package
-安装入口 SHALL 检查 Linux、Node.js 22+、npm 和发布所支持的架构，不得只因发行版 ID 拒绝安装；并 SHALL 只安装用户明确选择的 GitHub Release 包。安装包 SHALL 在安装前通过对应 SHA-256 校验，且 SHALL 安装到当前用户可写的 prefix。
+安装入口 SHALL 检查 Linux、Node.js 22+、npm 和发布所支持的架构，不得只因发行版 ID 拒绝安装。未提供版本参数时，bootstrap SHALL 从 GitHub 最新稳定版资产获取程序包；`--tag` SHALL 允许高级用户固定到明确版本。安装包 SHALL 在安装前通过对应 SHA-256 校验，且 SHALL 安装到当前用户可写的 prefix。
+
+#### Scenario: Install the latest stable release
+- **WHEN** 用户运行默认安装入口且没有指定 `--tag`
+- **THEN** 安装器获取最新稳定版的无版本别名资产，显示“最新稳定版”，校验 SHA-256 后安装，不要求用户选择 tag，也不自动选择预发布版
+
+#### Scenario: Install a fixed release
+- **WHEN** 用户通过 `--tag` 指定版本
+- **THEN** 安装器获取该版本的带 tag 资产，显示确切 tag 与发布通道，校验 SHA-256 后只安装该版本
 
 #### Scenario: Install the selected preview
-- **WHEN** 用户启动一个指向某个稳定版或预览版 tag 的安装入口
-- **THEN** 安装器显示该 tag 与发布通道，校验匹配的 tarball 后安装它，不静默改装其他版本
+- **WHEN** 用户通过 `--tag` 指定预览版 tag
+- **THEN** 安装器显示该 tag 与预发布状态，校验匹配的 tarball 后安装它，不静默切换到稳定版或其他版本
 
 #### Scenario: Package checksum mismatch
 - **WHEN** tarball 的 SHA-256 与发布校验文件不符
@@ -42,3 +50,16 @@
 #### Scenario: First profile is not configured
 - **WHEN** 用户完成实例、核心和服务设置但尚未添加订阅
 - **THEN** 系统保留空配置并进入可用的托管界面，提供添加配置的下一步，不生成示例订阅或伪造运行状态
+
+## ADDED Requirements
+
+### Requirement: Stable releases publish beginner-friendly install aliases
+每个稳定版 SHALL 发布 `clashtui-bootstrap.sh`、`clashtui-node.tgz` 及各自 `.sha256` sidecar，供 GitHub latest-release URL 使用；预发布版 SHALL NOT 发布这些无版本别名。版本化资产仍 SHALL 保留用于固定版本下载和校验。
+
+#### Scenario: Publish a stable release
+- **WHEN** 发布 tag 被识别为稳定版
+- **THEN** workflow 上传带 tag 的资产及校验文件，并上传从同一构建内容重新生成校验文件的无版本别名
+
+#### Scenario: Publish a prerelease
+- **WHEN** 发布 tag 含预发布后缀
+- **THEN** workflow 只上传带 tag 的资产，latest-stable 别名保持不变

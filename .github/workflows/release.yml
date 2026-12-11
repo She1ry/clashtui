@@ -101,6 +101,7 @@ jobs:
       contents: write
     env:
       RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+      RELEASE_PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -113,6 +114,7 @@ jobs:
           path: ./node-artifacts
 
       - name: Prepare release assets
+        id: assets
         run: |
           tarball=$(ls ./node-artifacts/*.tgz)
           cp "$tarball" "clashtui-node-${RELEASE_TAG}.tgz"
@@ -127,6 +129,28 @@ jobs:
             exit 1
           fi
           sha256sum "clashtui-bootstrap-${RELEASE_TAG}.sh" > "clashtui-bootstrap-${RELEASE_TAG}.sh.sha256"
+
+          {
+            printf 'release_assets<<ASSETS_EOF\n'
+            printf '%s\n' \
+              "clashtui-node-${RELEASE_TAG}.tgz" \
+              "clashtui-node-${RELEASE_TAG}.tgz.sha256" \
+              "clashtui-bootstrap-${RELEASE_TAG}.sh" \
+              "clashtui-bootstrap-${RELEASE_TAG}.sh.sha256"
+            if [ "$RELEASE_PRERELEASE" = "false" ]; then
+              cp "clashtui-node-${RELEASE_TAG}.tgz" clashtui-node.tgz
+              sha256sum clashtui-node.tgz > clashtui-node.tgz.sha256
+              cp "clashtui-bootstrap-${RELEASE_TAG}.sh" clashtui-bootstrap.sh
+              chmod +x clashtui-bootstrap.sh
+              sha256sum clashtui-bootstrap.sh > clashtui-bootstrap.sh.sha256
+              printf '%s\n' \
+                clashtui-node.tgz \
+                clashtui-node.tgz.sha256 \
+                clashtui-bootstrap.sh \
+                clashtui-bootstrap.sh.sha256
+            fi
+            printf 'ASSETS_EOF\n'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Generate release body
         env:
@@ -167,10 +191,18 @@ jobs:
               )
           else:
               body += (
+                  "\nLatest-stable install aliases: `clashtui-node.tgz`, "
+                  "`clashtui-node.tgz.sha256`, `clashtui-bootstrap.sh`, and "
+                  "`clashtui-bootstrap.sh.sha256`.\n"
+              )
+              body += (
                   f"\nThis is the stable release `{tag}`. Fresh setup does not "
                   "import retired direct-write configuration files. An existing "
                   "managed v2 instance exports to the new user YAML only when "
-                  "that file is absent. See docs/INSTALL-LINUX.md.\n"
+                  "that file is absent. Stable releases also publish the "
+                  "`clashtui-bootstrap.sh` and `clashtui-node.tgz` aliases used "
+                  "by the one-command latest-stable installer. See "
+                  "docs/INSTALL-LINUX.md.\n"
               )
           Path("release.txt").write_text(body)
 
@@ -188,8 +220,4 @@ jobs:
           prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
           body_path: release.txt
           fail_on_unmatched_files: true
-          files: |
-            clashtui-node-${{ needs.prepare.outputs.tag }}.tgz
-            clashtui-node-${{ needs.prepare.outputs.tag }}.tgz.sha256
-            clashtui-bootstrap-${{ needs.prepare.outputs.tag }}.sh
-            clashtui-bootstrap-${{ needs.prepare.outputs.tag }}.sh.sha256
+          files: ${{ steps.assets.outputs.release_assets }}

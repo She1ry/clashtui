@@ -124,15 +124,17 @@ test('the tag check refuses a mismatched or malformed tag', () => {
   }
 });
 
-test('the asset step produces all four files and each checksum verifies', () => {
+test('stable releases publish versioned assets and verified latest-stable aliases', () => {
   const prepare = step('publish', 'Prepare release assets');
   const root = workspace();
-  const run = runStep(root, prepare.run, { RELEASE_TAG: TAG });
+  const run = runStep(root, prepare.run, { RELEASE_TAG: TAG, RELEASE_PRERELEASE: 'false' });
   assert.equal(run.result.status, 0, run.result.stderr);
 
   const assets = [
     `clashtui-node-${TAG}.tgz`,
     `clashtui-bootstrap-${TAG}.sh`,
+    'clashtui-node.tgz',
+    'clashtui-bootstrap.sh',
   ];
   for (const asset of assets) {
     assert.ok(existsSync(join(root, asset)), `${asset} was not produced`);
@@ -146,16 +148,31 @@ test('the asset step produces all four files and each checksum verifies', () => 
   assert.equal(readFileSync(join(root, `clashtui-bootstrap-${TAG}.sh`), 'utf8').includes(`PINNED_TAG="${TAG}"`), true);
   const mode = spawnSync('/bin/sh', ['-c', 'test -x "$1"', 'sh', join(root, `clashtui-bootstrap-${TAG}.sh`)]);
   assert.equal(mode.status, 0, 'the published bootstrap is not executable');
-  // No extra or missing file is uploaded.
-  assert.deepEqual(
-    [
-      `clashtui-node-${TAG}.tgz`,
-      `clashtui-node-${TAG}.tgz.sha256`,
-      `clashtui-bootstrap-${TAG}.sh`,
-      `clashtui-bootstrap-${TAG}.sh.sha256`,
-    ].filter((name) => !existsSync(join(root, name))),
-    [],
-  );
+  assert.match(run.outputs, /^release_assets<<ASSETS_EOF$/m);
+  for (const asset of [
+    `clashtui-node-${TAG}.tgz`,
+    `clashtui-node-${TAG}.tgz.sha256`,
+    `clashtui-bootstrap-${TAG}.sh`,
+    `clashtui-bootstrap-${TAG}.sh.sha256`,
+    'clashtui-node.tgz',
+    'clashtui-node.tgz.sha256',
+    'clashtui-bootstrap.sh',
+    'clashtui-bootstrap.sh.sha256',
+  ]) assert.ok(run.outputs.includes(asset), `${asset} is not listed for upload`);
+});
+
+test('prereleases keep versioned assets and do not publish latest-stable aliases', () => {
+  const prepare = step('publish', 'Prepare release assets');
+  const root = workspace(PRE_TAG, PRE_TAG);
+  const run = runStep(root, prepare.run, { RELEASE_TAG: PRE_TAG, RELEASE_PRERELEASE: 'true' });
+  assert.equal(run.result.status, 0, run.result.stderr);
+  for (const asset of ['clashtui-node.tgz', 'clashtui-bootstrap.sh']) {
+    assert.equal(existsSync(join(root, asset)), false, `${asset} was attached to a prerelease`);
+    assert.ok(!run.outputs.includes(asset), `${asset} was listed for prerelease upload`);
+  }
+  for (const asset of [`clashtui-node-${PRE_TAG}.tgz`, `clashtui-bootstrap-${PRE_TAG}.sh`]) {
+    assert.ok(existsSync(join(root, asset)), `${asset} was not produced`);
+  }
 });
 
 test('the asset step fails when the bootstrap is pinned to another tag', () => {
@@ -169,17 +186,7 @@ test('the asset step fails when the bootstrap is pinned to another tag', () => {
 test('every uploaded file is listed, and unmatched patterns fail the release', () => {
   const upload = step('publish', 'Upload release');
   assert.equal(upload.with.fail_on_unmatched_files, true);
-  const tagExpression = '${{ needs.prepare.outputs.tag }}';
-  const listed = String(upload.with.files)
-    .trim()
-    .split('\n')
-    .map((line) => line.trim().replace(tagExpression, TAG));
-  assert.deepEqual(listed, [
-    `clashtui-node-${TAG}.tgz`,
-    `clashtui-node-${TAG}.tgz.sha256`,
-    `clashtui-bootstrap-${TAG}.sh`,
-    `clashtui-bootstrap-${TAG}.sh.sha256`,
-  ]);
+  assert.equal(upload.with.files, '${{ steps.assets.outputs.release_assets }}');
   assert.equal(upload.with.prerelease, '${{ needs.prepare.outputs.prerelease == \'true\' }}');
   assert.equal(upload.with.tag_name, '${{ needs.prepare.outputs.tag }}');
 });
@@ -213,10 +220,15 @@ test('stable and prerelease release bodies use the correct channel and guidance'
     `clashtui-node-${TAG}.tgz.sha256`,
     `clashtui-bootstrap-${TAG}.sh`,
     `clashtui-bootstrap-${TAG}.sh.sha256`,
+    'clashtui-node.tgz',
+    'clashtui-node.tgz.sha256',
+    'clashtui-bootstrap.sh',
+    'clashtui-bootstrap.sh.sha256',
   ]) {
     assert.ok(body.includes(asset), `the release body never mentions ${asset}`);
   }
   assert.match(body, /stable release/i);
+  assert.match(body, /one-command latest-stable installer/i);
   assert.doesNotMatch(body, /preview/i);
   assert.match(body, /does not import retired direct-write configuration files/i);
   assert.match(body, /docs\/INSTALL-LINUX\.md/);
@@ -232,6 +244,7 @@ test('stable and prerelease release bodies use the correct channel and guidance'
   const prereleaseBody = readFileSync(join(prereleaseRoot, 'release.txt'), 'utf8');
   assert.match(prereleaseBody, /prerelease \(`v1\.0\.0-alpha\.1`\)/i);
   assert.doesNotMatch(prereleaseBody, /preview release/i);
+  assert.doesNotMatch(prereleaseBody, /latest-stable aliases/i);
 });
 
 test('the bootstrap in the release workspace is the one the tests pass', () => {

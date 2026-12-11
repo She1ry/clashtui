@@ -1,11 +1,10 @@
 #!/bin/sh
-# Version-pinned Linux bootstrap for clashtui.
+# Linux bootstrap for the latest stable clashtui release.
 #
-# It installs exactly one thing: the release package named by the tag it prints.
-# Nothing is fetched or written before the host checks pass, the tarball is only
-# accepted when its SHA-256 matches the published sidecar, and a failed check
-# leaves the existing installation untouched. Setup itself is the guided wizard,
-# which asks for confirmation before any privileged step.
+# By default it follows GitHub's latest stable release. Pass --tag to select a
+# specific release. Nothing is fetched or written before the host checks pass;
+# the tarball is accepted only when its SHA-256 matches the published sidecar.
+# First-run setup asks before any privileged step.
 #
 # Usage:
 #   sh clashtui-bootstrap.sh [--tag v1.0.0] [--prefix DIR]
@@ -25,7 +24,7 @@ MIN_NODE_MAJOR=22
 systemd_dir="${CLASHTUI_SYSTEMD_DIR:-/run/systemd/system}"
 openrc_softlevel="${CLASHTUI_OPENRC_SOFTLEVEL:-/run/openrc/softlevel}"
 
-tag="$PINNED_TAG"
+tag=""
 repo="$DEFAULT_REPO"
 prefix="${HOME:-}/.local"
 base_url=""
@@ -37,11 +36,16 @@ assume_yes=0
 say() { printf '%s\n' "$*"; }
 err() { printf 'clashtui-bootstrap: %s\n' "$*" >&2; }
 
+can_open_tty() {
+  [ -t 0 ] && return 0
+  ( : < /dev/tty ) 2>/dev/null
+}
+
 usage() {
   cat <<'EOF'
 Usage: sh clashtui-bootstrap.sh [options]
 
-  --tag TAG        release tag to install (default: the pinned tag)
+  --tag TAG        install this exact release (default: latest stable)
   --prefix DIR     user-writable install prefix (default: $HOME/.local)
   --from FILE      install a local tarball instead of downloading
   --base-url URL   download from URL instead of the GitHub release page
@@ -68,18 +72,25 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-case "$tag" in
-  v[0-9]*.*) : ;;
-  *) err "refusing a tag that is not a version: $tag"; exit 2 ;;
-esac
-case "$tag" in
-  *-*) release_channel="prerelease" ;;
-  *) release_channel="stable" ;;
-esac
-
-asset="clashtui-node-${tag}.tgz"
+if [ -n "$tag" ]; then
+  case "$tag" in
+    v[0-9]*.*) : ;;
+    *) err "refusing a tag that is not a version: $tag"; exit 2 ;;
+  esac
+  case "$tag" in
+    *-*) release_channel="prerelease" ;;
+    *) release_channel="stable" ;;
+  esac
+  release_label="$tag (${release_channel} release)"
+  asset="clashtui-node-${tag}.tgz"
+  [ -n "$base_url" ] || base_url="https://github.com/${repo}/releases/download/${tag}"
+else
+  release_label="latest stable release"
+  release_channel="stable"
+  asset="clashtui-node.tgz"
+  [ -n "$base_url" ] || base_url="https://github.com/${repo}/releases/latest/download"
+fi
 checksum_asset="${asset}.sha256"
-[ -n "$base_url" ] || base_url="https://github.com/${repo}/releases/download/${tag}"
 
 # ---------------------------------------------------------------- host checks
 # Every requirement is reported at once, before any network or filesystem work.
@@ -128,7 +139,7 @@ case "$prefix" in
 esac
 
 say "clashtui bootstrap"
-say "  tag        ${tag}  (${release_channel} release)"
+say "  release    ${release_label}"
 say "  asset      ${asset}"
 say "  host       $(uname -s 2>/dev/null || echo unknown) ${kernel_arch}${arch:+ -> ${arch}}"
 say "  node       ${node_version}${npm_version:+ / npm ${npm_version}}"
@@ -250,9 +261,13 @@ fi
 say "verified ${actual_sha}"
 
 # ---------------------------------------------------------------- install + run
-if [ "$assume_yes" -eq 0 ] && [ -t 0 ]; then
-  printf 'Install %s into %s? [y/N] ' "$tag" "$prefix"
-  read -r answer
+if [ "$assume_yes" -eq 0 ] && can_open_tty; then
+  printf 'Install ClashTui (%s) into %s? [y/N] ' "$release_label" "$prefix"
+  if [ ! -t 0 ]; then
+    read -r answer < /dev/tty
+  else
+    read -r answer
+  fi
   case "$answer" in
     y|Y|yes|YES) : ;;
     *) say "Declined. Nothing was installed or changed."; exit 2 ;;
@@ -293,8 +308,16 @@ if [ ! -x "${bin_dir}/clashtui" ]; then
   exit 1
 fi
 if [ "$setup" -eq 1 ]; then
-  say "installed. Starting first-run setup (it asks before any privileged step)."
-  "${bin_dir}/clashtui" || exit $?
+  if ! can_open_tty; then
+    err "installed, but no interactive terminal is available. Run '${bin_dir}/clashtui' in a terminal to finish setup."
+    exit 2
+  fi
+  say "installed. Starting first-run setup; review the plan before confirming system changes."
+  if [ ! -t 0 ]; then
+    "${bin_dir}/clashtui" < /dev/tty || exit $?
+  else
+    "${bin_dir}/clashtui" || exit $?
+  fi
 else
   say "installed. Run '${bin_dir}/clashtui' for first-run setup."
 fi

@@ -25,8 +25,8 @@ First stable Linux release of ClashTui.
   YAML is absent.
 - Per-profile conventional scripts beside the user YAML, with candidate
   generation, Mihomo validation, and last-known-good runtime preservation.
-- A version-pinned Linux bootstrap and checksummed package/bootstrap release
-  assets.
+- A Linux bootstrap that follows the latest stable release by default, supports
+  optional tag pinning, and verifies the package against its SHA-256 sidecar.
 
 ### Changed
 
