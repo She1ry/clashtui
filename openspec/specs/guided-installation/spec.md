@@ -7,37 +7,64 @@
 ## Requirements
 
 ### Requirement: Bootstrap installs the selected release package
-安装入口 SHALL 检查 Node.js 22+、npm、Linux 架构和 systemd，并只安装其明确选择的 GitHub Release 包。安装包 SHALL 在安装前通过对应 SHA-256 校验，且应用包 SHALL 安装到当前用户可写的 prefix。
+安装入口 SHALL 检查 Linux、Node.js 22+、npm 和发布所支持的架构，不得只因发行版 ID 拒绝安装。未提供版本参数时，bootstrap SHALL 从 GitHub 最新稳定版资产获取程序包；`--tag` SHALL 允许高级用户固定到明确版本。安装包 SHALL 在安装前通过对应 SHA-256 校验，且 SHALL 安装到当前用户可写的 prefix。
+
+#### Scenario: Install the latest stable release
+- **WHEN** 用户运行默认安装入口且没有指定 `--tag`
+- **THEN** 安装器获取最新稳定版的无版本别名资产，显示“最新稳定版”，校验 SHA-256 后安装，不要求用户选择 tag，也不自动选择预发布版
+
+#### Scenario: Install a fixed release
+- **WHEN** 用户通过 `--tag` 指定版本
+- **THEN** 安装器获取该版本的带 tag 资产，显示确切 tag 与发布通道，校验 SHA-256 后只安装该版本
 
 #### Scenario: Install the selected preview
-- **WHEN** 用户启动一个指向预览版 tag 的安装入口
-- **THEN** 安装器显示该 tag 与预览状态，校验匹配的 tarball 后安装它，不静默改装稳定版或其他版本
+- **WHEN** 用户通过 `--tag` 指定预览版 tag
+- **THEN** 安装器显示该 tag 与预发布状态，校验匹配的 tarball 后安装它，不静默切换到稳定版或其他版本
 
 #### Scenario: Package checksum mismatch
 - **WHEN** tarball 的 SHA-256 与发布校验文件不符
 - **THEN** 安装器拒绝安装，保留当前已安装包并报告校验失败
 
+#### Scenario: Unlisted Linux distribution
+- **WHEN** Linux 主机满足架构与运行时要求，但发行版 ID 未列入实测矩阵
+- **THEN** 安装器继续能力预检，不因发行版名称单独拒绝；若缺少必要能力则说明具体缺项
+
 ### Requirement: Unsupported hosts fail before mutation
-自动设置 SHALL 仅支持 Ubuntu/Debian、systemd、amd64/arm64 与 Node.js 22+。检测失败 SHALL 在下载核心、创建实例或注册服务前报告具体缺项并退出。
+自动设置 SHALL 面向 Linux 的 `amd64` 和 `arm64`，不得要求特定发行版 ID。预检 SHALL 识别 Node.js 22+、npm、可用服务管理器或外部启动入口，并在下载核心、创建实例或注册服务前报告无法满足的条件。
 
 #### Scenario: Unsupported distribution or architecture
-- **WHEN** 主机不满足受支持的发行版、架构、systemd 或 Node.js 要求
-- **THEN** 安装器报告检测到的环境和缺失要求，不修改系统、实例数据或服务
+- **WHEN** 主机不是 Linux、架构不受发布支持，或 Node.js/npm 不满足要求
+- **THEN** 安装器报告检测到的环境和缺项，不修改系统、实例数据或服务
+
+#### Scenario: No native service manager
+- **WHEN** Linux 主机没有受支持的服务管理器，但用户可配置环境现有的启动入口
+- **THEN** 设置提供可直接调用的常驻启动命令与配置说明，不要求嵌套容器、systemd 或额外镜像
 
 #### Scenario: Existing proxy conflict
 - **WHEN** 目标服务名或端口由其他实例占用且无法确认属于本次设置
 - **THEN** 安装器列出冲突并提供改选端口或退出，不停止服务、不结束进程、不覆盖其配置
 
 ### Requirement: First-run wizard creates a fresh managed instance
-首次设置 SHALL 用交互式步骤收集必要选项，复用托管实例的数据模型、核心验证和服务后端。默认实例位于 `${XDG_DATA_HOME:-$HOME/.local/share}/clashtui/default`；完成后，直接运行 `clashtui` SHALL 打开该实例的托管 TUI。
+首次设置 SHALL 用交互式步骤收集必要选项，复用托管实例的数据模型、核心验证和检测到的服务运行方式。默认实例位于 `${XDG_DATA_HOME:-$HOME/.local/share}/clashtui/default`；完成后，直接运行 `clashtui` SHALL 打开该实例的托管 TUI。
 
 #### Scenario: Fresh supported host
-- **WHEN** 用户在通过预检的主机确认新建实例
-- **THEN** 系统创建 schema-v2 实例，安装经可信摘要与候选配置预检的 Mihomo 核心，注册独立的 manager 与 core 服务，并显示每一步的真实结果
+- **WHEN** 用户在通过预检的 Linux 环境确认新建实例
+- **THEN** 系统创建 schema-v3 实例，安装经可信摘要与候选配置预检的 Mihomo 核心，并注册独立 manager/core 服务；没有受支持服务管理器时显示所需启动入口及其运行结果
 
 #### Scenario: First profile is not configured
 - **WHEN** 用户完成实例、核心和服务设置但尚未添加订阅
 - **THEN** 系统保留空配置并进入可用的托管界面，提供添加配置的下一步，不生成示例订阅或伪造运行状态
+
+### Requirement: Stable releases publish beginner-friendly install aliases
+每个稳定版 SHALL 发布 `clashtui-bootstrap.sh`、`clashtui-node.tgz` 及各自 `.sha256` sidecar，供 GitHub latest-release URL 使用；预发布版 SHALL NOT 发布这些无版本别名。版本化资产仍 SHALL 保留用于固定版本下载和校验。
+
+#### Scenario: Publish a stable release
+- **WHEN** 发布 tag 被识别为稳定版
+- **THEN** workflow 上传带 tag 的资产及校验文件，并上传从同一构建内容重新生成校验文件的无版本别名
+
+#### Scenario: Publish a prerelease
+- **WHEN** 发布 tag 含预发布后缀
+- **THEN** workflow 只上传带 tag 的资产，latest-stable 别名保持不变
 
 ### Requirement: Privileged changes are reviewed and confirmed
 设置 SHALL 在任何系统级变更前显示目标实例、核心版本、服务名、运行用户、端口与所需 sudo 操作，并等待用户确认。安装器 SHALL 以普通用户运行，只对列明的服务操作请求 sudo。
