@@ -6,8 +6,8 @@ ClashTui 从公开仓库 `She1ry/clashtui` 发布。首次源码推送使用经�
 快照和新的 Git 根提交；私有仓库 `She1ry/mihomo-tui` 及其历史继续保持私有。
 干净历史只是审查的一部分，推送前还要检查所有纳入文件的内容。
 
-首个稳定版计划使用 `v1.0.0`。只有 tag 和发布资产出现在公开的
-[Releases 页面](https://github.com/She1ry/clashtui/releases) 后才能安装。
+首个稳定版使用 tag `v1.0.0`。发布 workflow 完成后，可在公开的
+[Releases 页面](https://github.com/She1ry/clashtui/releases)下载资产。
 
 ## 首次公开推送前
 

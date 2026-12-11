@@ -8,8 +8,9 @@ the private `She1ry/mihomo-tui` repository and its history stay private. A
 clean history is only one part of the review: inspect every included file for
 private content before pushing.
 
-The first stable release is planned as `v1.0.0`. It is not available until the
-tag and its release assets appear on the public [Releases page](https://github.com/She1ry/clashtui/releases).
+The first stable release uses tag `v1.0.0`. Its assets are available on the
+public [Releases page](https://github.com/She1ry/clashtui/releases) after the
+release workflow completes.
 
 ## Before the first public push
 

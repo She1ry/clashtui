@@ -191,14 +191,14 @@ test('every uploaded file is listed, and unmatched patterns fail the release', (
   assert.equal(upload.with.tag_name, '${{ needs.prepare.outputs.tag }}');
 });
 
-test('the stable changelog heading the release body links to exists', () => {
+test('the stable changelog heading the release body links to has a release date', () => {
   // The body generator resolves `## [<version>] ` into an anchor; a missing
   // heading silently degrades the release notes to a bare file link.
   const version = TAG.slice(1);
   const changelog = readFileSync(join(REPO_ROOT, 'CHANGELOG.md'), 'utf8');
   const heading = changelog.split('\n').find((line) => line.startsWith(`## [${version}] `));
   assert.ok(heading, `CHANGELOG.md has no ## [${version}] section`);
-  assert.match(heading, /^## \[1\.0\.0\] - Planned$/);
+  assert.match(heading, /^## \[1\.0\.0\] - \d{4}-\d{2}-\d{2}$/);
   assert.match(changelog, /First stable Linux release/);
   assert.match(changelog, /does not import/i);
 });
