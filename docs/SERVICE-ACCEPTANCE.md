@@ -36,16 +36,19 @@ fixtures/goldens, and UI preview baselines before and after the run. These
 The first public run, [#48784102837](https://github.com/She1ry/clashtui/actions/runs/48784102837),
 passed all four Node-version/architecture jobs and both package jobs. Its
 Alpine job found that GNU-only `flock -w/-E` options were unsupported by
-BusyBox; the root-run container also bypassed a permission-mode check and the
+BusyBox, the root-run container bypassed a permission-mode check, and the
 bootstrap fixture's isolated `PATH` missed Alpine's `sed` under `/bin`. The
-lock fix uses BusyBox-compatible flags with a parent-enforced timeout; Alpine
-CI installs `sed` and runs acceptance as `node`. In follow-up
-[run #48789556766](https://github.com/She1ry/clashtui/actions/runs/48789556766),
-all Node-version/architecture and package jobs passed; Alpine failed only
-because that fixture searched `/usr/bin` instead of the supplied `PATH`. The
-fixture now resolves tools through `PATH`. The local full suite passed
-969/969 after the lock change; the fixture-specific check and hosted rerun are
-pending.
+lock adapter now uses BusyBox-compatible flags with a parent-enforced timeout;
+Alpine acceptance runs as `node`, and the fixture resolves tools through its
+actual `PATH`.
+
+The first follow-up, [#48789556766](https://github.com/She1ry/clashtui/actions/runs/48789556766),
+passed all Node-version/architecture and package jobs and confirmed the lock
+fix; it exposed the fixture's `/usr/bin` lookup. The latest run,
+[#48790529657](https://github.com/She1ry/clashtui/actions/runs/48790529657),
+passed all seven jobs: four TypeScript matrix jobs, both package jobs, and the
+Alpine musl job. The local full suite passed 969/969 after the lock change,
+and the bootstrap fixture test passed after its path fix.
 
 ## Static units
 
