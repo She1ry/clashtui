@@ -19,13 +19,16 @@ Implementation: `packages/clashtui/src/config/lock.ts`.
 
 ## Acquisition
 
-- Exclusive, non-blocking `flock` retried with a 30 s budget (the Rust
-  `LOCK_TIMEOUT`), on the lock file.
+- Exclusive `flock` with a 30 s wait budget (the Rust `LOCK_TIMEOUT`), on the
+  lock file.
 - The Node process cannot call `flock(2)` directly, so it opens the lock file
-  itself and passes that descriptor to a short-lived
-  `flock -x -w <seconds> -E 75 9` helper as child fd 9. `flock` operates on the
-  shared open file description, so when the helper exits the lock **remains
-  held by the Node process's descriptor**.
+  itself and passes that descriptor to a short-lived `flock -x 9` helper as
+  child fd 9. The helper blocks until it acquires the lock; the parent enforces
+  the wait budget and kills it at timeout. This uses options available in both
+  util-linux and BusyBox `flock`. Since `flock` operates on the shared open file
+  description, when the helper exits the lock **remains held by the Node
+  process's descriptor**. A zero wait budget uses `flock -x -n 9` for one
+  immediate attempt, without waiting.
 - After a successful acquisition the adapter writes `pid=<pid>` to the lock
   file (best-effort, diagnostic only) and captures the live config bytes for
   the deploy transaction's concurrent-write check.
@@ -52,7 +55,7 @@ parent). Instead it validates, and any failure refuses to skip locking:
 1. `CLASHTUI_LOCK_PATH` is non-empty and canonicalizes to the lock path the
    child would use.
 2. `fstat(9)` succeeds and its `dev`/`ino` match the lock file.
-3. `flock -n 9` succeeds — the shared open file description really holds the
+3. `flock -x -n 9` succeeds — the shared open file description really holds the
    lock. If another process holds it, validation fails.
 4. If the `flock` utility is missing, the child fails closed.
 

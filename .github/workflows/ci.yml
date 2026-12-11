@@ -131,23 +131,30 @@ jobs:
         working-directory: packages/clashtui
     steps:
       - name: Install test tools
-        run: apk add --no-cache bash coreutils git python3 tar
+        run: apk add --no-cache bash coreutils git python3 sed tar
         working-directory: /
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.source-ref }}
+      - name: Prepare unprivileged test workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/clashtui-home"
+          chown -R node:node "$GITHUB_WORKSPACE" "$RUNNER_TEMP/clashtui-home"
+        working-directory: /
       - name: Install locked dependencies
-        run: npm ci
+        run: su -p -s /bin/sh node -c 'export HOME="$RUNNER_TEMP/clashtui-home"; npm ci'
       - name: Typecheck
-        run: npm run typecheck
+        run: su -p -s /bin/sh node -c 'export HOME="$RUNNER_TEMP/clashtui-home"; npm run typecheck'
       - name: Test Linux lifecycle and package contracts
-        run: npm test
+        run: su -p -s /bin/sh node -c 'export HOME="$RUNNER_TEMP/clashtui-home"; npm test'
       - name: Install packed package into an isolated prefix
         run: |
+          su -p -s /bin/sh node -c 'set -eu
+          export HOME="$RUNNER_TEMP/clashtui-home"
           mkdir -p artifacts
           npm pack --pack-destination artifacts
-          tarball=$(find artifacts -maxdepth 1 -name '*.tgz' -print -quit)
+          tarball=$(find artifacts -maxdepth 1 -name "*.tgz" -print -quit)
           prefix=$(mktemp -d)
           node scripts/install-linux.mjs --no-build --tarball "$tarball" --prefix "$prefix"
           "$prefix/bin/clashtui" --version
-          test -x "$prefix/bin/clashtui-daemon"
+          test -x "$prefix/bin/clashtui-daemon"'

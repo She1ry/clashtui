@@ -1,9 +1,9 @@
 /**
  * Cross-process config lock (migration task 2.4).
  *
- * The peer protocol is flock(2) on `<live-config>.lock`; util-linux `flock`
- * is the same kernel primitive the Rust binary uses, so these tests cover
- * contention, timeout diagnostics, the inherited fd-9 handoff, forged
+ * The peer protocol is flock(2) on `<live-config>.lock`; available `flock`
+ * utilities expose the same kernel primitive the Rust binary uses. These tests
+ * cover contention, timeout diagnostics, the inherited fd-9 handoff, forged
  * handles, and missing-utility behavior without touching a real install.
  */
 
@@ -17,7 +17,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
@@ -72,6 +72,22 @@ function lockOwner(lockPath) {
   }
 }
 
+function busyboxOptionProbe(root) {
+  const realFlock = (process.env.PATH ?? '')
+    .split(delimiter)
+    .map((dir) => join(dir, 'flock'))
+    .find((path) => existsSync(path));
+  assert.ok(realFlock, 'the host must provide flock for the lock tests');
+  const utility = join(root, 'flock-with-busybox-options');
+  const quoted = `'${realFlock.replaceAll("'", "'\\''")}'`;
+  writeFileSync(
+    utility,
+    `#!/bin/sh\nfor arg do\n  case "$arg" in\n    -w|-E) echo "flock: unrecognized option: $arg" >&2; exit 1 ;;\n  esac\ndone\nexec ${quoted} "$@"\n`,
+    { mode: 0o755 },
+  );
+  return utility;
+}
+
 test('acquire creates <target>.lock, records the pid and captures the live bytes', async () => {
   const root = tempDir('create');
   const target = targetFile(root);
@@ -87,6 +103,19 @@ test('acquire creates <target>.lock, records the pid and captures the live bytes
   assert.equal(existsSync(lock.path), true);
   const again = await acquireConfigLock(target, { timeoutMs: 2000 });
   again.release();
+});
+
+test('lock acquisition uses options available in BusyBox flock', async () => {
+  const root = tempDir('busybox-options');
+  const target = targetFile(root);
+  const utility = busyboxOptionProbe(root);
+  const lock = await acquireConfigLock(target, {
+    timeoutMs: 2000,
+    lockUtility: utility,
+  });
+
+  assert.equal(lock.owned, true);
+  lock.release();
 });
 
 test('a second acquisition times out and reports the holder', async () => {
@@ -166,7 +195,15 @@ test('an inherited lock on fd 9 is accepted without relocking', () => {
     { LOCK: lockPath, CHILD, TARGET: target, NODE: process.execPath },
   );
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /^OK inherited /);
+  assert.match(
+    result.stdout,
+    /^OK inherited /,
+    JSON.stringify({
+      status: result.status,
+      stdout: result.stdout,
+      stderr: result.stderr,
+    }),
+  );
   assert.match(result.stdout, /initial=live-bytes/);
 });
 

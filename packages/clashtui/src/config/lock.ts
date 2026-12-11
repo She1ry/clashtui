@@ -10,12 +10,13 @@
  * Node.js cannot call `flock(2)` directly, so this adapter uses the Linux
  * `flock` utility on an fd the Node process owns:
  *
- *  - fd 9 is passed to a short-lived `flock -x -w <timeout> 9` helper. `flock`
- *    operates on the shared open file description, so when the helper exits
- *    the lock remains held by the Node process's fd. The lock file is never
- *    deleted (unlinking it would let two processes lock different inodes).
+ *  - fd 9 is passed to a short-lived blocking `flock -x 9` helper. The parent
+ *    enforces the wait budget, so this also works with BusyBox `flock`.
+ *    The helper locks the shared open file description, so when it exits the
+ *    lock remains held by the Node process's fd. The lock file is never deleted
+ *    (unlinking it would let two processes lock different inodes).
  *  - for an inherited handle, `fstat(9)` must match the lock file's dev/ino
- *    and `flock -n 9` must confirm the open file description actually holds
+ *    and `flock -x -n 9` must confirm the open file description actually holds
  *    the lock; a forged env var or a foreign fd is refused.
  *  - if the `flock` utility is unavailable, acquisition fails closed; a
  *    mutating operation must not run without the lock.
@@ -67,7 +68,6 @@ export interface LockHandoff {
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const INHERITED_FD = 9;
-const CONFLICT_EXIT_CODE = 75;
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -132,6 +132,7 @@ function timeoutMessage(
 
 interface FlockResult {
   readonly code: number | null;
+  readonly timedOut: boolean;
   readonly stderr: string;
 }
 
@@ -162,11 +163,13 @@ function runFlock(
       return;
     }
     let stderr = '';
+    let timedOut = false;
     child.stderr?.setEncoding('utf8');
     child.stderr?.on('data', (chunk: string) => {
       stderr += chunk;
     });
     const guard = setTimeout(() => {
+      timedOut = true;
       child.kill('SIGKILL');
     }, guardMs);
     child.on('error', (error) => {
@@ -175,7 +178,7 @@ function runFlock(
     });
     child.on('close', (code) => {
       clearTimeout(guard);
-      resolve({ code, stderr });
+      resolve({ code, stderr, timedOut });
     });
   });
 }
@@ -245,7 +248,7 @@ async function validateInheritedLock(
   try {
     result = await runFlock(
       options.utility,
-      ['-x', '-n', '-E', String(CONFLICT_EXIT_CODE), String(INHERITED_FD)],
+      ['-x', '-n', String(INHERITED_FD)],
       options.fd,
       Math.max(options.timeoutMs, 5_000),
     );
@@ -305,6 +308,7 @@ export async function acquireAdvisoryLock(
   const utility = options.lockUtility ?? 'flock';
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const prefix = options.errorPrefix ?? 'lock';
+  const nonBlocking = timeoutMs === 0;
 
   let fd: number;
   try {
@@ -328,12 +332,11 @@ export async function acquireAdvisoryLock(
 
   let result: FlockResult;
   try {
-    const seconds = (timeoutMs / 1000).toFixed(3);
     result = await runFlock(
       utility,
-      ['-x', '-w', seconds, '-E', String(CONFLICT_EXIT_CODE), String(INHERITED_FD)],
+      ['-x', ...(nonBlocking ? ['-n'] : []), String(INHERITED_FD)],
       fd,
-      timeoutMs + 5_000,
+      Math.max(timeoutMs, 5_000),
     );
   } catch (error) {
     release();
@@ -345,7 +348,10 @@ export async function acquireAdvisoryLock(
     });
   }
 
-  if (result.code === CONFLICT_EXIT_CODE) {
+  if (
+    result.timedOut ||
+    (nonBlocking && result.code === 1 && result.stderr.trim() === '')
+  ) {
     const owner = lockOwner(lockPath);
     release();
     const message =

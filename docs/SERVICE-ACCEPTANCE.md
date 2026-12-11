@@ -22,8 +22,9 @@ The CI workflow now defines these clean-checkout jobs:
   consumed by the release workflow; both architectures independently validate
   packaging and installed CLI/daemon entries.
 - Full typecheck, test, package, and isolated-prefix install smoke checks in an
-  Alpine Node 22 container using musl. OpenRC selection and service commands
-  are covered by isolated fixtures in the suite. This container does not boot
+  Alpine Node 22 container using musl and the image's default BusyBox `flock`.
+  The suite runs as the unprivileged `node` user; OpenRC selection and service
+  commands are covered by isolated fixtures. This container does not boot
   OpenRC, so it does not establish native OpenRC runtime behavior.
 
 The suite checks the executing architecture against the selected Mihomo asset
@@ -32,8 +33,13 @@ temporary manager/core processes. The production daemon assembly test verifies
 schedule updates through the API used by the TUI are written to the same YAML
 file. The clean acceptance script hashes storage fixtures, package
 fixtures/goldens, and UI preview baselines before and after the run. These
-workflow jobs have not yet run from the new public repository; their
-hosted-runner results are currently unavailable.
+The first public run, [#48784102837](https://github.com/She1ry/clashtui/actions/runs/48784102837),
+passed all four Node-version/architecture jobs and both package jobs. Its
+Alpine job found that GNU-only `flock -w/-E` options were unsupported by
+BusyBox; the root-run container also bypassed a permission-mode check and
+lacked `sed` for a bootstrap fixture. The fix now uses BusyBox-compatible lock
+flags with a parent-enforced timeout, installs `sed`, and runs acceptance as
+`node`. The local full suite passes 969/969; the follow-up hosted run is pending.
 
 ## Static units
 

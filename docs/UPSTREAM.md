@@ -4,6 +4,10 @@
 > relationship and Rust-era implementation. Its merge notes, paths, and Cargo
 > commands do not describe the maintained TypeScript product. For current
 > source layout and commands, see [`DEVELOPMENT.md`](./DEVELOPMENT.md).
+>
+> The core-specific rows below describe that historical Rust snapshot only.
+> The maintained product and public release support Mihomo only; sing-box
+> execution and templates are not supported.
 
 The initial Rust baseline was a **fork of [`JohanChane/clashtui`](https://github.com/JohanChane/clashtui)**
 with an extension layer for Mihomo. The maintained product now lives in
