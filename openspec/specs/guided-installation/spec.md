@@ -52,7 +52,7 @@
 - **THEN** 系统创建 schema-v3 实例，在首次启动核心前初始化运行配置，安装经可信摘要与候选配置预检的 Mihomo 核心，并按检测到的后端注册原生服务，或在外部模式启动并确认管理后台与 Mihomo 均可用
 
 #### Scenario: First profile is not configured
-- **WHEN** 用户完成实例、核心和服务设置但尚未添加订阅
+- **WHEN** 用户完成实例与核心设置但尚未添加订阅
 - **THEN** 系统保留空配置并打开 TUI 提供添加配置的下一步，不生成示例订阅或伪造运行状态
 
 #### Scenario: External setup has not started its launcher

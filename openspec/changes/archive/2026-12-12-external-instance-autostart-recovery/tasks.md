@@ -15,4 +15,4 @@
 
 - [x] 3.1 Prepare matching package, source, lockfile, bootstrap, and changelog versions for the next patch release; verify the release tag agreement checks locally.
 - [x] 3.2 Run `npm run typecheck`, `npm test`, `npm run accept`, `openspec validate external-instance-autostart-recovery --strict`, and `openspec validate --specs`; perform the repository-required mutation checks for the new recovery and auto-start behavior.
-- [ ] 3.3 Commit and push the reviewed change, publish the authorized patch tag following `docs/RELEASE.md`, and verify the GitHub Release assets and Actions workflow.
+- [x] 3.3 Commit and push the reviewed change, publish the authorized patch tag following `docs/RELEASE.md`, and verify the GitHub Release assets and Actions workflow.

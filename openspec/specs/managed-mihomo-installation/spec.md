@@ -27,8 +27,8 @@
 系统 SHALL 分别管理后台和 Mihomo 核心，优先使用检测到的 systemd/OpenRC 服务后端；没有受支持服务管理器时 SHALL 提供外部常驻启动器。首次设置确认或交互式 TUI 启动 SHALL 确保外部启动器和两个受管进程实际运行；重启恢复仍由环境的启动入口调用该启动器。两种方式均 SHALL 固定实例路径与运行用户，且 Mihomo SHALL 不随 TUI 或管理后台客户端关闭。
 
 #### Scenario: Manager restart leaves core running
-- **WHEN** 单独停止或升级管理服务
-- **THEN** Mihomo 服务保持运行，核心没有收到停止、重启或重载请求
+- **WHEN** 单独停止或升级管理服务且没有未完成的配置或内核事务
+- **THEN** Mihomo 继续使用当前配置提供服务，其服务不被级联停止
 
 #### Scenario: Missing service privileges
 - **WHEN** 无交互后台缺少执行所请求服务操作的权限
@@ -37,6 +37,10 @@
 #### Scenario: No-init first-run and interactive starts resident processes
 - **WHEN** 没有 systemd/OpenRC 的环境完成首次设置或交互式打开实例
 - **THEN** ClashTui 启动外部启动器并监督管理后台与 Mihomo；关闭 TUI 不会停止它们，环境重启再次调用现有启动入口后会恢复常驻
+
+#### Scenario: No-init environment starts resident processes
+- **WHEN** 没有 systemd/OpenRC 的环境启动其已配置入口
+- **THEN** 托管启动命令启动并监督管理后台与 Mihomo；关闭 TUI 不会停止它们，环境重启再次调用入口后会恢复常驻
 
 #### Scenario: TUI starts an unlaunched external instance
 - **WHEN** 用户打开已设置的 external 实例且没有有效启动器
@@ -61,10 +65,6 @@
 #### Scenario: Startup entry runs twice
 - **WHEN** 环境重复调用同一实例的启动入口
 - **THEN** 系统发现已有有效启动器，不启动第二个管理后台或第二个 Mihomo 进程
-
-#### Scenario: No-init environment starts resident processes
-- **WHEN** 没有 systemd/OpenRC 的环境启动其已配置入口
-- **THEN** 托管启动命令启动并监督管理后台与 Mihomo；关闭 TUI 不会停止它们，环境重启再次调用入口后会恢复常驻
 
 ### Requirement: Instance records persist the selected service mode
 新建实例 SHALL 使用 schema-v3 `instance.json`，并 SHALL 将 `backend` 记录为 `systemd`、`openrc` 或 `external`。读取器 SHALL 继续接受 schema-v2 的 systemd/OpenRC 实例；不得把 `external` 实例路由到原生服务命令。
