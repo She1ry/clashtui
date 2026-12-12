@@ -20,6 +20,8 @@ import { test } from 'node:test';
 
 import {
   assertPrivateUserConfigFile,
+  ensureForegroundService,
+  run,
   SetupService,
 } from '../dist/index.js';
 import { readControllerSecret } from '../dist/daemon/production.js';
@@ -27,6 +29,7 @@ import { readControllerSecret } from '../dist/daemon/production.js';
 const NOW = '2026-12-11T00:00:00.000Z';
 const PACKAGE_DIR = fileURLToPath(new URL('../', import.meta.url));
 const CLI = join(PACKAGE_DIR, 'dist', 'cli.js');
+const DAEMON = join(PACKAGE_DIR, 'dist', 'daemon', 'main.js');
 
 async function waitFor(predicate, timeoutMs = 8_000, intervalMs = 20) {
   const deadline = Date.now() + timeoutMs;
@@ -146,6 +149,129 @@ function cliStatus(root, env) {
   });
 }
 
+function startStandaloneManager(root, env) {
+  const manager = spawn(process.execPath, [DAEMON, `--instance=${root}`], {
+    cwd: root,
+    env,
+    stdio: 'ignore',
+  });
+  return manager;
+}
+
+function cliDaemonStatus(root, env) {
+  return spawnSync(process.execPath, [CLI, `--instance=${root}`, 'daemon', 'status', '--json'], {
+    encoding: 'utf8',
+    env,
+    timeout: 5_000,
+  });
+}
+
+test('interactive external startup launches once, waits for both services, and keeps a private log', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-detached-start-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, 'instance');
+  mkdirSync(root, { mode: 0o700 });
+  const marker = join(base, 'core.log');
+  createInstance(root, marker, '5');
+  const env = testEnvironment(join(base, 'home'), root, marker);
+  mkdirSync(env.HOME, { recursive: true, mode: 0o700 });
+  let launcherPid = null;
+  t.after(() => {
+    if (launcherPid !== null && isAlive(launcherPid)) process.kill(-launcherPid, 'SIGTERM');
+  });
+
+  const [first, concurrent] = await Promise.all([
+    ensureForegroundService(root, { cliEntry: CLI, env, timeoutMs: 8_000 }),
+    ensureForegroundService(root, { cliEntry: CLI, env, timeoutMs: 8_000 }),
+  ]);
+  launcherPid = first.launcherPid;
+  assert.equal(first.running, true);
+  assert.equal(concurrent.launcherPid, first.launcherPid, 'concurrent TUI opens share the winning launcher');
+  assert.notEqual(first.managerPid, null);
+  assert.notEqual(first.corePid, null);
+  await waitFor(() => markerPids(marker).length === 1);
+  assert.deepEqual(markerPids(marker), [first.corePid]);
+
+  const log = join(root, 'run', 'startup.log');
+  assert.equal(assertPrivateUserConfigFile(log).mode & 0o077, 0);
+  const second = await ensureForegroundService(root, { cliEntry: CLI, env, timeoutMs: 1_000 });
+  assert.equal(second.launcherPid, first.launcherPid, 'a second TUI open reuses the ready launcher');
+  assert.deepEqual(markerPids(marker), [first.corePid], 'a second TUI open does not start another core');
+
+  await stopEntry({
+    exitCode: null,
+    signalCode: null,
+    kill: (signal) => process.kill(-first.launcherPid, signal),
+    once: (event, callback) => {
+      if (event === 'exit') {
+        const poll = setInterval(() => {
+          if (!isAlive(first.launcherPid)) {
+            clearInterval(poll);
+            callback();
+          }
+        }, 20);
+      }
+    },
+  });
+  launcherPid = null;
+  await waitFor(() => markerPids(marker, 'stop').includes(first.corePid));
+});
+
+test('interactive `clashtui` starts an external instance before opening the TUI', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-cli-autostart-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const home = join(base, 'home');
+  const root = join(home, '.local', 'share', 'clashtui', 'default');
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  createInstance(root, join(base, 'core.log'), '7');
+  const env = testEnvironment(home, root, join(base, 'core.log'));
+  env.CLASHTUI_INSTANCE = root;
+  const output = [];
+  const order = [];
+  const code = await run([], {
+    stdout: (text) => output.push(text),
+    stderr: (text) => output.push(text),
+  }, {
+    env,
+    interactive: true,
+    ensureExternalService: async (input) => {
+      order.push('services');
+      assert.equal(input.instanceRoot, root);
+      assert.equal(input.cliEntry, process.argv[1]);
+    },
+    openTui: async (instanceRoot) => {
+      order.push('tui');
+      assert.equal(instanceRoot, root);
+      return 0;
+    },
+  });
+  assert.equal(code, 0, output.join(''));
+  assert.deepEqual(order, ['services', 'tui']);
+});
+
+test('help and management commands never auto-start an external service', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-cli-readonly-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const home = join(base, 'home');
+  const root = join(home, '.local', 'share', 'clashtui', 'default');
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  createInstance(root, join(base, 'core.log'), '8');
+  const env = testEnvironment(home, root, join(base, 'core.log'));
+  let starts = 0;
+  const io = { stdout: () => {}, stderr: () => {} };
+  const startup = {
+    env,
+    interactive: true,
+    ensureExternalService: async () => { starts += 1; },
+    openTui: async () => { starts += 1; return 0; },
+  };
+  assert.equal(await run(['--help'], io, startup), 0);
+  for (const command of [['status'], ['doctor']]) {
+    await run([`--instance=${root}`, ...command], io, startup);
+  }
+  assert.equal(starts, 0, 'read-only commands do not start services or enter the TUI');
+});
+
 test('the configured shell entry owns one instance, survives CLI exit, and restarts cleanly', async (t) => {
   const base = mkdtempSync(join(tmpdir(), 'clashtui-foreground-'));
   t.after(() => rmSync(base, { recursive: true, force: true }));
@@ -251,6 +377,108 @@ test('the configured shell entry owns one instance, survives CLI exit, and resta
   } finally {
     if (shellA !== null) await stopEntry(shellA).catch(() => {});
     await stopEntry(shellB).catch(() => {});
+  }
+});
+
+test('service run replaces a verified orphan manager when its managed core is stopped', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-orphan-manager-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, 'instance');
+  mkdirSync(root, { mode: 0o700 });
+  const marker = join(base, 'core.log');
+  createInstance(root, marker, '6');
+  const env = testEnvironment(join(base, 'home'), root, marker);
+  mkdirSync(env.HOME, { recursive: true, mode: 0o700 });
+
+  let orphan = startStandaloneManager(root, env);
+  let launcher = null;
+  let core = null;
+  try {
+    await waitFor(() => {
+      const status = cliStatus(root, env);
+      if (status.status !== 0) return false;
+      try {
+        return JSON.parse(status.stdout).data.daemon.pid === orphan.pid;
+      } catch {
+        return false;
+      }
+    });
+
+    launcher = spawn(process.execPath, [CLI, `--instance=${root}`, 'service', 'run'], {
+      cwd: root,
+      env,
+      stdio: 'ignore',
+    });
+    await waitFor(() => {
+      const record = owner(root);
+      return record !== null && record.managerPid !== null && record.managerPid !== orphan.pid && record.corePid !== null;
+    }, 10_000, 50);
+    core = owner(root).corePid;
+    await waitFor(() => !isAlive(orphan.pid));
+    await waitFor(() => markerPids(marker).length === 1);
+    assert.equal(markerPids(marker).length, 1, 'the replacement launcher starts exactly one core');
+    assert.equal(cliStatus(root, env).status, 0, 'the recovered manager serves the instance');
+  } finally {
+    if (launcher !== null) await stopEntry(launcher).catch(() => {});
+    if (orphan !== null) await stopEntry(orphan).catch(() => {});
+    if (core !== null && isAlive(core)) process.kill(core, 'SIGTERM');
+  }
+});
+
+test('service run leaves an unmanaged live core and orphan manager untouched', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-orphan-core-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, 'instance');
+  mkdirSync(root, { mode: 0o700 });
+  const marker = join(base, 'core.log');
+  createInstance(root, marker, '7');
+  const env = testEnvironment(join(base, 'home'), root, marker);
+  mkdirSync(env.HOME, { recursive: true, mode: 0o700 });
+
+  const core = spawn(join(root, 'bin', 'current', 'mihomo'), [
+    '-d', join(root, 'runtime'), '-f', join(root, 'runtime', 'current'),
+  ], { cwd: root, env, stdio: 'ignore' });
+  let manager = null;
+  try {
+    await waitFor(() => markerPids(marker).length === 1);
+
+    const withoutManager = spawnSync(process.execPath, [CLI, `--instance=${root}`, 'service', 'run'], {
+      encoding: 'utf8',
+      env,
+      timeout: 5_000,
+    });
+    assert.notEqual(withoutManager.status, 0);
+    assert.match(withoutManager.stderr, /managed Mihomo pid .* already run outside a foreground launcher/);
+    assert.equal(isAlive(core.pid), true, 'a live core is not signalled when no manager lock exists');
+    assert.equal(owner(root), null, 'a live core prevents foreground ownership from being recorded');
+
+    manager = startStandaloneManager(root, env);
+    await waitFor(() => cliDaemonStatus(root, env).status === 0);
+
+    const attempt = spawnSync(process.execPath, [CLI, `--instance=${root}`, 'service', 'run'], {
+      encoding: 'utf8',
+      env,
+      timeout: 5_000,
+    });
+    assert.notEqual(attempt.status, 0);
+    assert.match(attempt.stderr, /managed Mihomo pid .* still run outside a foreground launcher/);
+    assert.equal(isAlive(manager.pid), true, 'the manager remains untouched when a core is live');
+    assert.equal(isAlive(core.pid), true, 'the core remains untouched when its ownership is unmanaged');
+    assert.equal(owner(root), null, 'the failed takeover does not record foreground ownership');
+
+    await assert.rejects(
+      ensureForegroundService(root, { cliEntry: CLI, env, timeoutMs: 6_000 }),
+      (error) => {
+        assert.match(error.message, /private log at .*run\/startup\.log/);
+        return true;
+      },
+    );
+    assert.equal(isAlive(manager.pid), true, 'auto-start failure also leaves the orphan manager untouched');
+    assert.equal(isAlive(core.pid), true, 'auto-start failure also leaves the unmanaged core untouched');
+    assert.match(readFileSync(join(root, 'run', 'startup.log'), 'utf8'), /still run outside a foreground launcher/);
+  } finally {
+    if (manager !== null) await stopEntry(manager).catch(() => {});
+    await stopEntry(core).catch(() => {});
   }
 });
 

@@ -224,17 +224,25 @@ clashtui --instance=/srv/clashtui daemon stop
   **manager**.
 - `service run` is for an instance whose `instance.json` has backend
   `external`. It supervises the manager and Mihomo together in the foreground;
-  add that exact command to the environment's startup entry and let `SIGTERM`
-  stop the pair. It refuses native-backend instances and duplicate owners.
+  interactive `clashtui` starts it detached on demand, while a reboot startup
+  entry can call this command directly. It refuses native-backend instances and
+  duplicate owners. If the old launcher exited but left its manager behind, it
+  replaces that manager only after authenticating the instance socket and
+  verifying the exact manager command line, and only when no managed core is
+  running. It refuses to signal a live core or an ambiguous manager.
 - For an external instance, `service status` reads the private launcher record;
   `service install` and `service remove` print the entry change for the operator
   and never edit the environment's startup configuration.
 - On systemd/OpenRC instances, `daemon start|stop` are local native-unit
   actions, not IPC requests: a manager cannot start or stop itself over its own
   control socket. Stopping the manager leaves the independent core running.
-- An external instance starts as a manager/core pair with `service run`; it does
-  not support stopping only the manager. Send `SIGTERM` to the launcher entry to
-  stop both.
+- An external instance runs manager and core as a pair; it does not support
+  stopping only the manager. `service status --json` reports the launcher PID;
+  send that PID `SIGTERM` to stop both.
+- If external startup fails, inspect `<instance>/run/startup.log` and
+  `service status --json`. An ambiguous manager or live managed core is left
+  untouched; identify and stop its owning process or startup entry before
+  retrying.
 - Native `daemon start|stop` refuse when the serving manager is not the unit:
   an inactive unit would otherwise stop "successfully" while a hand-started
   manager kept serving. When the socket answers with a PID the unit does not

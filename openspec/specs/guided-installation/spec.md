@@ -49,15 +49,19 @@
 
 #### Scenario: Fresh supported host
 - **WHEN** 用户在通过预检的 Linux 环境确认新建实例
-- **THEN** 系统创建 schema-v3 实例，在首次启动核心前初始化运行配置，安装经可信摘要与候选配置预检的 Mihomo 核心，并按检测到的后端注册服务或显示外部启动步骤
+- **THEN** 系统创建 schema-v3 实例，在首次启动核心前初始化运行配置，安装经可信摘要与候选配置预检的 Mihomo 核心，并按检测到的后端注册原生服务，或在外部模式启动并确认管理后台与 Mihomo 均可用
 
 #### Scenario: First profile is not configured
 - **WHEN** 用户完成实例、核心和服务设置但尚未添加订阅
-- **THEN** 系统保留空配置并提供添加配置的下一步，不生成示例订阅或伪造运行状态
+- **THEN** 系统保留空配置并打开 TUI 提供添加配置的下一步，不生成示例订阅或伪造运行状态
 
 #### Scenario: External setup has not started its launcher
-- **WHEN** setup 在没有 systemd/OpenRC 的环境完成
-- **THEN** 结果明确说明服务尚未启动或注册，给出带实例路径的 launcher 命令和另一个终端打开 TUI 的命令，并说明 launcher 必须保持运行、SSH 断开后的维持方式及重启后需要环境启动入口再次调用
+- **WHEN** 用户确认没有 systemd/OpenRC 环境的设置计划
+- **THEN** 设置在当前会话启动并监督管理后台与 Mihomo，等待两者就绪后打开 TUI，且不修改环境的重启启动入口
+
+#### Scenario: External startup fails
+- **WHEN** 外部启动器无法启动管理后台或 Mihomo
+- **THEN** 设置报告失败阶段与诊断日志位置，不声称服务已运行或实例可直接使用，并提供重试步骤
 
 ### Requirement: Stable releases publish beginner-friendly install aliases
 每个稳定版 SHALL 发布 `clashtui-bootstrap.sh`、`clashtui-node.tgz` 及各自 `.sha256` sidecar，供 GitHub latest-release URL 使用；预发布版 SHALL NOT 发布这些无版本别名。版本化资产仍 SHALL 保留用于固定版本下载和校验。

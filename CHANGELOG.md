@@ -9,6 +9,19 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-12
+
+### Fixed
+
+- No-init setup now starts the manager and Mihomo in a detached launcher after
+  confirmation, then opens the TUI. Later interactive `clashtui` runs start or
+  reuse the same launcher and wait for both services to become ready.
+- Startup failures now point to a private per-instance log. Recovery verifies
+  the authenticated manager and exact instance before replacing an orphan, and
+  leaves any live managed core or ambiguous process untouched.
+- Corrected the orphan-manager regression test to query the status endpoint
+  that actually reports the manager PID.
+
 ## [1.0.2] - 2026-12-12
 
 ### Fixed

@@ -13,7 +13,7 @@ can instead run both under the foreground supervisor.
 | --- | --- | --- |
 | `systemd` | Separate manager and core units | Native units are installed for this instance |
 | `openrc` | Separate manager and core services | Native services are installed for this instance |
-| `external` | `clashtui --instance=<DIR> service run` | The environment's existing startup entry launches the foreground supervisor |
+| `external` | Detached manager/core pair | Interactive `clashtui` starts it on demand; add `service run` to the environment startup entry for reboot recovery |
 
 Check state with:
 

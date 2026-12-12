@@ -83,6 +83,7 @@ async function drive({
   placeLegacy = [],
   outerStartupEntry = false,
   cliPath = '/opt/clashtui/bin/clashtui',
+  onReady,
 } = {}) {
   const home = mkdtempSync(join(tmpdir(), 'clashtui-wizard-'));
   const startupPath = join(home, 'container-start.sh');
@@ -131,6 +132,7 @@ async function drive({
     },
     defaults,
     coreSource,
+    ...(onReady === undefined ? {} : { onReady }),
     coordinatorDeps: {
       now: () => new Date('2026-12-10T12:00:00.000Z'),
       env,
@@ -263,11 +265,13 @@ test('no-init setup separates launcher, TUI, SSH-session and reboot instructions
     serviceManager: 'external',
   };
   const cliPath = '/opt/clashtui/bin/clashtui';
+  const opened = [];
   const { code, text, commands, home, startupPath, startupBytes } = await drive({
     answers: ACCEPT_ALL,
     host,
     outerStartupEntry: true,
     cliPath,
+    onReady: async (instanceRoot) => { opened.push(instanceRoot); return 0; },
   });
   const target = join(home, '.local/share', 'clashtui', 'default');
 
@@ -277,15 +281,13 @@ test('no-init setup separates launcher, TUI, SSH-session and reboot instructions
   const tui = `${cliPath} --instance=${target}`;
   assert.ok(text.includes(launcher));
   assert.ok(text.includes(tui));
-  assert.match(text, /Services are prepared, but are not running yet/);
-  assert.match(text, /Terminal A: start the launcher and leave it running/);
-  assert.match(text, /Terminal B: open the interface/);
+  assert.match(text, /start automatically for this session when the interface opens/);
+  assert.match(text, /Starting services and opening ClashTui/);
+  assert.doesNotMatch(text, /Terminal A|Terminal B|tmux|screen/);
   assert.match(text, /private controller secret/);
-  assert.match(text, /tmux or screen/);
-  assert.match(text, /does not restore services after a reboot/);
   assert.match(text, /For reboot startup, add this command/);
   assert.match(text, /Setup did not edit shell profiles or the environment startup entry/);
-  assert.match(text, /Next: open the interface with the command above/);
+  assert.deepEqual(opened, [target], 'successful setup immediately enters the selected instance');
   assert.deepEqual(commands, [], 'no native service manager commands should run');
   assert.equal(readFileSync(startupPath, 'utf8'), startupBytes);
   const instance = JSON.parse(readFileSync(join(target, 'instance.json'), 'utf8'));

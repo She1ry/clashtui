@@ -52,6 +52,8 @@ export interface WizardDeps {
   readonly defaultTarget?: string;
   /** Executable path used in copyable post-setup commands. */
   readonly cliPath?: string;
+  /** Called after a confirmed setup is complete so the normal interactive CLI can open immediately. */
+  readonly onReady?: (instanceRoot: string) => Promise<number>;
 }
 
 /** The canonical instance a completed setup selects (spec: guided-installation). */
@@ -375,15 +377,20 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
     const cliPath = deps.cliPath ?? 'clashtui';
     const launcher = cliCommand(cliPath, plan.target, false);
     const tui = cliCommand(cliPath, plan.target, true);
-    io.stdout('\nServices are prepared, but are not running yet.\n');
-    io.stdout(`Terminal A: start the launcher and leave it running:\n  ${launcher}\n`);
-    io.stdout(`Terminal B: open the interface:\n  ${tui}\n`);
-    io.stdout('For SSH disconnects, run Terminal A inside tmux or screen and detach; the launcher will remain active until the host or container stops. A detached session does not restore services after a reboot.\n');
+    io.stdout('\nThe manager and Mihomo start automatically for this session when the interface opens.\n');
     io.stdout(`For reboot startup, add this command to the environment's startup entry:\n  ${launcher}\n`);
-    io.stdout('Setup did not edit shell profiles or the environment startup entry. Send SIGTERM to the launcher to stop its manager and core.\n');
+    io.stdout('Setup did not edit shell profiles or the environment startup entry. The detached service log is kept private inside the instance.\n');
+    io.stdout(`Next: open the interface with ${tui}, then add a subscription on the Profiles page.\n`);
+    io.stdout('No subscription is configured yet; the interface starts with an empty profile list.\n');
+    close?.();
+    if (deps.onReady !== undefined) {
+      io.stdout('\nStarting services and opening ClashTui...\n');
+      return deps.onReady(plan.target);
+    }
+    return 0;
   }
   io.stdout('No subscription is configured yet; the interface starts with an empty profile list.\n');
-  io.stdout('Next: open the interface with the command above, then add a subscription on the Profiles page.\n');
+  io.stdout('Next: run `clashtui` to open the interface, then add a subscription on the Profiles page.\n');
   close?.();
-  return 0;
+  return deps.onReady === undefined ? 0 : deps.onReady(plan.target);
 }

@@ -82,7 +82,7 @@ For release acceptance or a fixed-version install, wait until the tag and assets
 are visible. Then download and verify them:
 
 ```bash
-tag=v1.0.2
+tag=v1.0.3
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"

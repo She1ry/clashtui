@@ -13,7 +13,7 @@ that YAML is absent.
 - Linux on `amd64` or `arm64`.
 - Node.js 22 or newer and npm.
 - `curl` for the one-line install command. (The bootstrap itself can also use `wget`.)
-- An active systemd or OpenRC service manager for automatic service registration. Without one, setup prints a command for your existing startup entry.
+- An active systemd or OpenRC service manager for native service registration. Without one, interactive startup runs the manager and core in a detached launcher; setup also prints the command for reboot startup.
 
 If you need Node.js, install the [Node.js LTS release](https://nodejs.org/en/download) first. The installer checks the requirements and stops with an explanation if anything is missing. It does not install system packages or elevate itself.
 
@@ -44,7 +44,7 @@ prints both commands and does not edit shell profiles.
 Most users should use the quick install above. To pin an exact version, first confirm it appears on the [Releases page](https://github.com/She1ry/clashtui/releases), then download and verify its assets:
 
 ```bash
-tag=v1.0.2
+tag=v1.0.3
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -54,7 +54,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 The bootstrap can also fetch a tag's package by itself:
 
 ```sh
-sh clashtui-bootstrap-v1.0.2.sh --tag v1.0.2
+sh clashtui-bootstrap-v1.0.3.sh --tag v1.0.3
 ```
 
 For local/offline installs, `--from FILE` requires a matching `.sha256` file beside the tarball. The bootstrap will refuse a package it cannot verify.
@@ -98,17 +98,19 @@ Mixed proxy port [7890]:
 
 The plan lists the instance, run user, core version, service mode, endpoints,
 every step with its status, and every command that needs administrator
-permission. On systemd/OpenRC hosts, setup registers two independent units. If
-neither is active, it prints the exact foreground command and does not change
-the environment's startup entry. Only after `Proceed with these changes? [y/N]`
-does setup create the instance and install the verified core:
+permission. On systemd/OpenRC hosts, setup registers two independent units. On
+no-init hosts, setup prints the command for reboot startup and automatically
+starts the services for the current session after confirmation. ClashTui does
+not edit the environment's startup entry. Only after
+`Proceed with these changes? [y/N]` does setup create the instance and install
+the verified core:
 
 1. create a schema-v3 instance (directory `0700`, files private; existing
    schema-v2 native instances remain readable);
 2. install the mihomo core with digest verification and a candidate-config
    pre-check;
-3. on systemd/OpenRC, register the independent manager and core units. On a
-   no-init host, use the printed `service run` command below.
+3. on systemd/OpenRC, register the independent manager and core units; on a
+   no-init host, start the detached manager/core launcher and enter the TUI.
 
 Native units are independent: neither references the other, and registering one
 never touches the other. On no-init hosts, setup leaves startup integration to
@@ -136,20 +138,15 @@ maintenance commands.
 
 ### Container or shell-PID1 startup
 
-After no-init setup, services are prepared but are not running yet. In one
-terminal, run the printed launcher command and leave it running. Open a second
-terminal for the TUI:
+After setup confirms the plan, ClashTui starts the manager and Mihomo in a
+detached launcher and opens the interface in the same terminal. Later, running
+`clashtui` starts or reuses that launcher before opening the interface. The TUI
+can close while the services keep running; no second terminal, `tmux`, or
+`screen` is needed for the current host/container session. Startup output is
+kept in the private file `<instance>/run/startup.log`.
 
-```sh
-"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
-"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default"
-```
-
-The first command runs in the foreground and supervises the manager and core;
-closing the TUI does not stop them. Run it in `tmux` or `screen` and detach to
-keep it alive after SSH disconnects. A detached session does not survive a VM or
-container reboot. To start after reboot, add the launcher command to the
-environment's existing startup entry. For example, a container entry can use:
+For reboot startup, add the launcher command to the environment's existing
+startup entry. For example, a container entry can use:
 
 ```sh
 exec "$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
@@ -212,17 +209,18 @@ a managed instance is refused rather than initialised:
 Error: /home/example/scratch is not a managed instance; run setup first.
 ```
 
-If the instance exists but its manager is not running, the message says so and
-names the fix — it is not a crash and it does not start anything by itself:
+Interactive `clashtui` starts or reuses the services for an external/no-init
+instance automatically. Read-only commands such as `status` and `doctor` never
+start services. A native systemd/OpenRC instance whose manager is stopped still
+reports the exact manual start command:
 
 ```
 Error: the manager for /home/example/.local/share/clashtui/default is not running (no control token under /run/user/1000/clashtui/inst_…).
 Start it with: clashtui --instance=/home/example/.local/share/clashtui/default daemon start
 ```
 
-For an external/no-init instance, the suggested command is
-`clashtui --instance=<DIR> service run`; it stays in the foreground for the
-environment's startup entry.
+If automatic external startup times out, the error includes the private
+`<instance>/run/startup.log` path for diagnosis.
 
 Several instances are supported: set up each in its own directory and select it
 with `--instance=<DIR>` or `CLASHTUI_INSTANCE`.

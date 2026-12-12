@@ -108,7 +108,7 @@ TUN is disabled in a fresh file. Enabling it requires an accessible `/dev/net/tu
 
 ## Manager and core services
 
-The manager and Mihomo core have separate lifecycles. With systemd/OpenRC, native manager and core services are independent; stopping the manager does not stop Mihomo. For a no-init instance, setup prints `clashtui --instance=<DIR> service run`, which supervises both processes in the foreground. Put that command in the environment's existing startup entry. The launcher starts again only when that entry calls it, and `SIGTERM` stops its children. ClashTui does not edit the outer startup entry.
+The manager and Mihomo core have separate lifecycles. With systemd/OpenRC, native manager and core services are independent; stopping the manager does not stop Mihomo. A no-init instance starts automatically after setup confirmation, and later interactive `clashtui` runs check and start the detached manager/core launcher before opening the TUI. Closing the TUI or disconnecting SSH does not stop the services; the private startup log is at `<instance>/run/startup.log`. To start after a VM or container reboot, put `clashtui --instance=<DIR> service run` in the environment's existing startup entry. `SIGTERM` stops its children. ClashTui does not edit the outer startup entry.
 
 ```bash
 clashtui daemon status
@@ -118,13 +118,13 @@ clashtui service status
 clashtui service start
 ```
 
-These native-unit commands apply to systemd/OpenRC instances. For external/no-init instances, use the printed `service run` command instead of `daemon start` or `service start`. Setup shows the service plan before registering native units. Removing services keeps instance data. More detail is in [INSTALL-LINUX.md](./INSTALL-LINUX.md#removing-services).
+These native-unit commands apply to systemd/OpenRC instances. For external/no-init instances, run `clashtui` to start the manager/core pair; `service run` belongs in the environment startup entry for reboot recovery. Setup shows the service plan before registering native units. Removing services keeps instance data. More detail is in [INSTALL-LINUX.md](./INSTALL-LINUX.md#removing-services).
 
 ## Upgrade and backup
 
 Upgrade the program by installing a newer verified package into the same prefix. The package and the Mihomo core are maintained separately: upgrading ClashTui does not update or restart the core. Use `clashtui core update` and `clashtui core rollback` for core maintenance.
 
-The instance directory contains state, sources, generations, the runtime pointer, and core binaries. The user YAML and `<profile-id>.js` scripts live separately under the XDG config directory, so back up both locations. For a native instance, stop the core from the TUI System page (`X`, confirm), exit the TUI, then stop the manager. For an external instance, stop the foreground `service run` process with `SIGTERM`.
+The instance directory contains state, sources, generations, the runtime pointer, and core binaries. The user YAML and `<profile-id>.js` scripts live separately under the XDG config directory, so back up both locations. For a native instance, stop the core from the TUI System page (`X`, confirm), exit the TUI, then stop the manager. For an external instance, read the launcher PID from `service status --json` and send it `SIGTERM`.
 
 ```bash
 instance="$HOME/.local/share/clashtui/default"
@@ -143,11 +143,11 @@ Restore both archives to their original paths before starting the instance. Keep
 
 - **Node.js version error:** check `node --version` and ensure the `node` found through `PATH` is version 22 or newer.
 - **`clashtui` is not found:** add `$HOME/.local/bin` to `PATH` and open a new shell.
-- **The manager is not running:** start it for the selected instance with `clashtui --instance=/path/to/instance daemon start`.
+- **The external manager is not running:** interactive `clashtui --instance=/path/to/instance` starts the manager/core pair automatically; native instances use the printed `daemon start` command.
 - **No profiles are listed:** add a URL or local Mihomo profile from the Profiles page or use `profile add`.
 - **Setup reports a port conflict:** choose another port or exit. The probe runs in the current network namespace, fails closed if it cannot establish availability, and never stops the listener.
 - **TUN cannot be enabled:** provide `/dev/net/tun` and `CAP_NET_ADMIN` to the current environment, or keep TUN disabled. No host route, port mapping, or system proxy is changed.
-- **No systemd or OpenRC:** use the foreground `service run` command in the environment's existing startup entry; restart behavior depends on that entry calling the command.
+- **No systemd or OpenRC:** interactive `clashtui` starts services for the current session. Add `service run` to the environment's existing startup entry to restore them after reboot.
 - **Setup is interrupted:** run `clashtui` again; setup reuses verified steps and reports anything still pending.
 
 Use `clashtui doctor` for read-only diagnostics. For command-specific output and recovery details, see [CLI-USAGE.md](./CLI-USAGE.md) and [INSTALL-LINUX.md](./INSTALL-LINUX.md).

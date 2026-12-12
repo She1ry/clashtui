@@ -27,6 +27,7 @@ import {
 import { UsageError, parse, topLevel } from './parse.js';
 import { readInstance } from '../config/instance.js';
 import type { InstanceRecord } from '../config/instance.js';
+import { ensureForegroundService } from '../service/foreground.js';
 
 /** Never throws: a corrupt instance file is reported by the app itself. */
 function readInstanceSafe(root: string): InstanceRecord | null {
@@ -69,6 +70,17 @@ export interface StartupEnvironment {
   readonly managerMainPid?: (input: {
     readonly instance: Pick<InstanceRecord, 'backend' | 'services'>;
   }) => Promise<number | null>;
+  /** Test seams for the interactive start path; production uses the detached launcher and real TUI. */
+  readonly ensureExternalService?: (input: {
+    readonly instanceRoot: string;
+    readonly cliEntry: string;
+    readonly env: Readonly<Record<string, string | undefined>>;
+  }) => Promise<unknown>;
+  readonly openTui?: (
+    instanceRoot: string,
+    env: Readonly<Record<string, string | undefined>>,
+  ) => Promise<number>;
+  readonly interactive?: boolean;
 }
 
 const defaultIo: CliIo = {
@@ -116,9 +128,34 @@ async function openManagedTui(
   instanceRoot: string,
   env: Readonly<Record<string, string | undefined>>,
   io: CliIo,
+  environment: StartupEnvironment,
 ): Promise<number> {
   const instance = readInstanceSafe(instanceRoot);
   if (instance !== null) {
+    if (instance.backend === 'external' && (environment.interactive ?? process.stdin.isTTY === true)) {
+      try {
+        const input = {
+          instanceRoot,
+          cliEntry: process.argv[1] ?? 'clashtui',
+          env,
+        };
+        if (environment.ensureExternalService !== undefined) {
+          await environment.ensureExternalService(input);
+        } else {
+          await ensureForegroundService(instanceRoot, {
+            cliEntry: input.cliEntry,
+            env: env as NodeJS.ProcessEnv,
+          });
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        io.stderr(`Error: could not start ClashTui services for ${instanceRoot}: ${message}\n`);
+        return EXIT_FAILURE;
+      }
+      return environment.openTui === undefined
+        ? runAppTui({ instanceRoot, env })
+        : environment.openTui(instanceRoot, env);
+    }
     const runtime = resolveRuntimeDir({ root: instanceRoot, instanceId: instance.instanceId, env });
     if (!existsSync(controlTokenPath(runtime.dir))) {
       const startCommand = instance.backend === 'external'
@@ -131,7 +168,9 @@ async function openManagedTui(
       return EXIT_FAILURE;
     }
   }
-  return runAppTui({ instanceRoot, env });
+  return environment.openTui === undefined
+    ? runAppTui({ instanceRoot, env })
+    : environment.openTui(instanceRoot, env);
 }
 
 /** Run the CLI. */
@@ -205,11 +244,11 @@ export async function run(
         io.stderr(`Error: ${selected} is not a managed instance; run setup first.\n`);
         return EXIT_USAGE;
       }
-      return openManagedTui(selected, env, io);
+      return openManagedTui(selected, env, io, environment);
     }
     const fallback = defaultTargetInstance(env);
     if (fallback !== null && isManagedInstance(fallback)) {
-      return openManagedTui(fallback, env, io);
+      return openManagedTui(fallback, env, io, environment);
     }
     // First run on this machine: guided setup, which changes nothing until the
     // reviewed plan is confirmed. The release source is wired here on purpose:
@@ -221,6 +260,7 @@ export async function run(
       cliPath: process.argv[1] ?? 'clashtui',
       interactive: process.stdin.isTTY === true,
       coreSource: createProductionCoreSource('stable', { env }),
+      onReady: async (instanceRoot) => openManagedTui(instanceRoot, env, io, environment),
     });
   }
   if (action.startsWith('v2.') || MANAGED_BY_ORIGINAL_NAME.has(action)) {

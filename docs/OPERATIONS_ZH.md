@@ -12,7 +12,7 @@ manager。systemd/OpenRC 下 manager 和核心各自有生命周期；也可以�
 | --- | --- | --- |
 | `systemd` | manager 与核心分别由服务单元管理 | 为该实例安装原生服务单元 |
 | `openrc` | manager 与核心分别由服务管理 | 为该实例安装原生服务 |
-| `external` | `clashtui --instance=<DIR> service run` | 环境已有的启动入口调用前台管理器 |
+| `external` | manager 与核心组成一组后台服务 | 交互式运行 `clashtui` 时按需自动启动；把 `service run` 加入环境启动入口以支持重启恢复 |
 
 查看状态：
 
@@ -26,8 +26,9 @@ clashtui --instance=/srv/clashtui daemon status --json
 或按 `R` 重启核心，操作前会要求确认。`service remove` 注销核心服务并保留实例数据。
 external 后端由 `service run` 同时托管两进程；向前台管理器发送 `SIGTERM` 会停止两者。
 
-`service install` 和 `service remove` 不会修改外部启动入口。将设置向导显示的完整命令
-放入环境已有的启动配置。安装原生服务前，向导会先显示需提权的操作。
+`service install` 和 `service remove` 不会修改外部启动入口。`service status --json` 会
+报告 launcher PID；向该 PID 发送 `SIGTERM` 可同时停止 manager 和核心。安装原生服务前，
+向导会先显示需提权的操作。
 
 ## 配置与刷新
 

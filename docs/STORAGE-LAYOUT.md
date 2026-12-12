@@ -125,8 +125,8 @@ and database are not read, overwritten, or deleted.
 Back up both the instance and the user configuration directory. The latter
 contains subscription URLs and scripts, so protect both archives as secrets.
 For systemd/OpenRC, stop the core from the TUI System page (`X`, confirm), exit
-the TUI, then stop the manager. For an external instance, send `SIGTERM` to its
-foreground `service run` process.
+the TUI, then stop the manager. For an external instance, read its launcher PID
+from `service status --json` and send that process `SIGTERM`.
 
 ```bash
 instance="$HOME/.local/share/clashtui/default"

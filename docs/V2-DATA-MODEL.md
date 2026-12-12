@@ -106,9 +106,10 @@ Validation rules:
 - Unknown keys are rejected. So are wrong types, duplicate/invalid IDs, a
   non-canonical timestamp and a blank user.
 - Schema-v2 `backend` is `systemd` or `openrc`. Schema-v3 also accepts
-  `external`, which means the environment's startup entry calls
-  `clashtui service run --instance=<DIR>` and the foreground launcher owns the
-  manager/core pair. Native backends keep their independent units. In either
+  `external`, which means interactive `clashtui` starts a detached manager/core
+  pair on demand, while the environment's startup entry may call
+  `clashtui service run --instance=<DIR>` to restore it after reboot. Native
+  backends keep their independent units. In either
   schema, `services.manager` and `services.core` must be **distinct** fixed
   names.
 - `endpoints.controller` must be loopback (`127.0.0.1`, `localhost` or `[::1]`)

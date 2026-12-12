@@ -5,8 +5,9 @@ no native add-on.
 
 Automated setup requires Linux, `amd64`/`arm64`, Node.js 22+, and npm; it does
 not reject a distribution by ID. systemd and OpenRC use native service units;
-other environments use the foreground supervisor from an existing startup
-entry. Combinations outside the acceptance matrix remain best-effort. The
+other environments start the manager/core pair on demand from interactive
+`clashtui`; the environment's startup entry can call `service run` for reboot
+recovery. Combinations outside the acceptance matrix remain best-effort. The
 managed instance is the only runtime: `clashtui` talks to its daemon. The
 retired direct-write format is not read; a managed v2 instance can be exported
 to the user YAML as described in `STORAGE-LAYOUT.md`.

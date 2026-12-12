@@ -12,7 +12,7 @@ ClashTui 用于在 **Linux 上管理 Mihomo**。它不提供订阅或代理节�
 - `amd64` 或 `arm64` Linux。
 - Node.js 22 或更高版本，以及 npm。
 - 运行下面一键命令需要 `curl`。（bootstrap 脚本本身也支持 `wget`。）
-- 自动注册服务需要系统正在运行 systemd 或 OpenRC。没有这两者时，向导会给出一条可加入现有启动入口的命令。
+- 原生服务注册需要系统正在运行 systemd 或 OpenRC。没有这两者时，交互式 `clashtui` 会按需在后台启动服务；向导也会给出重启后启动服务的命令。
 
 如果还没有 Node.js，请先安装 [Node.js LTS](https://nodejs.org/en/download)。安装器会检查运行环境；缺少要求时会说明原因并停止。它不会自动安装系统软件包或自行提权。
 
@@ -43,7 +43,7 @@ $HOME/.local/bin/clashtui
 大多数用户使用上面的一键安装即可。如需固定版本，先确认版本出现在 [Releases 页面](https://github.com/She1ry/clashtui/releases)，再下载并校验资产：
 
 ```bash
-tag=v1.0.2
+tag=v1.0.3
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -53,7 +53,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 bootstrap 也可以自行下载指定 tag 的程序包：
 
 ```sh
-sh clashtui-bootstrap-v1.0.2.sh --tag v1.0.2
+sh clashtui-bootstrap-v1.0.3.sh --tag v1.0.3
 ```
 
 离线或本地安装时，`--from FILE` 要求 tarball 旁边有匹配的 `.sha256` 文件。摘要无法验证时，安装器会拒绝安装。
@@ -87,19 +87,14 @@ npm run install:linux -- --prefix "$HOME/.local"
 服务归属和核心来源，并在创建实例或下载核心前展示计划。检查端口时，若
 端口已占用或无法确认空闲，设置会停止并允许你改选；不会停止占用进程。
 
-systemd/OpenRC 会配置 manager 与 Mihomo 两个独立服务。无 init 主机完成设置后，
-服务已经准备好，但还没有启动。在终端 A 运行前台 launcher 并保持它运行；在
-终端 B 打开 TUI：
+systemd/OpenRC 会配置 manager 与 Mihomo 两个独立服务。无 init 主机确认安装计划后，
+ClashTui 会在后台启动 manager 与 Mihomo，并在当前终端打开界面。之后运行
+`clashtui` 也会先检查并启动这组服务，再打开界面。退出 TUI 不会停止服务；当前
+主机或容器会话中不需要第二个终端、`tmux` 或 `screen`。启动日志保存在实例目录下
+权限为私有的 `<实例目录>/run/startup.log`。
 
-```sh
-"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
-"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default"
-```
-
-第一条命令会一直在前台监督 manager 和 Mihomo；关闭 TUI 不会停止它们。SSH
-断开后仍要运行，可在 `tmux` 或 `screen` 中启动 launcher 并 detach。detach 不能
-让进程跨越 VM 或容器重启；要在重启后自动恢复，把第一条命令加入环境已有的启动
-入口，例如容器入口：
+无 init 环境重启后，要自动启动服务，需将 launcher 命令加入环境已有的启动入口，
+例如容器入口：
 
 ```sh
 exec "$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
@@ -163,8 +158,8 @@ ClashTui 程序包和 Mihomo 核心独立升级。安装新程序包不会覆盖
 程序包回滚也不会自动降级状态 schema。备份时要包含实例目录和 XDG 配置目录，
 因为后者含订阅 URL 与脚本。
 
-systemd/OpenRC 实例先停核心、再停 manager；external 实例向前台 `service run`
-进程发送 `SIGTERM`。
+systemd/OpenRC 实例先停核心、再停 manager；external 实例查看
+`service status --json` 中的 launcher PID，向该 PID 发送 `SIGTERM`。
 
 原生后端备份前，先在 TUI“系统”页面按 `X` 并确认停止核心，退出 TUI 后再停 manager：
 
@@ -186,7 +181,7 @@ tar -C "$(dirname "$config_root")" -czf clashtui-user-config-backup.tgz "$(basen
 | --- | --- |
 | 缺少 Node.js、npm 或不支持的架构 | 满足 Linux、`amd64`/`arm64`、Node.js 22+ 和 npm 后重新运行；发行版 ID 不作为门槛 |
 | 找不到 `clashtui` | 将 `$HOME/.local/bin` 加入 `PATH` |
-| 无 systemd/OpenRC | 将向导给出的 `service run` 放入环境已有启动入口 |
+| 无 systemd/OpenRC | 运行 `clashtui` 会自动启动当前会话的服务；重启后恢复需将 `service run` 加入环境启动入口 |
 | 端口占用或探测失败 | 选择其他端口或退出；程序不会杀进程 |
 | TUN 不可用 | 提供 `/dev/net/tun` 与 `CAP_NET_ADMIN`，或保持 TUN 关闭 |
 | YAML 无效 | 按错误路径修复；上一份可用运行配置会继续保留 |

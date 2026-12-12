@@ -108,7 +108,7 @@ JSON 输出和各命令选项见 [CLI-USAGE.md](./CLI-USAGE.md)。脚本绑定�
 
 ## Manager 与核心服务
 
-manager 和 Mihomo 核心有独立生命周期。systemd/OpenRC 主机使用互相独立的原生服务；停止 manager 不会停止 Mihomo。无 init 实例会由设置向导显示 `clashtui --instance=<DIR> service run`，以前台方式管理两个进程。将该命令加入环境已有的启动入口；环境重启后是否自动启动取决于该入口是否再次调用它。发送 `SIGTERM` 会协调停止子进程，ClashTui 不会编辑外层启动入口。
+manager 和 Mihomo 核心有独立生命周期。systemd/OpenRC 主机使用互相独立的原生服务；停止 manager 不会停止 Mihomo。无 init 实例在首次设置确认后会自动启动，并进入界面；之后运行 `clashtui` 也会自动检查并启动服务。关闭 TUI 或断开 SSH 不会停止服务，启动日志保存在实例目录下私有的 `run/startup.log`。VM 或容器重启后，要自动启动则把 `clashtui --instance=<DIR> service run` 加入环境已有的启动入口；`SIGTERM` 会协调停止子进程，ClashTui 不会编辑外层启动入口。
 
 ```bash
 clashtui daemon status
@@ -118,13 +118,13 @@ clashtui service status
 clashtui service start
 ```
 
-以上原生服务命令适用于 systemd/OpenRC。external/无 init 实例应使用 `service run`，不要运行 `daemon start` 或 `service start`。首次设置会先显示服务计划；注销服务会保留实例数据。更多说明见 [INSTALL-LINUX.md](./INSTALL-LINUX.md#removing-services)。
+以上原生服务命令适用于 systemd/OpenRC。external/无 init 实例运行 `clashtui` 即可启动 manager 与核心；`service run` 用于加入环境启动入口，以便重启后恢复。首次设置会先显示服务计划；注销服务会保留实例数据。更多说明见 [INSTALL-LINUX.md](./INSTALL-LINUX.md#removing-services)。
 
 ## 升级与备份
 
 把更新后的、已校验的程序包安装到同一个 prefix 即可升级。ClashTui 程序包和 Mihomo 核心分开维护：升级 ClashTui 不会升级或重启核心。核心维护使用 `clashtui core update` 和 `clashtui core rollback`。
 
-实例目录包含状态、订阅源、代次、运行指针和核心程序。用户 YAML 与 `<profile-id>.js` 脚本位于 XDG 配置目录，因此要同时备份两处。原生实例先在 TUI“系统”页面按 `X` 并确认停止核心，退出 TUI 后再停止 manager；external 实例则向前台 `service run` 进程发送 `SIGTERM`。
+实例目录包含状态、订阅源、代次、运行指针和核心程序。用户 YAML 与 `<profile-id>.js` 脚本位于 XDG 配置目录，因此要同时备份两处。原生实例先在 TUI“系统”页面按 `X` 并确认停止核心，退出 TUI 后再停止 manager；external 实例查看 `service status --json` 中的 launcher PID，向该进程发送 `SIGTERM`。
 
 ```bash
 instance="$HOME/.local/share/clashtui/default"

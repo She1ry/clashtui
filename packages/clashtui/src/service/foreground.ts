@@ -3,8 +3,12 @@
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
 import {
+  closeSync,
+  constants as fsConstants,
+  fstatSync,
   existsSync,
   lstatSync,
+  openSync,
   readlinkSync,
   readFileSync,
   readdirSync,
@@ -19,15 +23,22 @@ import { writeAtomicDetailed } from '../config/atomic.js';
 import { acquireAdvisoryLock, LockError } from '../config/lock.js';
 import {
   ensurePrivateDir,
+  controlSocketPath,
+  controlTokenPath,
   instancePaths,
   readInstance,
+  resolveRuntimeDir,
 } from '../config/instance.js';
 import { acquireSingletonLock } from '../config/publish-lock.js';
+import { IpcClient } from '../ipc/client.js';
 
 export const FOREGROUND_OWNER_FILE = 'foreground-owner.json';
 export const FOREGROUND_LOCK_FILE = 'foreground.lock';
 export const DEFAULT_FOREGROUND_RESTART_MS = 1_000;
 export const DEFAULT_FOREGROUND_STOP_TIMEOUT_MS = 5_000;
+export const DEFAULT_FOREGROUND_READY_TIMEOUT_MS = 20_000;
+export const DEFAULT_FOREGROUND_READY_POLL_MS = 100;
+export const FOREGROUND_STARTUP_LOG = 'startup.log';
 
 export type ForegroundLauncherErrorCode =
   | 'unsupported_platform'
@@ -79,6 +90,14 @@ export interface ForegroundLauncherOptions {
   readonly restartDelayMs?: number;
   readonly startupGraceMs?: number;
   readonly stopTimeoutMs?: number;
+}
+
+export interface EnsureForegroundServiceOptions {
+  readonly env?: Readonly<Record<string, string | undefined>>;
+  readonly cliEntry?: string;
+  readonly spawn?: typeof spawn;
+  readonly timeoutMs?: number;
+  readonly pollMs?: number;
 }
 
 type ForegroundRole = 'manager' | 'core';
@@ -245,6 +264,347 @@ function ownsForegroundLock(instanceRoot: string, pid: number): boolean {
 function runsManagedCore(instanceRoot: string, pid: number): boolean {
   const expected = join(instancePaths(instanceRoot).binCurrent, 'mihomo');
   return processArguments(pid).includes(expected);
+}
+
+function managedCorePids(instanceRoot: string): number[] | null {
+  const pids: number[] = [];
+  try {
+    for (const entry of readdirSync('/proc')) {
+      if (!/^[0-9]+$/.test(entry)) continue;
+      const pid = Number(entry);
+      if (pid > 0 && runsManagedCore(instanceRoot, pid)) pids.push(pid);
+    }
+  } catch {
+    return null;
+  }
+  return pids;
+}
+
+function managerEntryPath(): string {
+  return resolve(dirname(fileURLToPath(import.meta.url)), '../daemon/main.js');
+}
+
+function openPrivateStartupLog(path: string): number {
+  let fd: number;
+  try {
+    fd = openSync(
+      path,
+      fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_APPEND | fsConstants.O_NOFOLLOW,
+      0o600,
+    );
+  } catch (error) {
+    throw new ForegroundLauncherError(
+      'ownership_failed',
+      `cannot safely open the private service log ${path}: ${messageOf(error)}`,
+      { cause: error },
+    );
+  }
+  try {
+    const info = fstatSync(fd);
+    const uid = process.getuid?.();
+    if (
+      !info.isFile() ||
+      (info.mode & 0o077) !== 0 ||
+      (uid !== undefined && info.uid !== uid)
+    ) {
+      throw new ForegroundLauncherError(
+        'owner_file_unsafe',
+        `service log ${path} must be a regular private file owned by the current user`,
+      );
+    }
+    return fd;
+  } catch (error) {
+    closeSync(fd);
+    throw error;
+  }
+}
+
+async function foregroundServiceReady(
+  instanceRoot: string,
+  env: NodeJS.ProcessEnv,
+): Promise<ForegroundServiceStatus | null> {
+  const owner = foregroundServiceStatus(instanceRoot);
+  if (!owner.running || owner.managerPid === null || owner.corePid === null) return null;
+  try {
+    const instance = readInstance(instancePaths(instanceRoot).instanceFile);
+    if (instance === undefined) return null;
+    const runtime = resolveRuntimeDir({ root: instanceRoot, instanceId: instance.instanceId, env });
+    const tokenPath = controlTokenPath(runtime.dir);
+    const info = lstatSync(tokenPath);
+    const uid = process.getuid?.();
+    if (
+      info.isSymbolicLink() ||
+      !info.isFile() ||
+      (info.mode & 0o077) !== 0 ||
+      (uid !== undefined && info.uid !== uid)
+    ) return null;
+    const token = readFileSync(tokenPath, 'utf8').trim();
+    if (token === '') return null;
+    const client = new IpcClient({
+      socketPath: controlSocketPath(runtime.dir),
+      token,
+      timeoutMs: 1_000,
+    });
+    const status = await client.status<{
+      readonly daemon?: { readonly pid?: unknown };
+      readonly core?: { readonly state?: unknown };
+    }>();
+    if (status.daemon?.pid !== owner.managerPid || status.core?.state !== 'running') return null;
+    return owner;
+  } catch {
+    return null;
+  }
+}
+
+async function foregroundLockHeld(instanceRoot: string): Promise<boolean> {
+  const paths = instancePaths(instanceRoot);
+  try {
+    const lock = await acquireAdvisoryLock(join(paths.locksDir, FOREGROUND_LOCK_FILE), {
+      timeoutMs: 0,
+      errorPrefix: 'foreground launcher lock probe',
+    });
+    lock.release();
+    return false;
+  } catch (error) {
+    return error instanceof LockError && /timed out waiting/.test(messageOf(error));
+  }
+}
+
+/**
+ * Start an external manager/core pair detached when needed, then wait until the
+ * authenticated manager reports its managed Mihomo process running. The log is
+ * private and kept under the instance so failed first starts have a diagnosis.
+ */
+export async function ensureForegroundService(
+  instanceRootInput: string,
+  options: EnsureForegroundServiceOptions = {},
+): Promise<ForegroundServiceStatus> {
+  const instanceRoot = resolve(instanceRootInput);
+  const instance = readInstance(instancePaths(instanceRoot).instanceFile);
+  if (instance === undefined) {
+    throw new ForegroundLauncherError('instance_missing', `no managed instance at ${instanceRoot}; run setup first`);
+  }
+  if (instance.backend !== 'external') {
+    throw new ForegroundLauncherError('unsupported_platform', `automatic detached startup is only used by external instances (${instanceRoot})`);
+  }
+  if (process.platform !== 'linux') {
+    throw new ForegroundLauncherError('unsupported_platform', 'the foreground service launcher requires Linux');
+  }
+  assertRuntimePointer(instanceRoot);
+  const paths = instancePaths(instanceRoot);
+  const coreProgram = join(paths.binCurrent, 'mihomo');
+  if (!existsSync(coreProgram)) {
+    throw new ForegroundLauncherError('core_missing', `the managed core is unavailable at ${coreProgram}; rerun setup to install it`);
+  }
+  const cliEntry = options.cliEntry ?? process.argv[1];
+  if (typeof cliEntry !== 'string' || cliEntry === '' || !existsSync(resolve(cliEntry))) {
+    throw new ForegroundLauncherError('child_start_failed', 'cannot find the installed ClashTui CLI entry to start the external services');
+  }
+
+  const env = { ...(options.env ?? process.env) };
+  const timeoutMs = Math.max(1_000, options.timeoutMs ?? DEFAULT_FOREGROUND_READY_TIMEOUT_MS);
+  const pollMs = Math.max(20, options.pollMs ?? DEFAULT_FOREGROUND_READY_POLL_MS);
+  const spawnProcess = options.spawn ?? spawn;
+  const logPath = join(paths.runDir, FOREGROUND_STARTUP_LOG);
+  let launchAttempted = false;
+  let launcherPid: number | null = null;
+  const childExit: { value: { readonly code: number | null; readonly signal: NodeJS.Signals | null; readonly error: Error | null } | null } = { value: null };
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const ready = await foregroundServiceReady(instanceRoot, env);
+    if (ready !== null) return ready;
+
+    const owner = foregroundServiceStatus(instanceRoot);
+    if (!owner.running && !launchAttempted) {
+      ensurePrivateDir(paths.runDir);
+      const logFd = openPrivateStartupLog(logPath);
+      try {
+        const child = spawnProcess(process.execPath, [resolve(cliEntry), `--instance=${instanceRoot}`, 'service', 'run'], {
+          cwd: instanceRoot,
+          env: { ...env, CLASHTUI_INSTANCE: instanceRoot },
+          detached: true,
+          stdio: ['ignore', logFd, logFd],
+        });
+        launcherPid = child.pid ?? null;
+        child.once('error', (error) => {
+          childExit.value = { code: null, signal: null, error };
+        });
+        child.once('exit', (code, signal) => {
+          childExit.value = { code, signal, error: null };
+        });
+        child.unref();
+      } catch (error) {
+        throw new ForegroundLauncherError(
+          'child_start_failed',
+          `cannot start the detached service launcher; private log: ${logPath}: ${messageOf(error)}`,
+          { cause: error },
+        );
+      } finally {
+        closeSync(logFd);
+      }
+      launchAttempted = true;
+    }
+
+    if (childExit.value !== null && (launcherPid === null || !pidIsAlive(launcherPid))) {
+      const competingOwner = foregroundServiceStatus(instanceRoot);
+      if (competingOwner.running || await foregroundLockHeld(instanceRoot)) {
+        // Another interactive invocation won the foreground lock. Its manager
+        // may still be starting or has not written its owner record yet.
+        await new Promise((resolveWait) => setTimeout(resolveWait, pollMs));
+        continue;
+      }
+      // Let the CLI flush its actionable error into the private log first.
+      await new Promise((resolveWait) => setTimeout(resolveWait, Math.min(150, pollMs)));
+      const exitDetail = childExit.value.error !== null
+        ? ` (${messageOf(childExit.value.error)})`
+        : ` (exit ${String(childExit.value.code)}, signal ${String(childExit.value.signal)})`;
+      throw new ForegroundLauncherError(
+        'child_start_failed',
+        `the detached service launcher exited before manager and Mihomo were ready${exitDetail}; inspect the private log at ${logPath}`,
+      );
+    }
+    await new Promise((resolveWait) => setTimeout(resolveWait, pollMs));
+  }
+
+  throw new ForegroundLauncherError(
+    'child_start_failed',
+    `manager and Mihomo for ${instanceRoot} did not become ready within ${String(timeoutMs)} ms; inspect the private log at ${logPath}${launchAttempted ? '' : ' (an existing foreground launcher is still starting)'}`,
+  );
+}
+
+function isManagedManager(instanceRoot: string, pid: number): boolean {
+  const args = processArguments(pid);
+  return args.includes(managerEntryPath()) && args.includes(`--instance=${instanceRoot}`);
+}
+
+async function managerPidFromControlSocket(
+  instanceRoot: string,
+  instanceId: string,
+  env: NodeJS.ProcessEnv,
+): Promise<number | null> {
+  try {
+    const runtime = resolveRuntimeDir({ root: instanceRoot, instanceId, env });
+    const tokenPath = controlTokenPath(runtime.dir);
+    const info = lstatSync(tokenPath);
+    const uid = process.getuid?.();
+    if (
+      info.isSymbolicLink() ||
+      !info.isFile() ||
+      (info.mode & 0o077) !== 0 ||
+      (uid !== undefined && info.uid !== uid)
+    ) return null;
+    const token = readFileSync(tokenPath, 'utf8').trim();
+    if (token === '') return null;
+    const client = new IpcClient({
+      socketPath: controlSocketPath(runtime.dir),
+      token,
+      timeoutMs: 1_000,
+    });
+    const status = await client.status<{ daemon?: { pid?: unknown } }>();
+    const pid = status.daemon?.pid;
+    return typeof pid === 'number' && Number.isSafeInteger(pid) && pid > 0 ? pid : null;
+  } catch {
+    return null;
+  }
+}
+
+async function acquireDaemonLockOrRecoverOrphan(
+  instanceRoot: string,
+  instanceId: string,
+  paths: ReturnType<typeof instancePaths>,
+  env: NodeJS.ProcessEnv,
+): Promise<Awaited<ReturnType<typeof acquireSingletonLock>>> {
+  const acquire = (): ReturnType<typeof acquireSingletonLock> =>
+    acquireSingletonLock(paths.locksDir, { timeoutMs: 0 });
+  const acquireWhenNoCore = async (): Promise<Awaited<ReturnType<typeof acquireSingletonLock>>> => {
+    const lock = await acquire();
+    const corePids = managedCorePids(instanceRoot);
+    if (corePids === null) {
+      lock.release();
+      throw new ForegroundLauncherError(
+        'ownership_failed',
+        `cannot inspect Linux process arguments to confirm whether Mihomo for ${instanceRoot} is already running; no process was started`,
+      );
+    }
+    if (corePids.length > 0) {
+      lock.release();
+      throw new ForegroundLauncherError(
+        'already_running',
+        `managed Mihomo pid${corePids.length === 1 ? '' : 's'} ${corePids.join(', ')} already run outside a foreground launcher for ${instanceRoot}; no process was started or signalled. Stop the owning entry before retrying service run`,
+      );
+    }
+    return lock;
+  };
+  try {
+    return await acquireWhenNoCore();
+  } catch (error) {
+    if (error instanceof ForegroundLauncherError) throw error;
+    if (!(error instanceof LockError) || !/timed out waiting/.test(messageOf(error))) throw error;
+  }
+
+  // This caller already owns foreground.lock, so no active external launcher
+  // can own the manager. Only recover a manager authenticated on this exact
+  // instance socket and verified against its actual /proc command line.
+  const recoveryDeadline = Date.now() + 2_000;
+  let managerPid: number | null = null;
+  while (Date.now() < recoveryDeadline) {
+    managerPid = await managerPidFromControlSocket(instanceRoot, instanceId, env);
+    if (managerPid !== null) break;
+    await new Promise((resolveWait) => setTimeout(resolveWait, 100));
+  }
+  if (managerPid === null || !isManagedManager(instanceRoot, managerPid)) {
+    throw new ForegroundLauncherError(
+      'already_running',
+      `the daemon lock for ${instanceRoot} is held, but its manager could not be verified through the authenticated control socket and process arguments; no process was signalled. Check the manager process and runtime socket, then retry service run`,
+    );
+  }
+
+  const corePids = managedCorePids(instanceRoot);
+  if (corePids === null) {
+    throw new ForegroundLauncherError(
+      'ownership_failed',
+      `cannot inspect Linux process arguments to confirm whether Mihomo for ${instanceRoot} is already running; no process was signalled`,
+    );
+  }
+  if (corePids.length > 0) {
+    throw new ForegroundLauncherError(
+      'already_running',
+      `manager pid ${String(managerPid)} is orphaned, but managed Mihomo pid${corePids.length === 1 ? '' : 's'} ${corePids.join(', ')} still run outside a foreground launcher; no process was signalled. Stop the owning entry before retrying service run`,
+    );
+  }
+
+  // The authenticated socket supplied this PID, and /proc confirmed both the
+  // shipped daemon entry point and exact instance argument. SIGTERM follows
+  // the daemon's normal asynchronous shutdown path; no lock or socket is unlinked.
+  try {
+    process.kill(managerPid, 'SIGTERM');
+  } catch (error) {
+    throw new ForegroundLauncherError(
+      'ownership_failed',
+      `cannot gracefully stop verified orphan manager pid ${String(managerPid)} for ${instanceRoot}: ${messageOf(error)}`,
+      { cause: error },
+    );
+  }
+
+  const releaseDeadline = Date.now() + 5_000;
+  let lastError: unknown;
+  while (Date.now() < releaseDeadline) {
+    try {
+      return await acquireWhenNoCore();
+    } catch (error) {
+      if (error instanceof ForegroundLauncherError) throw error;
+      lastError = error;
+      if (!(error instanceof LockError) || !/timed out waiting/.test(messageOf(error))) {
+        throw error;
+      }
+      await new Promise((resolveWait) => setTimeout(resolveWait, 50));
+    }
+  }
+  throw new ForegroundLauncherError(
+    'already_running',
+    `verified orphan manager pid ${String(managerPid)} did not release the daemon lock for ${instanceRoot} after SIGTERM; no lock file was removed`,
+    { cause: lastError instanceof Error ? lastError : undefined },
+  );
 }
 
 /** Read the private owner record for CLI/service status; PIDs remain diagnostic. */
@@ -576,7 +936,12 @@ export async function runForegroundLauncher(
     void stop();
   };
 
-  const daemonLock = await acquireSingletonLock(paths.locksDir, { timeoutMs: 0 }).catch((error: unknown) => {
+  const daemonLock = await acquireDaemonLockOrRecoverOrphan(
+    instanceRoot,
+    instance.instanceId,
+    paths,
+    env,
+  ).catch((error: unknown) => {
     ownerLock.release();
     const alreadyRunning = error instanceof LockError && /timed out waiting/.test(messageOf(error));
     throw new ForegroundLauncherError(
@@ -589,10 +954,7 @@ export async function runForegroundLauncher(
   });
   daemonLock.release();
 
-  const managerEntry = options.managerEntry ?? resolve(
-    dirname(fileURLToPath(import.meta.url)),
-    '../daemon/main.js',
-  );
+  const managerEntry = options.managerEntry ?? managerEntryPath();
   const commands: Readonly<Record<ForegroundRole, { program: string; args: readonly string[] }>> = {
     manager: {
       program: process.execPath,
