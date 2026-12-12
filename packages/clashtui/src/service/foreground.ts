@@ -38,6 +38,7 @@ export const DEFAULT_FOREGROUND_RESTART_MS = 1_000;
 export const DEFAULT_FOREGROUND_STOP_TIMEOUT_MS = 5_000;
 export const DEFAULT_FOREGROUND_READY_TIMEOUT_MS = 20_000;
 export const DEFAULT_FOREGROUND_READY_POLL_MS = 100;
+const DEFAULT_FOREGROUND_COMPETITOR_WAIT_MS = 2_000;
 export const FOREGROUND_STARTUP_LOG = 'startup.log';
 
 export type ForegroundLauncherErrorCode =
@@ -446,11 +447,26 @@ export async function ensureForegroundService(
     }
 
     if (childExit.value !== null && (launcherPid === null || !pidIsAlive(launcherPid))) {
-      const competingOwner = foregroundServiceStatus(instanceRoot);
-      if (competingOwner.running || await foregroundLockHeld(instanceRoot)) {
-        // Another interactive invocation won the foreground lock. Its manager
-        // may still be starting or has not written its owner record yet.
+      // Another interactive invocation may have been spawned at the same time
+      // and still be acquiring foreground.lock. In particular, the losing
+      // launcher can exit before the winner's lock becomes visible on a slower
+      // host, so poll for a bounded window instead of treating that gap as a
+      // failed service start.
+      const competitorDeadline = Math.min(
+        deadline,
+        Date.now() + DEFAULT_FOREGROUND_COMPETITOR_WAIT_MS,
+      );
+      let competingOwner = false;
+      while (Date.now() < competitorDeadline) {
+        if (foregroundServiceStatus(instanceRoot).running || await foregroundLockHeld(instanceRoot)) {
+          competingOwner = true;
+          break;
+        }
         await new Promise((resolveWait) => setTimeout(resolveWait, pollMs));
+      }
+      if (competingOwner) {
+        // Its manager may still be starting or has not written its owner
+        // record yet; continue the authenticated readiness check.
         continue;
       }
       // Let the CLI flush its actionable error into the private log first.

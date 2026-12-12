@@ -217,6 +217,57 @@ test('interactive external startup launches once, waits for both services, and k
   await waitFor(() => markerPids(marker, 'stop').includes(first.corePid));
 });
 
+test('interactive startup waits for a concurrent launcher to acquire ownership', async (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'clashtui-competing-start-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, 'instance');
+  mkdirSync(root, { mode: 0o700 });
+  const marker = join(base, 'core.log');
+  createInstance(root, marker, '6');
+  const env = testEnvironment(join(base, 'home'), root, marker);
+  mkdirSync(env.HOME, { recursive: true, mode: 0o700 });
+  let competingLauncher = null;
+  let launcherPid = null;
+  t.after(() => {
+    if (launcherPid !== null && isAlive(launcherPid)) process.kill(-launcherPid, 'SIGTERM');
+  });
+
+  const launchCompetitor = () => {
+    const timer = setTimeout(() => {
+      competingLauncher = spawn(process.execPath, [CLI, `--instance=${root}`, 'service', 'run'], {
+        cwd: root,
+        env,
+        detached: true,
+        stdio: 'ignore',
+      });
+      launcherPid = competingLauncher.pid ?? null;
+    }, 200);
+    t.after(() => clearTimeout(timer));
+    return {
+      pid: undefined,
+      once(event, callback) {
+        if (event === 'exit') setTimeout(() => callback(1, null), 0);
+        return this;
+      },
+      unref() {},
+    };
+  };
+
+  const ready = await ensureForegroundService(root, {
+    cliEntry: CLI,
+    env,
+    spawn: launchCompetitor,
+    timeoutMs: 8_000,
+    pollMs: 25,
+  });
+  assert.equal(ready.running, true);
+  assert.equal(ready.launcherPid, launcherPid);
+  assert.notEqual(ready.managerPid, null);
+  assert.notEqual(ready.corePid, null);
+  await waitFor(() => markerPids(marker).length === 1);
+  assert.deepEqual(markerPids(marker), [ready.corePid]);
+});
+
 test('interactive `clashtui` starts an external instance before opening the TUI', async (t) => {
   const base = mkdtempSync(join(tmpdir(), 'clashtui-cli-autostart-'));
   t.after(() => rmSync(base, { recursive: true, force: true }));

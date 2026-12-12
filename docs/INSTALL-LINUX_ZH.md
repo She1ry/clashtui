@@ -43,7 +43,7 @@ $HOME/.local/bin/clashtui
 大多数用户使用上面的一键安装即可。如需固定版本，先确认版本出现在 [Releases 页面](https://github.com/She1ry/clashtui/releases)，再下载并校验资产：
 
 ```bash
-tag=v1.0.3
+tag=v1.0.4
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -53,7 +53,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 bootstrap 也可以自行下载指定 tag 的程序包：
 
 ```sh
-sh clashtui-bootstrap-v1.0.3.sh --tag v1.0.3
+sh clashtui-bootstrap-v1.0.4.sh --tag v1.0.4
 ```
 
 离线或本地安装时，`--from FILE` 要求 tarball 旁边有匹配的 `.sha256` 文件。摘要无法验证时，安装器会拒绝安装。

@@ -64,7 +64,7 @@ curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-
 发布验收或需要固定版本时，等对应 tag 与资产都可见后，再下载并校验：
 
 ```bash
-tag=v1.0.3
+tag=v1.0.4
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"

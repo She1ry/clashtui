@@ -44,7 +44,7 @@ prints both commands and does not edit shell profiles.
 Most users should use the quick install above. To pin an exact version, first confirm it appears on the [Releases page](https://github.com/She1ry/clashtui/releases), then download and verify its assets:
 
 ```bash
-tag=v1.0.3
+tag=v1.0.4
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -54,7 +54,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 The bootstrap can also fetch a tag's package by itself:
 
 ```sh
-sh clashtui-bootstrap-v1.0.3.sh --tag v1.0.3
+sh clashtui-bootstrap-v1.0.4.sh --tag v1.0.4
 ```
 
 For local/offline installs, `--from FILE` requires a matching `.sha256` file beside the tarball. The bootstrap will refuse a package it cannot verify.

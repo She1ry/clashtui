@@ -7,7 +7,7 @@
 # First-run setup asks before any privileged step.
 #
 # Usage:
-#   sh clashtui-bootstrap.sh [--tag v1.0.3] [--prefix DIR]
+#   sh clashtui-bootstrap.sh [--tag v1.0.4] [--prefix DIR]
 #                            [--from FILE] [--base-url URL] [--repo OWNER/NAME]
 #                            [--no-setup] [--dry-run] [--yes] [-h|--help]
 #
@@ -17,7 +17,7 @@ set -eu
 
 # The release this bootstrap is built for. A release asset is published beside
 # its own tag, so this value and the workflow tag must agree.
-PINNED_TAG="v1.0.3"
+PINNED_TAG="v1.0.4"
 DEFAULT_REPO="She1ry/clashtui"
 MIN_NODE_MAJOR=22
 # Read-only service-mode probes. They describe setup behavior but never gate package installation.

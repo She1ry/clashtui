@@ -9,7 +9,7 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [1.0.3] - 2026-12-12
+## [1.0.4] - 2026-12-12
 
 ### Fixed
 
@@ -19,8 +19,9 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Startup failures now point to a private per-instance log. Recovery verifies
   the authenticated manager and exact instance before replacing an orphan, and
   leaves any live managed core or ambiguous process untouched.
-- Corrected the orphan-manager regression test to query the status endpoint
-  that actually reports the manager PID.
+- Concurrent interactive starts now wait briefly for the winning launcher to
+  acquire instance ownership before reporting startup failure. This closes a
+  startup race observed on slower ARM64 CI runners.
 
 ## [1.0.2] - 2026-12-12
 
