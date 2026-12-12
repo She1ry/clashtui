@@ -410,7 +410,12 @@ test('a verified install switches bin/current, records state and clears its jour
   assert.equal(result.outcome, 'installed');
   assert.equal(result.version, '1.19.0');
   assert.equal(harness.health.restarts, 1);
-  assert.match(readlinkSync(join(root, 'bin', 'current')), /1\.19\.0\/mihomo$/);
+  assert.equal(
+    readlinkSync(join(root, 'bin', 'current')),
+    join(root, 'bin', 'versions', '1.19.0'),
+    'bin/current must point to the version directory used by services',
+  );
+  assert.equal(existsSync(join(root, 'bin', 'current', 'mihomo')), true);
   const state = JSON.parse(readFileSync(join(root, 'bin', 'state.json'), 'utf8'));
   assert.equal(state.version, '1.19.0');
   assert.equal(state.sha256, harness.digest);
@@ -439,7 +444,12 @@ test('a first-run install with no core unit yet verifies and switches without re
   assert.equal(result.outcome, 'installed');
   assert.equal(result.version, '1.19.0');
   assert.equal(harness.health.restarts, 0, 'an install with no service control restarted something');
-  assert.match(readlinkSync(join(root, 'bin', 'current')), /1\.19\.0\/mihomo$/);
+  assert.equal(
+    readlinkSync(join(root, 'bin', 'current')),
+    join(root, 'bin', 'versions', '1.19.0'),
+    'first-run install must publish the directory expected by service run',
+  );
+  assert.equal(existsSync(join(root, 'bin', 'current', 'mihomo')), true);
   assert.deepEqual(listCoreJournals(root), []);
 });
 
@@ -601,7 +611,12 @@ test('rollback returns to the recorded previous version', async () => {
   });
   assert.equal(rolled.outcome, 'rolled_back');
   assert.equal(rolled.version, '1.19.0');
-  assert.match(readlinkSync(join(root, 'bin', 'current')), /1\.19\.0\/mihomo$/);
+  assert.equal(
+    readlinkSync(join(root, 'bin', 'current')),
+    join(root, 'bin', 'versions', '1.19.0'),
+    'rollback must restore a version directory that services can execute',
+  );
+  assert.equal(existsSync(join(root, 'bin', 'current', 'mihomo')), true);
   const state = JSON.parse(readFileSync(join(root, 'bin', 'state.json'), 'utf8'));
   assert.equal(state.version, '1.19.0');
   assert.equal(state.previousVersion, '1.20.0');

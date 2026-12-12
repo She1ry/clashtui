@@ -6,8 +6,20 @@
  * resume without resetting data, and an already initialized instance is reused.
  */
 
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import {
+  existsSync,
+  lstatSync,
+  readFileSync,
+  readlinkSync,
+  readdirSync,
+  realpathSync,
+  statSync,
+  symlinkSync,
+  unlinkSync,
+} from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import YAML from 'yaml';
 
 import { writeAtomicDetailed } from '../config/atomic.js';
 import { sha256Hex } from '../application/generation.js';
@@ -35,6 +47,7 @@ export class SetupError extends Error {
     | 'target_not_empty'
     | 'state_corrupt'
     | 'instance_corrupt'
+    | 'runtime_pointer_invalid'
     | 'already_initialized';
   constructor(code: SetupError['code'], message: string) {
     super(message);
@@ -111,7 +124,280 @@ function fingerprintOf(target: string): string {
         : `${dir}:missing`,
     );
   }
+  for (const path of [paths.runtimeCurrent, join(paths.runtimeDir, 'bootstrap.yaml')]) {
+    try {
+      const stats = lstatSync(path);
+      parts.push(
+        stats.isSymbolicLink()
+          ? `runtime-link:${path}:${readlinkSync(path)}`
+          : stats.isFile()
+            ? `runtime-file:${path}:${sha256Hex(readFileSync(path))}`
+            : `runtime-other:${path}:${String(stats.mode)}`,
+      );
+    } catch (error) {
+      parts.push(
+        `${path}:${(error as NodeJS.ErrnoException).code === 'ENOENT' ? 'missing' : 'unreadable'}`,
+      );
+    }
+  }
+  try {
+    const runtimeStats = lstatSync(paths.runtimeCurrent);
+    if (runtimeStats.isFile() && !runtimeStats.isSymbolicLink()) {
+      parts.push(`runtime-backup-target:${runtimeBackupPath(target)}`);
+    }
+  } catch (error) {
+    parts.push(`runtime-backup-target:unavailable:${(error as NodeJS.ErrnoException).code ?? 'unknown'}`);
+  }
   return sha256Hex(parts.join('\n'));
+}
+
+interface RuntimeConfigInspection {
+  readonly state: 'complete' | 'pending' | 'corrupt';
+  readonly detail: string;
+}
+
+function isMapping(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validSecret(value: unknown): value is string {
+  return typeof value === 'string'
+    && value.length > 0
+    && value.length <= 512
+    && !/[\u0000-\u001f\u007f-\u009f]/.test(value);
+}
+
+function inspectConfig(path: string, instance: InstanceRecord): RuntimeConfigInspection {
+  let parsed: unknown;
+  try {
+    parsed = YAML.parse(readFileSync(path, 'utf8'));
+  } catch {
+    return { state: 'corrupt', detail: `runtime config ${path} is not valid YAML` };
+  }
+  if (!isMapping(parsed)) {
+    return { state: 'corrupt', detail: `runtime config ${path} is not a YAML mapping` };
+  }
+  if (parsed['external-controller'] !== instance.endpoints.controller) {
+    return {
+      state: 'corrupt',
+      detail: `runtime config ${path} does not use the instance controller endpoint`,
+    };
+  }
+  if (!validSecret(parsed['secret'])) {
+    return {
+      state: 'corrupt',
+      detail: `runtime config ${path} has no controller secret; stop the launcher and add one before starting it again`,
+    };
+  }
+  return { state: 'complete', detail: `runtime/current points to ${path}` };
+}
+
+function inspectRuntimePointer(
+  instanceRoot: string,
+  instance: InstanceRecord | undefined,
+  activeGenerationId: string | null | undefined,
+): RuntimeConfigInspection {
+  const current = instancePaths(instanceRoot).runtimeCurrent;
+  let currentStats;
+  try {
+    currentStats = lstatSync(current);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      return { state: 'corrupt', detail: `cannot inspect ${current}: ${messageOf(error)}` };
+    }
+    if (activeGenerationId !== null && activeGenerationId !== undefined) {
+      return {
+        state: 'corrupt',
+        detail: `runtime/current is missing while generation ${activeGenerationId} is active`,
+      };
+    }
+    return {
+      state: 'pending',
+      detail: 'create runtime/bootstrap.yaml with the selected loopback endpoints and a private controller secret, then link runtime/current to it',
+    };
+  }
+  if (!currentStats.isSymbolicLink()) {
+    if (activeGenerationId === null || activeGenerationId === undefined) {
+      return {
+        state: 'pending',
+        detail: `preserve the regular file at ${current} as ${runtimeBackupPath(instanceRoot)} and create a private bootstrap config`,
+      };
+    }
+    return {
+      state: 'corrupt',
+      detail: `${current} is a regular file, but this path must be a symlink; preserve it before rerunning setup`,
+    };
+  }
+  let target: string;
+  try {
+    target = realpathSync(resolve(dirname(current), readlinkSync(current)));
+  } catch (error) {
+    return { state: 'corrupt', detail: `runtime/current is a dangling or unreadable symlink: ${messageOf(error)}` };
+  }
+  const pathFromRoot = relative(resolve(instanceRoot), target);
+  if (pathFromRoot === '' || pathFromRoot.startsWith('..') || isAbsolute(pathFromRoot)) {
+    return { state: 'corrupt', detail: 'runtime/current points outside the managed instance' };
+  }
+  try {
+    if (!statSync(target).isFile()) {
+      return { state: 'corrupt', detail: 'runtime/current does not point to a regular config file' };
+    }
+  } catch (error) {
+    return { state: 'corrupt', detail: `runtime/current target is unavailable: ${messageOf(error)}` };
+  }
+  if (instance === undefined) {
+    return { state: 'corrupt', detail: 'instance.json is required to validate runtime/current' };
+  }
+  const config = inspectConfig(target, instance);
+  if (
+    config.state === 'corrupt' &&
+    target === resolve(instanceRoot, 'runtime', 'bootstrap.yaml') &&
+    (activeGenerationId === null || activeGenerationId === undefined) &&
+    config.detail.includes('has no controller secret')
+  ) {
+    return {
+      state: 'pending',
+      detail: `generate a private controller secret in ${target} before starting the core`,
+    };
+  }
+  return config;
+}
+
+function runtimeBackupPath(instanceRoot: string): string {
+  const runtimeDir = instancePaths(instanceRoot).runtimeDir;
+  const stem = join(runtimeDir, 'current.mihomo-default.bak');
+  for (let index = 0; ; index += 1) {
+    const candidate = index === 0 ? stem : `${stem}.${String(index)}`;
+    try {
+      lstatSync(candidate);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return candidate;
+      throw error;
+    }
+  }
+}
+
+function preserveRegularRuntimeFile(instanceRoot: string): string {
+  const current = instancePaths(instanceRoot).runtimeCurrent;
+  const mode = statSync(current).mode & 0o777;
+  const bytes = readFileSync(current);
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const backup = runtimeBackupPath(instanceRoot);
+    try {
+      writeAtomicDetailed(backup, bytes, { mode, noReplace: true });
+    } catch (error) {
+      try {
+        lstatSync(backup);
+        continue;
+      } catch {
+        throw new SetupError(
+          'runtime_pointer_invalid',
+          `could not preserve ${current}: ${messageOf(error)}`,
+        );
+      }
+    }
+    try {
+      unlinkSync(current);
+    } catch (error) {
+      throw new SetupError(
+        'runtime_pointer_invalid',
+        `preserved the original config at ${backup}, but could not clear the reserved runtime/current path: ${messageOf(error)}`,
+      );
+    }
+    return backup;
+  }
+  throw new SetupError('runtime_pointer_invalid', `could not find an unused backup path for ${current}`);
+}
+
+function ensureBootstrapFile(path: string, instance: InstanceRecord): void {
+  let parsed: unknown;
+  try {
+    const info = lstatSync(path);
+    if (!info.isFile() || info.isSymbolicLink()) {
+      throw new SetupError('runtime_pointer_invalid', `bootstrap config is not a regular file: ${path}`);
+    }
+    parsed = YAML.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      if (error instanceof SetupError) throw error;
+      throw new SetupError('runtime_pointer_invalid', `cannot read bootstrap config ${path}: ${messageOf(error)}`);
+    }
+  }
+  if (parsed === undefined) {
+    const initial = {
+      'mixed-port': instance.endpoints.mixedPort,
+      'external-controller': instance.endpoints.controller,
+      secret: randomBytes(32).toString('hex'),
+    };
+    writeAtomicDetailed(path, YAML.stringify(initial), { defaultMode: 0o600, noReplace: true });
+    return;
+  }
+  if (!isMapping(parsed)) {
+    throw new SetupError('runtime_pointer_invalid', `bootstrap config ${path} is not a YAML mapping`);
+  }
+  if (
+    parsed['external-controller'] !== undefined &&
+    parsed['external-controller'] !== instance.endpoints.controller
+  ) {
+    throw new SetupError('runtime_pointer_invalid', `bootstrap config ${path} uses a different controller endpoint`);
+  }
+  if (
+    parsed['mixed-port'] !== undefined &&
+    parsed['mixed-port'] !== instance.endpoints.mixedPort
+  ) {
+    throw new SetupError('runtime_pointer_invalid', `bootstrap config ${path} uses a different mixed port`);
+  }
+  parsed['external-controller'] = instance.endpoints.controller;
+  parsed['mixed-port'] = instance.endpoints.mixedPort;
+  if (!validSecret(parsed['secret'])) parsed['secret'] = randomBytes(32).toString('hex');
+  writeAtomicDetailed(path, YAML.stringify(parsed), { mode: 0o600, rejectSymlink: true });
+}
+
+function createBootstrapRuntime(
+  instanceRoot: string,
+  instance: InstanceRecord,
+  activeGenerationId: string | null,
+): string | null {
+  const paths = instancePaths(instanceRoot);
+  const inspection = inspectRuntimePointer(instanceRoot, instance, activeGenerationId);
+  if (inspection.state === 'complete') return null;
+  if (inspection.state === 'corrupt') {
+    throw new SetupError('runtime_pointer_invalid', inspection.detail);
+  }
+  if (activeGenerationId !== null) {
+    throw new SetupError(
+      'runtime_pointer_invalid',
+      `cannot create a bootstrap config while generation ${activeGenerationId} is active`,
+    );
+  }
+
+  let currentStats;
+  try {
+    currentStats = lstatSync(paths.runtimeCurrent);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+  const preservedFile = currentStats?.isFile() && !currentStats.isSymbolicLink()
+    ? preserveRegularRuntimeFile(instanceRoot)
+    : null;
+
+  const bootstrapPath = join(paths.runtimeDir, 'bootstrap.yaml');
+  ensureBootstrapFile(bootstrapPath, instance);
+  if (currentStats?.isSymbolicLink()) {
+    // The only repairable link is the no-profile bootstrap that lacked a secret.
+    return null;
+  }
+  try {
+    symlinkSync('bootstrap.yaml', paths.runtimeCurrent);
+  } catch (error) {
+    const afterRace = inspectRuntimePointer(instanceRoot, instance, activeGenerationId);
+    if (afterRace.state === 'complete') return null;
+    throw new SetupError(
+      'runtime_pointer_invalid',
+      `could not create runtime/current: ${messageOf(error)}`,
+    );
+  }
+  return preservedFile;
 }
 
 export class SetupService {
@@ -169,6 +455,12 @@ export class SetupService {
         detail: `revision ${String(state.revision)}`,
       });
     }
+    const runtime = inspectRuntimePointer(
+      this.instanceRoot,
+      instance,
+      state?.activeGenerationId,
+    );
+    steps.push({ id: 'runtime', status: runtime.state, detail: runtime.detail });
     const corePath = join(paths.binDir, 'current', 'mihomo');
     steps.push({
       id: 'core',
@@ -258,6 +550,18 @@ export class SetupService {
       }
       steps.push('create empty schema-v2 state');
     }
+    const runtime = inspectRuntimePointer(
+      this.instanceRoot,
+      existingInstance ?? instance,
+      existingState?.activeGenerationId,
+    );
+    if (runtime.state === 'corrupt') {
+      blockers.push(runtime.detail);
+    } else if (runtime.state === 'complete') {
+      steps.push('reuse the verified runtime/current config pointer');
+    } else {
+      steps.push(runtime.detail);
+    }
     steps.push('create private instance directories');
     const fingerprint = fingerprintOf(this.instanceRoot);
     const planId = sha256Hex(
@@ -284,6 +588,7 @@ export class SetupService {
     readonly created: boolean;
     readonly reused: boolean;
     readonly state: ReturnType<typeof readStateV2>;
+    readonly preservedRuntimeFile: string | null;
   } {
     if (plan.kind !== 'new' || plan.target !== this.instanceRoot) {
       throw new SetupError('invalid_plan', 'this plan targets another directory');
@@ -326,6 +631,11 @@ export class SetupService {
     if (state === undefined) {
       throw new SetupError('state_corrupt', 'state was not readable after setup');
     }
-    return { created, reused: !created, state };
+    const instance = readInstance(paths.instanceFile);
+    if (instance === undefined) {
+      throw new SetupError('instance_corrupt', 'instance was not readable after setup');
+    }
+    const preservedRuntimeFile = createBootstrapRuntime(this.instanceRoot, instance, state.activeGenerationId);
+    return { created, reused: !created, state, preservedRuntimeFile };
   }
 }

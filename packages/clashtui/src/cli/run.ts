@@ -218,6 +218,7 @@ export async function run(
     return runWizard({
       io,
       env,
+      cliPath: process.argv[1] ?? 'clashtui',
       interactive: process.stdin.isTTY === true,
       coreSource: createProductionCoreSource('stable', { env }),
     });

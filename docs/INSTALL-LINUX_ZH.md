@@ -34,12 +34,16 @@ curl -fsSL https://github.com/She1ry/clashtui/releases/latest/download/clashtui-
 $HOME/.local/bin/clashtui
 ```
 
+`export PATH="$HOME/.local/bin:$PATH"` 只对当前 shell 生效。要让之后的 Bash
+交互 shell 也能找到命令，把这一行加入 `~/.bashrc`。安装器会分别打印临时和持久
+配置命令，不会自动编辑 shell profile。
+
 ## 固定安装某个版本（进阶）
 
 大多数用户使用上面的一键安装即可。如需固定版本，先确认版本出现在 [Releases 页面](https://github.com/She1ry/clashtui/releases)，再下载并校验资产：
 
 ```bash
-tag=v1.0.1
+tag=v1.0.2
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -49,7 +53,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 bootstrap 也可以自行下载指定 tag 的程序包：
 
 ```sh
-sh clashtui-bootstrap-v1.0.1.sh --tag v1.0.1
+sh clashtui-bootstrap-v1.0.2.sh --tag v1.0.2
 ```
 
 离线或本地安装时，`--from FILE` 要求 tarball 旁边有匹配的 `.sha256` 文件。摘要无法验证时，安装器会拒绝安装。
@@ -83,15 +87,24 @@ npm run install:linux -- --prefix "$HOME/.local"
 服务归属和核心来源，并在创建实例或下载核心前展示计划。检查端口时，若
 端口已占用或无法确认空闲，设置会停止并允许你改选；不会停止占用进程。
 
-systemd/OpenRC 会配置 manager 与 Mihomo 两个独立服务。无 init 主机会打印
-前台命令，例如：
+systemd/OpenRC 会配置 manager 与 Mihomo 两个独立服务。无 init 主机完成设置后，
+服务已经准备好，但还没有启动。在终端 A 运行前台 launcher 并保持它运行；在
+终端 B 打开 TUI：
 
 ```sh
-exec clashtui --instance="$HOME/.local/share/clashtui/default" service run
+"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
+"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default"
 ```
 
-将命令加入环境已有的启动入口。前台管理器监督 manager 和 Mihomo；关闭
-TUI 不会停止它们，环境重启后只有在启动入口再次调用该命令时才会恢复。
+第一条命令会一直在前台监督 manager 和 Mihomo；关闭 TUI 不会停止它们。SSH
+断开后仍要运行，可在 `tmux` 或 `screen` 中启动 launcher 并 detach。detach 不能
+让进程跨越 VM 或容器重启；要在重启后自动恢复，把第一条命令加入环境已有的启动
+入口，例如容器入口：
+
+```sh
+exec "$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
+```
+
 `SIGTERM` 会协调停止子进程。ClashTui 不编辑外层启动入口，也不创建嵌套容器。
 
 ### 首次设置时使用 GitHub 镜像

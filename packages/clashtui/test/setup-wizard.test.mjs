@@ -82,6 +82,7 @@ async function drive({
   noRunUser = false,
   placeLegacy = [],
   outerStartupEntry = false,
+  cliPath = '/opt/clashtui/bin/clashtui',
 } = {}) {
   const home = mkdtempSync(join(tmpdir(), 'clashtui-wizard-'));
   const startupPath = join(home, 'container-start.sh');
@@ -109,6 +110,7 @@ async function drive({
     io: { stdout: (text) => out.push(text), stderr: (text) => out.push(text) },
     env,
     interactive: true,
+    cliPath,
     host: hostReport,
     ask: async (question) => {
       asked.push(question);
@@ -219,7 +221,15 @@ test('the plan is shown in full — both units, every privileged command, no sil
   assert.match(text, /host\s+Ubuntu 24\.04\.1 LTS \(amd64\)/);
   assert.match(text, /systemd\s+detected/);
   assert.match(text, /OpenRC\s+not detected/);
-  assert.match(text, /Planned changes/);
+  assert.match(text, /Planned changes \(review before confirming\)/);
+  assert.match(text, /Checking Mihomo stable release metadata and published checksums/);
+  assert.match(text, /Resolved Mihomo release: v1\.19\.34/);
+  assert.match(text, /Applying the confirmed setup plan/);
+  assert.match(text, /Downloading, verifying and checking Mihomo v1\.19\.34/);
+  const outputLines = text.split('\n');
+  const preflightIndex = outputLines.findIndex((line) => line.includes('[complete] host preflight'));
+  assert.ok(preflightIndex >= 0);
+  assert.match(outputLines[preflightIndex + 1], /^\s+linux amd64/);
   assert.match(text, /services\s+clashtui-manager, mihomo-core \(independent\)/);
   assert.match(text, /endpoints\s+127\.0\.0\.1:19090 loopback, mixed 7890/);
   // Every privileged action is named before the confirmation is asked for.
@@ -229,7 +239,7 @@ test('the plan is shown in full — both units, every privileged command, no sil
   assert.match(text, /mihomo-core\.service/);
   assert.match(text, /sudo systemctl daemon-reload/);
   assert.match(text, /sudo systemctl enable/);
-  assert.match(text, /TUN stays off, system proxy and shell environment are not changed/);
+  assert.match(text, /TUN stays off; system proxy and shell settings are unchanged/);
   // The interview covers exactly the choices the plan needs, in order.
   assert.deepEqual(
     asked.map((q) => q.split(' [')[0].trim().replace(/\n/g, ' ')),
@@ -245,24 +255,37 @@ test('the plan is shown in full — both units, every privileged command, no sil
   );
 });
 
-test('no-init setup prints the foreground command and leaves the outer startup entry alone', async () => {
+test('no-init setup separates launcher, TUI, SSH-session and reboot instructions', async () => {
   const host = {
     ...SUPPORTED_HOST,
     systemd: false,
     openrc: false,
     serviceManager: 'external',
   };
+  const cliPath = '/opt/clashtui/bin/clashtui';
   const { code, text, commands, home, startupPath, startupBytes } = await drive({
     answers: ACCEPT_ALL,
     host,
     outerStartupEntry: true,
+    cliPath,
   });
   const target = join(home, '.local/share', 'clashtui', 'default');
 
   assert.equal(code, 0, text);
   assert.match(text, /foreground launcher/);
-  assert.ok(text.includes(`clashtui service run --instance=${target}`));
-  assert.match(text, /Setup did not edit that entry/);
+  const launcher = `${cliPath} --instance=${target} service run`;
+  const tui = `${cliPath} --instance=${target}`;
+  assert.ok(text.includes(launcher));
+  assert.ok(text.includes(tui));
+  assert.match(text, /Services are prepared, but are not running yet/);
+  assert.match(text, /Terminal A: start the launcher and leave it running/);
+  assert.match(text, /Terminal B: open the interface/);
+  assert.match(text, /private controller secret/);
+  assert.match(text, /tmux or screen/);
+  assert.match(text, /does not restore services after a reboot/);
+  assert.match(text, /For reboot startup, add this command/);
+  assert.match(text, /Setup did not edit shell profiles or the environment startup entry/);
+  assert.match(text, /Next: open the interface with the command above/);
   assert.deepEqual(commands, [], 'no native service manager commands should run');
   assert.equal(readFileSync(startupPath, 'utf8'), startupBytes);
   const instance = JSON.parse(readFileSync(join(target, 'instance.json'), 'utf8'));
@@ -376,9 +399,11 @@ test('a target with no core and no verifiable release creates nothing', async ()
   });
 
   assert.equal(code, 2);
-  assert.match(text, /No core release could be resolved/);
+  assert.match(text, /Could not resolve a Mihomo release/);
+  assert.match(text, /Checking Mihomo stable release metadata and published checksums/);
+  assert.match(text, /CLASHTUI_GITHUB_MIRROR_BASE/);
   assert.match(text, /Nothing was created, downloaded or registered/);
-  assert.match(text, /Check the network and run setup again/);
+  assert.match(text, /Check the source and run setup again/);
   assert.deepEqual(commands, []);
   assert.deepEqual(readdirSync(home), [], 'a host with no core still created the instance');
 });

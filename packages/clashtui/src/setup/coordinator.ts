@@ -47,12 +47,14 @@ import type { PreflightDeps } from './preflight.js';
 export type CoordinatorStepId =
   | 'preflight'
   | 'instance'
+  | 'runtime'
   | 'core'
   | 'managerUnit'
   | 'coreUnit';
 
 export type CoordinatorStepStatus =
   | 'complete'
+  | 'manual'
   | 'pending'
   | 'blocked'
   | 'declined'
@@ -156,6 +158,8 @@ export interface CoordinatorDeps {
   readonly core?: (root: string) => CoreMaintenance;
   /** Supplied by the caller so planning stays offline and tests stay hermetic. */
   readonly coreSource?: () => Promise<CoreInstallSource>;
+  /** Optional user-facing progress for the confirmed, potentially slow stages. */
+  readonly progress?: (message: string) => void;
   readonly stage?: (name: string, text: string) => string;
   readonly serviceRoot?: (name: string) => string;
 }
@@ -193,6 +197,7 @@ const UNIT_PATHS: Record<CoreBackend, (name: string) => string> = {
 const LABELS: Record<CoordinatorStepId, string> = {
   preflight: 'host preflight',
   instance: 'managed instance',
+  runtime: 'runtime bootstrap',
   core: 'verified Mihomo core',
   managerUnit: 'manager service unit',
   coreUnit: 'Mihomo service unit',
@@ -462,6 +467,22 @@ export class SetupCoordinator {
           : `create ${this.target} (instance.json, empty schema-v2 state, private directories)`,
     });
 
+    const runtimeStep = status.steps.find((step) => step.id === 'runtime');
+    if (runtimeStep?.status === 'corrupt') blockers.push(runtimeStep.detail);
+    steps.push({
+      id: 'runtime',
+      label: LABELS.runtime,
+      status: runtimeStep?.status === 'complete'
+        ? 'complete'
+        : runtimeStep?.status === 'corrupt'
+          ? 'blocked'
+          : 'pending',
+      privileged: false,
+      detail: runtimeStep?.status === 'complete'
+        ? runtimeStep.detail
+        : runtimeStep?.detail ?? 'create the private bootstrap config before the core starts',
+    });
+
     const coreStatus = this.core().status();
     if (!coreStatus.installed && request.release === undefined) {
       blockers.push('no core is installed and no release was supplied to plan against');
@@ -480,11 +501,12 @@ export class SetupCoordinator {
         privileged: false,
         detail: coreStatus.installed
           ? `core ${String(coreStatus.version)} already installed via the verified path`
-          : `install ${String(request.release?.tag ?? 'the selected stable')} (${request.channel}) with trusted-digest verification and a candidate config pre-check`,
+          : `install ${String(request.release?.tag ?? 'the selected stable')} (${request.channel}) with trusted-digest verification and a candidate config pre-check; ${request.backend === 'external' ? 'the foreground launcher starts it' : 'the core unit starts it'}`,
       });
     }
 
     let coreUnitServesThisInstance = false;
+    let instanceServiceRunning = false;
     for (const [role, id] of [
       ['manager', 'managerUnit'],
       ['core', 'coreUnit'],
@@ -494,9 +516,9 @@ export class SetupCoordinator {
         steps.push({
           id,
           label: id === 'managerUnit' ? 'foreground manager' : 'foreground core',
-          status: 'complete',
+          status: 'manual',
           privileged: false,
-          detail: `managed together by the foreground launcher; add the command "clashtui service run --instance=${this.target}" to the environment's existing startup entry`,
+          detail: 'setup did not start or register this process; use the launcher command shown below and add it to the environment startup entry for reboot recovery',
         });
         continue;
       }
@@ -558,6 +580,7 @@ export class SetupCoordinator {
       ) {
         status = 'complete';
         detail = `${unit} is already enabled and active for this instance`;
+        instanceServiceRunning = true;
         if (role === 'core') coreUnitServesThisInstance = true;
       }
       steps.push({
@@ -572,10 +595,20 @@ export class SetupCoordinator {
 
     if (request.backend === 'external' && existing?.backend === 'external') {
       try {
-        coreUnitServesThisInstance = foregroundServiceStatus(this.target).corePid !== null;
+        const foreground = foregroundServiceStatus(this.target);
+        coreUnitServesThisInstance = foreground.corePid !== null;
+        instanceServiceRunning = foreground.managerPid !== null || foreground.corePid !== null;
       } catch (error) {
         blockers.push(`foreground ownership could not be checked: ${error instanceof Error ? error.message : String(error)}`);
       }
+    }
+
+    if (runtimeStep?.status === 'pending' && instanceServiceRunning) {
+      const stepIndex = steps.findIndex((step) => step.id === 'runtime');
+      const detail = `${runtimeStep.detail}; stop this instance's manager and core before setup changes the runtime pointer`;
+      const step = steps[stepIndex];
+      if (step !== undefined) steps[stepIndex] = { ...step, status: 'blocked', detail };
+      blockers.push(detail);
     }
 
     // Ports matter only when this setup still has to start a core: an already
@@ -681,16 +714,31 @@ export class SetupCoordinator {
       }
     }
 
-    if (this.stepStatus(steps, 'instance') === 'pending') {
+    const instancePending = this.stepStatus(steps, 'instance') === 'pending';
+    const runtimePending = this.stepStatus(steps, 'runtime') === 'pending';
+    if (instancePending || runtimePending) {
       try {
+        this.deps.progress?.('Preparing the managed instance and private runtime config...');
         const applied = this.setupService().apply(this.newInstancePlan(plan));
-        setStep(
-          'instance',
-          'complete',
-          applied.created ? `created ${this.target}` : `reused ${this.target}`,
-        );
+        if (instancePending) {
+          setStep(
+            'instance',
+            'complete',
+            applied.created ? `created ${this.target}` : `reused ${this.target}`,
+          );
+        }
+        if (runtimePending) {
+          const detail = applied.preservedRuntimeFile === null
+            ? 'private bootstrap config, controller secret and runtime/current link are ready'
+            : `preserved the previous runtime file at ${applied.preservedRuntimeFile}; private bootstrap config and runtime/current link are ready`;
+          setStep('runtime', 'complete', detail);
+        }
       } catch (error) {
-        setStep('instance', 'failed', error instanceof Error ? error.message : String(error));
+        setStep(
+          instancePending ? 'instance' : 'runtime',
+          'failed',
+          error instanceof Error ? error.message : String(error),
+        );
         return this.result(steps, plan.backend);
       }
     }
@@ -703,6 +751,7 @@ export class SetupCoordinator {
       }
       let outcome: CoreMaintenanceResult;
       try {
+        this.deps.progress?.(`Downloading, verifying and checking Mihomo ${source.release.tag}...`);
         outcome = await this.core(plan.endpoints).install({
           release: source.release,
           channel: plan.core.channel,
@@ -724,7 +773,7 @@ export class SetupCoordinator {
           'core',
           'complete',
           source.service === undefined
-            ? `core ${String(outcome.version)} verified and installed; the core unit starts it`
+            ? `core ${String(outcome.version)} verified and installed; ${plan.backend === 'external' ? 'the foreground launcher starts it' : 'the core unit starts it'}`
             : `core ${String(outcome.version)} verified, installed and running`,
         );
       } else {
@@ -755,6 +804,7 @@ export class SetupCoordinator {
       }
       let staged: string;
       try {
+        this.deps.progress?.(`Registering and starting ${serviceName}...`);
         staged = this.deps.stage
           ? this.deps.stage(serviceName, unit.text)
           : this.stageUnit(serviceName, unit.text);
@@ -804,7 +854,7 @@ export class SetupCoordinator {
       this.stepStatus(steps, 'managerUnit') === 'complete' &&
       this.stepStatus(steps, 'coreUnit') === 'complete';
     const unfinished = steps
-      .filter((step) => step.status !== 'complete' && step.id !== 'preflight')
+      .filter((step) => !['complete', 'manual'].includes(step.status) && step.id !== 'preflight')
       .map((step) => step.id);
     return {
       complete: unfinished.length === 0,

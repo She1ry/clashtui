@@ -7,7 +7,7 @@
  * never reach this module.
  */
 
-import { existsSync, readFileSync, readlinkSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import YAML from 'yaml';
 
@@ -98,8 +98,15 @@ export function normalizeCoreVersion(raw: string | null): string | null {
 }
 
 function activeConfigPath(instanceRoot: string): string | null {
+  const current = join(instanceRoot, 'runtime', 'current');
   try {
-    const target = readlinkSync(join(instanceRoot, 'runtime', 'current'));
+    const stats = lstatSync(current);
+    if (!stats.isSymbolicLink()) {
+      throw new Error(
+        `${current} is a regular file; runtime/current must be a symlink to a managed config`,
+      );
+    }
+    const target = readlinkSync(current);
     return resolve(instanceRoot, 'runtime', target);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;

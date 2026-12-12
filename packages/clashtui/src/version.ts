@@ -12,7 +12,7 @@ import { BUILD_VERSION } from './generated/build-info.js';
 export const PKG_NAME = 'clashtui';
 
 /** Package version. */
-export const PKG_VERSION = '1.0.1';
+export const PKG_VERSION = '1.0.2';
 
 /** Repository URL, used in CLI help footers. */
 export const PKG_REPOSITORY = 'https://github.com/She1ry/clashtui';

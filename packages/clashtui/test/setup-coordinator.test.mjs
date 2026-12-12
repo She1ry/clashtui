@@ -9,13 +9,13 @@
  */
 
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { SetupCoordinator, instancePaths } from '../dist/index.js';
+import { SetupCoordinator, SetupService, instancePaths } from '../dist/index.js';
 
 const SUPPORTED_HOST = {
   platform: 'linux',
@@ -99,7 +99,9 @@ function harness(options = {}) {
           release: { tag: 'v1.19.34', prerelease: false, assets: [] },
           checksums: { 'mihomo-linux-amd64-v1.19.34.gz': 'a'.repeat(64) },
           download: async () => new Uint8Array(),
-          service: { restart: async () => {}, health: async () => true },
+          ...(options.service === null
+            ? {}
+            : { service: options.service ?? { restart: async () => {}, health: async () => true } }),
         }),
     ownership: options.ownership ?? (async () => ({ kind: 'absent' })),
     portState: options.portState ?? (async () => 'free'),
@@ -151,23 +153,24 @@ test('external startup mode omits native units and supplies the exact foreground
     openrc: false,
     serviceManager: 'external',
   };
-  const { target, root, coordinator, commands, staged } = harness({ host });
+  const { target, root, coordinator, commands, staged } = harness({ host, service: null });
   const plan = await coordinator.plan(request({ backend: 'external' }));
 
   assert.equal(plan.backend, 'external');
   assert.deepEqual(plan.units, []);
   assert.deepEqual(plan.privilegedCommands, []);
-  assert.ok(
-    plan.steps.find((step) => step.id === 'managerUnit').detail.includes(
-      `clashtui service run --instance=${root}`,
-    ),
-  );
+  assert.equal(plan.steps.find((step) => step.id === 'runtime').status, 'pending');
+  assert.equal(plan.steps.find((step) => step.id === 'managerUnit').status, 'manual');
+  assert.match(plan.steps.find((step) => step.id === 'managerUnit').detail, /did not start or register/);
 
   const result = await coordinator.apply(plan, {
     confirmed: true,
     allowAdministration: false,
   });
   assert.equal(result.complete, true);
+  assert.equal(result.steps.find((step) => step.id === 'runtime').status, 'complete');
+  assert.match(result.steps.find((step) => step.id === 'core').detail, /foreground launcher starts it/);
+  assert.equal(result.steps.find((step) => step.id === 'managerUnit').status, 'manual');
   assert.equal(result.servicesRegistered, false, 'the outer startup entry is not edited or claimed as registered');
   assert.deepEqual(commands, []);
   assert.deepEqual(staged, []);
@@ -653,6 +656,14 @@ test('an enabled and active unit that runs something else is never adopted', asy
 test('an enabled and active unit that runs this instance completes the step and owns its ports', async () => {
   const root = mkdtempSync(join(tmpdir(), 'clashtui-setup-own-'));
   const paths = instancePaths(root);
+  const setup = new SetupService(root);
+  setup.apply(setup.planNew({
+    instanceId: 'inst_0123456789abcdef01234567',
+    user: 'tester',
+    backend: 'systemd',
+    services: { manager: 'clashtui-manager', core: 'mihomo-core' },
+    endpoints: { controller: '127.0.0.1:19090', mixedPort: 7890 },
+  }));
   const managerExec = `${process.execPath} ${fileURLToPath(
     new URL('../dist/daemon/main.js', import.meta.url),
   )} --instance=${root}`;
@@ -681,6 +692,47 @@ test('an enabled and active unit that runs this instance completes the step and 
   assert.equal(plan.steps.find((step) => step.id === 'managerUnit').status, 'complete');
   assert.equal(plan.steps.find((step) => step.id === 'coreUnit').status, 'complete');
   assert.deepEqual(plan.conflicts, []);
+});
+
+test('setup blocks runtime pointer repair while this instance has active services', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'clashtui-setup-active-runtime-'));
+  const paths = instancePaths(root);
+  const setup = new SetupService(root);
+  setup.apply(setup.planNew({
+    instanceId: 'inst_0123456789abcdef01234567',
+    user: 'tester',
+    backend: 'systemd',
+    services: { manager: 'clashtui-manager', core: 'mihomo-core' },
+    endpoints: { controller: '127.0.0.1:19090', mixedPort: 7890 },
+  }));
+  const managerExec = `${process.execPath} ${fileURLToPath(new URL('../dist/daemon/main.js', import.meta.url))} --instance=${root}`;
+  const coreExec = `${paths.binCurrent}/mihomo -d ${paths.runtimeDir} -f ${paths.runtimeCurrent}`;
+  unlinkSync(paths.runtimeCurrent);
+  const { coordinator, commands } = harness({
+    target: root,
+    ownership: async (unit) => ({
+      kind: 'known',
+      ownership: {
+        unit,
+        loadState: 'loaded',
+        activeState: 'active',
+        unitFileState: 'enabled',
+        mainPid: 4242,
+        ambiguous: false,
+        execStart: unit.startsWith('clashtui-manager') ? managerExec : coreExec,
+      },
+    }),
+  });
+
+  const plan = await coordinator.plan(request());
+
+  assert.ok(plan.blockers.some((detail) => detail.includes('stop this instance')));
+  assert.equal(plan.steps.find((step) => step.id === 'runtime').status, 'blocked');
+  await assert.rejects(
+    () => coordinator.apply(plan, { confirmed: true, allowAdministration: true }),
+    (error) => error.code === 'blocked',
+  );
+  assert.deepEqual(commands, []);
 });
 
 test('an unsupported host reports the missing requirements and creates nothing', async () => {

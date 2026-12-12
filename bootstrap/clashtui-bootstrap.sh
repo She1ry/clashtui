@@ -7,7 +7,7 @@
 # First-run setup asks before any privileged step.
 #
 # Usage:
-#   sh clashtui-bootstrap.sh [--tag v1.0.1] [--prefix DIR]
+#   sh clashtui-bootstrap.sh [--tag v1.0.2] [--prefix DIR]
 #                            [--from FILE] [--base-url URL] [--repo OWNER/NAME]
 #                            [--no-setup] [--dry-run] [--yes] [-h|--help]
 #
@@ -17,7 +17,7 @@ set -eu
 
 # The release this bootstrap is built for. A release asset is published beside
 # its own tag, so this value and the workflow tag must agree.
-PINNED_TAG="v1.0.1"
+PINNED_TAG="v1.0.2"
 DEFAULT_REPO="She1ry/clashtui"
 MIN_NODE_MAJOR=22
 # Read-only service-mode probes. They describe setup behavior but never gate package installation.
@@ -295,8 +295,13 @@ case ":${PATH:-}:" in
   *":${bin_dir}:"*) : ;;
   *)
     say ""
-    say "${bin_dir} is not on PATH. Add it to your shell profile:"
+    say "${bin_dir} is not on PATH in this shell."
+    say "For this shell, run:"
     say "  export PATH=\"${bin_dir}:\$PATH\""
+    say "For future interactive Bash shells, add it to ~/.bashrc (or your shell's startup file):"
+    say "  printf '%s\\n' 'export PATH=\"${bin_dir}:\$PATH\"' >> ~/.bashrc"
+    say "You can also run the installed command by its full path:"
+    say "  ${bin_dir}/clashtui"
     ;;
 esac
 

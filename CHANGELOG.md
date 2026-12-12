@@ -9,6 +9,19 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-12
+
+### Fixed
+
+- First-run setup now creates and validates the managed runtime configuration
+  before starting Mihomo, and repairs the runtime link after an interrupted
+  setup while preserving the prior file as a backup.
+- Managed core activation now points `bin/current` at the selected version
+  directory, so the supervisor can find and start the Mihomo executable.
+- Setup progress, release lookup failures, shell PATH guidance, and manager
+  startup instructions now make external-service and foreground-only hosts
+  easier to recover and operate.
+
 ## [1.0.1] - 2026-12-12
 
 ### Added

@@ -8,9 +8,11 @@ import {
   readlinkSync,
   readFileSync,
   readdirSync,
+  realpathSync,
+  statSync,
   unlinkSync,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { writeAtomicDetailed } from '../config/atomic.js';
@@ -31,6 +33,7 @@ export type ForegroundLauncherErrorCode =
   | 'unsupported_platform'
   | 'instance_missing'
   | 'core_missing'
+  | 'runtime_config_invalid'
   | 'already_running'
   | 'ownership_failed'
   | 'owner_file_unsafe'
@@ -97,6 +100,54 @@ interface RunningChild {
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function assertRuntimePointer(instanceRoot: string): void {
+  const current = instancePaths(instanceRoot).runtimeCurrent;
+  let stats;
+  try {
+    stats = lstatSync(current);
+  } catch (error) {
+    throw new ForegroundLauncherError(
+      'runtime_config_invalid',
+      (error as NodeJS.ErrnoException).code === 'ENOENT'
+        ? `runtime/current is missing; rerun setup to create the private bootstrap config at ${current}`
+        : `cannot inspect runtime/current at ${current}: ${messageOf(error)}`,
+      { cause: error },
+    );
+  }
+  if (!stats.isSymbolicLink()) {
+    throw new ForegroundLauncherError(
+      'runtime_config_invalid',
+      `runtime/current is a regular file at ${current}; stop the core, preserve that file, then point runtime/current to a valid bootstrap.yaml containing a controller secret`,
+    );
+  }
+  let target: string;
+  try {
+    target = realpathSync(resolve(dirname(current), readlinkSync(current)));
+  } catch (error) {
+    throw new ForegroundLauncherError(
+      'runtime_config_invalid',
+      `runtime/current is a dangling or unreadable symlink at ${current}: ${messageOf(error)}`,
+      { cause: error },
+    );
+  }
+  const relativeTarget = relative(instanceRoot, target);
+  if (relativeTarget === '' || relativeTarget.startsWith('..') || isAbsolute(relativeTarget)) {
+    throw new ForegroundLauncherError(
+      'runtime_config_invalid',
+      `runtime/current points outside the managed instance: ${target}`,
+    );
+  }
+  try {
+    if (!statSync(target).isFile()) throw new Error('target is not a regular file');
+  } catch (error) {
+    throw new ForegroundLauncherError(
+      'runtime_config_invalid',
+      `runtime/current does not point to an available config file: ${messageOf(error)}`,
+      { cause: error },
+    );
+  }
 }
 
 function isMissing(error: unknown): boolean {
@@ -451,6 +502,7 @@ export async function runForegroundLauncher(
       `no managed instance at ${instanceRoot}; run setup first`,
     );
   }
+  assertRuntimePointer(instanceRoot);
   const coreProgram = join(paths.binCurrent, 'mihomo');
   if (!existsSync(coreProgram)) {
     throw new ForegroundLauncherError(

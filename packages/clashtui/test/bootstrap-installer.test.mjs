@@ -378,8 +378,12 @@ test('a verified package installs into the user prefix and prints the setup comm
   for (const line of [...installs, ...box.read('systemctl')]) {
     assert.ok(!/\bsudo\b/.test(line), `the bootstrap elevated: ${line}`);
   }
-  assert.match(run.text, /is not on PATH\. Add it to your shell profile/);
+  assert.match(run.text, /is not on PATH in this shell/);
+  assert.match(run.text, /For this shell, run/);
   assert.match(run.text, /export PATH="/);
+  assert.match(run.text, /For future interactive Bash shells/);
+  assert.match(run.text, /printf '%s\\n'/);
+  assert.match(run.text, /full path/);
   assert.match(run.text, /Run '.*\/bin\/clashtui' for first-run setup/);
   assert.equal(box.ran('clashtui'), false, 'setup launched without an interactive terminal');
 });

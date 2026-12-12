@@ -50,6 +50,8 @@ export interface WizardDeps {
   readonly coreSource?: () => Promise<CoreInstallSource | undefined>;
   /** Where a fresh instance goes when the user accepts the default. */
   readonly defaultTarget?: string;
+  /** Executable path used in copyable post-setup commands. */
+  readonly cliPath?: string;
 }
 
 /** The canonical instance a completed setup selects (spec: guided-installation). */
@@ -77,6 +79,44 @@ function positivePort(value: string, fallback: number): number | null {
 
 /** How often the user may pick different ports before setup gives up. */
 const MAX_PORT_RETRIES = 3;
+
+function shellQuote(value: string): string {
+  if (/^[A-Za-z0-9_./:=+-]+$/.test(value)) return value;
+  return `'${value.replaceAll("'", "'\\''")}'`;
+}
+
+function cliCommand(cliPath: string, instance: string, openTui: boolean): string {
+  const args = [`--instance=${instance}`];
+  if (!openTui) args.push('service', 'run');
+  return [cliPath, ...args].map(shellQuote).join(' ');
+}
+
+function wrapDetail(value: string, width: number): string[] {
+  const words = value.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let line = '';
+  for (const word of words) {
+    if (line !== '' && line.length + word.length + 1 > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line === '' ? word : `${line} ${word}`;
+    }
+  }
+  if (line !== '') lines.push(line);
+  return lines;
+}
+
+function printSteps(io: CliIo, steps: readonly { readonly status: string; readonly label: string; readonly detail: string }[]): void {
+  for (const step of steps) {
+    const heading = `  [${step.status.padEnd(8)}] ${step.label}`;
+    io.stdout(`${heading}\n`);
+    const indent = ' '.repeat(heading.length);
+    for (const line of wrapDetail(step.detail, 88 - indent.length)) {
+      io.stdout(`${indent}${line}\n`);
+    }
+  }
+}
 
 function hasPortConflict(plan: { readonly conflicts: readonly SetupConflict[] }): boolean {
   return plan.conflicts.some((conflict) => conflict.kind === 'port');
@@ -192,15 +232,20 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
 
   let coreInstall: CoreInstallSource | undefined;
   let coreFailure: string | null = null;
+  io.stdout(`\nChecking Mihomo ${defaults.channel} release metadata and published checksums...\n`);
   try {
     coreInstall = await deps.coreSource?.();
   } catch (error) {
     coreFailure = error instanceof Error ? error.message : String(error);
   }
+  if (coreInstall !== undefined) {
+    io.stdout(`Resolved Mihomo release: ${coreInstall.release.tag}\n`);
+  }
   if (coreInstall === undefined && !isManagedInstance(target)) {
-    io.stdout('\nNo core release could be resolved, and this target has no installed core.\n');
+    io.stdout('\nCould not resolve a Mihomo release, and this target has no installed core.\n');
     if (coreFailure !== null) io.stdout(`  reason: ${coreFailure}\n`);
-    io.stdout('Nothing was created, downloaded or registered. Check the network and run setup again.\n');
+    io.stdout('For GitHub timeouts, set CLASHTUI_GITHUB_MIRROR_BASE to a trusted HTTPS mirror that supports release metadata and assets, then retry.\n');
+    io.stdout('Nothing was created, downloaded or registered. Check the source and run setup again.\n');
     close?.();
     return 2;
   }
@@ -212,6 +257,7 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
       ? {}
       : { coreSource: async (): Promise<CoreInstallSource> => coreInstall }),
     ...deps.coordinatorDeps,
+    progress: (message) => io.stdout(`  ${message}\n`),
   });
 
   const planSetup = async (ports: { readonly controller: number; readonly mixed: number }) => {
@@ -273,7 +319,7 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
     }
   }
 
-  io.stdout('\nPlanned changes\n');
+  io.stdout('\nPlanned changes (review before confirming)\n');
   io.stdout(`  instance   ${plan.target}\n`);
   io.stdout(`  run user   ${plan.user}\n`);
   io.stdout(`  core       ${plan.core.version ?? 'not installed; a verified release must be selected'} (${plan.core.channel})\n`);
@@ -281,19 +327,18 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
     ? '  services   foreground launcher (manager and Mihomo supervised together)\n'
     : `  services   ${plan.services.manager}, ${plan.services.core} (independent)\n`);
   if (plan.backend === 'external') {
-    io.stdout(`  startup    clashtui service run --instance=${plan.target}\n`);
+    const cliPath = deps.cliPath ?? 'clashtui';
+    io.stdout(`  startup    ${cliCommand(cliPath, plan.target, false)}\n`);
   }
   io.stdout(`  endpoints  ${plan.endpoints.controller} loopback, mixed ${String(plan.endpoints.mixedPort)}\n`);
-  for (const step of plan.steps) {
-    io.stdout(`  [${step.status.padEnd(8)}] ${step.label}: ${step.detail}\n`);
-  }
+  printSteps(io, plan.steps);
   if (plan.privilegedCommands.length > 0) {
     io.stdout('\nCommands that need administrator permission:\n');
     for (const argv of plan.privilegedCommands) {
       io.stdout(`  ${argv.join(' ')}\n`);
     }
   }
-  io.stdout('\nTUN stays off, system proxy and shell environment are not changed, and no existing service or file is stopped, adopted or deleted.\n');
+  io.stdout('\nTUN stays off; system proxy and shell settings are unchanged. Existing services and files are left alone except for changes listed in this plan.\n');
 
   if (plan.blockers.length > 0) {
     io.stdout('\nThis setup cannot continue:\n');
@@ -309,15 +354,14 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
     return 2;
   }
 
+  io.stdout('\nApplying the confirmed setup plan...\n');
   const result = await coordinator.apply(plan, {
     confirmed: true,
     allowAdministration: true,
   });
 
   io.stdout('\nResult\n');
-  for (const step of result.steps) {
-    io.stdout(`  [${step.status.padEnd(8)}] ${step.label}: ${step.detail}\n`);
-  }
+  printSteps(io, result.steps);
 
   if (!result.complete) {
     io.stdout(`\nSetup stopped at: ${result.unfinished.join(', ')}.\n`);
@@ -328,11 +372,18 @@ export async function runWizard(deps: WizardDeps): Promise<number> {
 
   io.stdout(`\nManaged instance ready: ${plan.target}\n`);
   if (plan.backend === 'external') {
-    io.stdout(`Add this command to the environment's existing startup entry:\n  clashtui service run --instance=${plan.target}\n`);
-    io.stdout('Setup did not edit that entry. Send SIGTERM to the foreground launcher to stop its manager and core.\n');
+    const cliPath = deps.cliPath ?? 'clashtui';
+    const launcher = cliCommand(cliPath, plan.target, false);
+    const tui = cliCommand(cliPath, plan.target, true);
+    io.stdout('\nServices are prepared, but are not running yet.\n');
+    io.stdout(`Terminal A: start the launcher and leave it running:\n  ${launcher}\n`);
+    io.stdout(`Terminal B: open the interface:\n  ${tui}\n`);
+    io.stdout('For SSH disconnects, run Terminal A inside tmux or screen and detach; the launcher will remain active until the host or container stops. A detached session does not restore services after a reboot.\n');
+    io.stdout(`For reboot startup, add this command to the environment's startup entry:\n  ${launcher}\n`);
+    io.stdout('Setup did not edit shell profiles or the environment startup entry. Send SIGTERM to the launcher to stop its manager and core.\n');
   }
   io.stdout('No subscription is configured yet; the interface starts with an empty profile list.\n');
-  io.stdout('Next: run `clashtui` to open it, then add a subscription on the Profiles page.\n');
+  io.stdout('Next: open the interface with the command above, then add a subscription on the Profiles page.\n');
   close?.();
   return 0;
 }

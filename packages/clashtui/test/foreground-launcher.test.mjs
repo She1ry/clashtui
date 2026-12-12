@@ -7,8 +7,10 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readlinkSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,10 +20,9 @@ import { test } from 'node:test';
 
 import {
   assertPrivateUserConfigFile,
-  emptyStateV2,
-  serializeInstance,
-  serializeStateV2,
+  SetupService,
 } from '../dist/index.js';
+import { readControllerSecret } from '../dist/daemon/production.js';
 
 const NOW = '2026-12-11T00:00:00.000Z';
 const PACKAGE_DIR = fileURLToPath(new URL('../', import.meta.url));
@@ -37,28 +38,20 @@ async function waitFor(predicate, timeoutMs = 8_000, intervalMs = 20) {
 }
 
 function createInstance(root, marker, suffix) {
-  const dirs = [
-    'bin/versions/fixture',
-    'runtime',
-    'state',
-    'run',
-    'locks',
-    'profiles',
-    'generations',
-  ];
-  for (const dir of dirs) mkdirSync(join(root, dir), { recursive: true, mode: 0o700 });
-  writeFileSync(join(root, 'instance.json'), serializeInstance({
-    schemaVersion: 3,
+  const suffixValue = Number.parseInt(suffix, 16);
+  const setup = new SetupService(root, { now: () => new Date(NOW) });
+  setup.apply(setup.planNew({
     instanceId: `inst_${suffix.repeat(24)}`,
     user: 'fixture',
     backend: 'external',
     services: { manager: `manager-${suffix}`, core: `core-${suffix}` },
-    endpoints: { controller: `127.0.0.1:${19090 + Number.parseInt(suffix, 16)}`, mixedPort: 0 },
-    createdAt: NOW,
-  }), { mode: 0o600 });
-  writeFileSync(join(root, 'state', 'current.json'), serializeStateV2(emptyStateV2(NOW)), { mode: 0o600 });
-  writeFileSync(join(root, 'runtime', 'config.yaml'), 'mixed-port: 0\nexternal-controller: 127.0.0.1:19090\n', { mode: 0o600 });
-  symlinkSync('config.yaml', join(root, 'runtime', 'current'));
+    endpoints: {
+      controller: `127.0.0.1:${19090 + suffixValue}`,
+      mixedPort: 7890 + suffixValue,
+    },
+  }));
+  assert.match(readControllerSecret(root), /^[0-9a-f]{64}$/);
+  mkdirSync(join(root, 'bin', 'versions', 'fixture'), { recursive: true, mode: 0o700 });
   symlinkSync('versions/fixture', join(root, 'bin', 'current'));
   writeFileSync(
     join(root, 'bin', 'versions', 'fixture', 'mihomo'),
@@ -258,5 +251,46 @@ test('the configured shell entry owns one instance, survives CLI exit, and resta
   } finally {
     if (shellA !== null) await stopEntry(shellA).catch(() => {});
     await stopEntry(shellB).catch(() => {});
+  }
+});
+
+test('foreground startup refuses invalid runtime pointers without changing them or starting Mihomo', (t) => {
+  for (const [kind, suffix] of [['regular', '3'], ['dangling', '4'], ['outside', '5']]) {
+    const base = mkdtempSync(join(tmpdir(), `clashtui-foreground-${kind}-runtime-`));
+    t.after(() => rmSync(base, { recursive: true, force: true }));
+    const root = join(base, 'instance');
+    mkdirSync(root, { mode: 0o700 });
+    const marker = join(base, 'core.log');
+    createInstance(root, marker, suffix);
+    const current = join(root, 'runtime', 'current');
+    unlinkSync(current);
+    const original = kind === 'regular' ? 'mode: direct\n' : null;
+    if (kind === 'regular') {
+      writeFileSync(current, original, { mode: 0o600 });
+    } else if (kind === 'dangling') {
+      symlinkSync('missing.yaml', current);
+    } else {
+      const outside = join(base, 'outside.yaml');
+      writeFileSync(outside, 'secret: preserved\n', { mode: 0o600 });
+      symlinkSync(outside, current);
+    }
+    const originalLink = kind === 'regular' ? null : readlinkSync(current);
+
+    const result = spawnSync(process.execPath, [CLI, `--instance=${root}`, 'service', 'run'], {
+      encoding: 'utf8',
+      env: testEnvironment(join(base, 'home'), root, marker),
+      timeout: 5_000,
+    });
+    assert.notEqual(result.status, 0, `${kind} pointer unexpectedly launched`);
+    const output = `${result.stdout}\n${result.stderr}`;
+    assert.match(output, kind === 'regular'
+      ? /runtime\/current is a regular file/
+      : kind === 'dangling'
+        ? /dangling or unreadable symlink/
+        : /points outside the managed instance/);
+    if (kind === 'regular') assert.equal(readFileSync(current, 'utf8'), original);
+    else assert.equal(readlinkSync(current), originalLink);
+    assert.equal(existsSync(marker), false, 'the core was not started');
+    assert.equal(owner(root), null, 'no launcher ownership was registered');
   }
 });

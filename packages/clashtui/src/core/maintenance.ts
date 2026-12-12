@@ -403,11 +403,9 @@ export class CoreMaintenance {
       createdAt: this.now(),
     };
     writeJournal(this.instanceRoot, journal);
-    const target = resolve(
-      versionsDir(this.instanceRoot),
-      selection.version,
-      'mihomo',
-    );
+    // `bin/current` is the directory link consumed by foreground/service
+    // launchers as `bin/current/mihomo`, so publish the version directory.
+    const target = resolve(versionsDir(this.instanceRoot), selection.version);
     try {
       atomicLink(target, currentLink(this.instanceRoot));
       journal = { ...journal, phase: 'switched' };
@@ -488,7 +486,7 @@ export class CoreMaintenance {
     writeJournal(this.instanceRoot, journal);
     try {
       atomicLink(
-        resolve(versionsDir(this.instanceRoot), previous, 'mihomo'),
+        resolve(versionsDir(this.instanceRoot), previous),
         currentLink(this.instanceRoot),
       );
       journal = { ...journal, phase: 'switched' };

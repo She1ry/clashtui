@@ -35,12 +35,16 @@ If `clashtui` is not on `PATH` after setup, you can always open it with:
 $HOME/.local/bin/clashtui
 ```
 
+An `export PATH="$HOME/.local/bin:$PATH"` command affects only the current
+shell. For future interactive Bash sessions, add that line to `~/.bashrc`; the bootstrap
+prints both commands and does not edit shell profiles.
+
 ## Install a specific release (advanced)
 
 Most users should use the quick install above. To pin an exact version, first confirm it appears on the [Releases page](https://github.com/She1ry/clashtui/releases), then download and verify its assets:
 
 ```bash
-tag=v1.0.1
+tag=v1.0.2
 gh release download "$tag" --repo She1ry/clashtui --pattern 'clashtui-*'
 sha256sum -c "clashtui-bootstrap-$tag.sh.sha256"
 sha256sum -c "clashtui-node-$tag.tgz.sha256"
@@ -50,7 +54,7 @@ sh "clashtui-bootstrap-$tag.sh" --from "./clashtui-node-$tag.tgz"
 The bootstrap can also fetch a tag's package by itself:
 
 ```sh
-sh clashtui-bootstrap-v1.0.1.sh --tag v1.0.1
+sh clashtui-bootstrap-v1.0.2.sh --tag v1.0.2
 ```
 
 For local/offline installs, `--from FILE` requires a matching `.sha256` file beside the tarball. The bootstrap will refuse a package it cannot verify.
@@ -132,19 +136,31 @@ maintenance commands.
 
 ### Container or shell-PID1 startup
 
-After no-init setup, add the printed command to the environment's existing
-startup entry. For example, a container entry can use:
+After no-init setup, services are prepared but are not running yet. In one
+terminal, run the printed launcher command and leave it running. Open a second
+terminal for the TUI:
 
 ```sh
-exec clashtui --instance="$HOME/.local/share/clashtui/default" service run
+"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
+"$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default"
 ```
 
-The command owns that instance's manager and Mihomo processes, stays in the
-foreground, and keeps them running when TUI or CLI clients exit. Send `SIGTERM`
-to the entry to stop both. When the environment restarts, it starts them again
-by calling the entry. The launcher refuses a second owner for the same
-instance, writes a private owner record under `<instance>/run/`, and does not
-edit an outer startup file, install a nested container, or change host port
+The first command runs in the foreground and supervises the manager and core;
+closing the TUI does not stop them. Run it in `tmux` or `screen` and detach to
+keep it alive after SSH disconnects. A detached session does not survive a VM or
+container reboot. To start after reboot, add the launcher command to the
+environment's existing startup entry. For example, a container entry can use:
+
+```sh
+exec "$HOME/.local/bin/clashtui" --instance="$HOME/.local/share/clashtui/default" service run
+```
+
+The environment entry owns that instance's manager and Mihomo processes, stays
+in the foreground, and keeps them running when TUI or CLI clients exit. Send
+`SIGTERM` to the entry to stop both. When the environment restarts, it starts
+them again by calling the entry. The launcher refuses a second owner for the
+same instance, writes a private owner record under `<instance>/run/`, and does
+not edit an outer startup file, install a nested container, or change host port
 mapping. Use a separate instance path for each environment.
 
 No subscription is configured by setup: the interface starts with an empty
